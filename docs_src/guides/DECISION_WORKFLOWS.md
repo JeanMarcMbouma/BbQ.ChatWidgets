@@ -35,4 +35,4 @@ The pre-approval hint is explanatory copy supplied by the host. A generated resp
 
 ## Try the purchase review
 
-Run `dotnet run --project Sample/BbQ.ChatWidgets.Sample.Blazor` and open the printed URL. In the playground choose **Make a decision** → **Review approval**. Use **Go back** to try the other branch, or confirm and inspect the terminal state. **Reset** starts a fresh example. The playground keeps its state in the component and performs no purchase.
+Run `dotnet run --project Sample/BbQ.ChatWidgets.Sample.Blazor -- --OpenAI:ApiKey=playground-only` and open the printed URL. The placeholder satisfies sample startup. The playground itself makes no model calls. Choose **Make a decision** → **Review approval**. Use **Go back** to try the other branch, or confirm and inspect the terminal state. **Reset** starts a fresh example. The playground keeps its state in the component and performs no purchase.

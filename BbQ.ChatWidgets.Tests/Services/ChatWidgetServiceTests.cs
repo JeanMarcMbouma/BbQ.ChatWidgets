@@ -38,7 +38,8 @@ public class ChatWidgetServiceTests
         chatWidgetService = CreateService();
     }
 
-    private ChatWidgetService CreateService(IWidgetSchemaCatalogue? catalogue = null, IThreadService? threads = null) => new(
+    private ChatWidgetService CreateService(IWidgetSchemaCatalogue? catalogue = null, IThreadService? threads = null,
+        BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions? sessions = null) => new(
             mockChat,
             mockWidgetHintParser.Object,
             mockWidgetHintSanitizer.Object,
@@ -52,7 +53,7 @@ public class ChatWidgetServiceTests
             mockHistorySummarizer.Object,
             mockEventDispatcher.Object,
             options,
-            catalogue);
+            catalogue, workflowSessions: sessions);
 
     private void SetupBasicConversationFlow()
     {
@@ -216,6 +217,70 @@ public class ChatWidgetServiceTests
         var format = Assert.IsType<ChatResponseFormatJson>(mockChat.LastChatOptions.ResponseFormat);
         Assert.Equal(required ? 1 : 0, format.Schema!.Value.GetProperty("properties").GetProperty("widgets").GetProperty("minItems").GetInt32());
         Assert.DoesNotContain("\"widgets\"", turn.Content);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task ModelAuthoredWorkflow_StartsAndEvaluatesActionsAcrossRequests(bool stream)
+    {
+        SetupBasicConversationFlow();
+        const string graph = """
+            [{"type":"workflow","label":"Review","action":"start_workflow","steps":[
+              {"content":"Approve the draft?","hint":"Review the wording first.","choices":[
+                {"label":"Approve","next":1},{"label":"Return","next":2,"inputLabel":"Reason"}]},
+              {"content":"Approved.","choices":[]},{"content":"Returned.","choices":[]}]}]
+            """;
+        options.WidgetGenerationMode = stream ? WidgetGenerationMode.StructuredResponse : WidgetGenerationMode.StrictToolCall;
+        mockChat.EmissionJson = graph;
+        mockChat.ResponseText = """{"content":"Review requested.","widgets":""" + graph + "}";
+        using var sessions = new BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions();
+        var threads = new DefaultThreadService();
+        var catalogue = new WidgetSchemaCatalogue(new WidgetRegistry());
+        var service = CreateService(catalogue, threads, sessions);
+        var id = threads.CreateThread();
+        ChatTurn? first = null;
+        if (stream)
+        {
+            await foreach (var turn in service.StreamResponseAsync("Guide me through reviewing a draft", id))
+                first = turn;
+        }
+        else
+            first = await service.RespondAsync("Guide me through reviewing a draft", id);
+
+        Assert.NotNull(first);
+        Assert.Equal("emitted", first.WidgetGeneration!.Status);
+        Assert.Contains("Review the wording first.", first.Content);
+        var approve = Assert.IsType<ButtonWidget>(first.Widgets![0]);
+        var form = Assert.IsType<FormWidget>(first.Widgets[1]);
+        var actions = CreateService(catalogue, threads, sessions);
+        var other = await actions.HandleActionAsync(approve.Action, new Dictionary<string, object?>(), threads.CreateThread(), null!);
+        Assert.Empty(other.Widgets!);
+        var retry = await actions.HandleActionAsync(form.Action, new Dictionary<string, object?>(), id, null!);
+        Assert.Equal(2, retry.Widgets!.Count);
+        var result = await actions.HandleActionAsync(form.Action,
+            new Dictionary<string, object?> { ["answer"] = JsonSerializer.SerializeToElement("Update the date") }, id, null!);
+        Assert.Equal("Returned.", result.Content);
+        Assert.Empty(result.Widgets!);
+        var count = threads.GetMessage(id).Turns.Count;
+        await actions.HandleActionAsync(approve.Action, new Dictionary<string, object?>(), id, null!);
+        Assert.Equal(count, threads.GetMessage(id).Turns.Count);
+    }
+
+    [Fact]
+    public async Task ModelAuthoredWorkflow_RejectsInvalidDestinationBeforeStarting()
+    {
+        SetupBasicConversationFlow();
+        options.WidgetGenerationMode = WidgetGenerationMode.StrictToolCall;
+        mockChat.EmissionJson = """
+            [{"type":"workflow","label":"Review","action":"start_workflow","steps":[
+              {"content":"Ready?","choices":[{"label":"Continue","next":9}]},{"content":"Done","choices":[]}]}]
+            """;
+        var threads = new DefaultThreadService();
+        var result = await CreateService(new WidgetSchemaCatalogue(new WidgetRegistry()), threads)
+            .RespondAsync("Start review", threads.CreateThread());
+        Assert.Equal("rejected", result.WidgetGeneration!.Status);
+        Assert.Empty(result.Widgets!);
     }
 
     [Fact]

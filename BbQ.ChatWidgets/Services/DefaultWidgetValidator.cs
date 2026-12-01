@@ -1,3 +1,4 @@
+using BbQ.ChatWidgets.Workflows;
 using System.Collections.Concurrent;
 using System.Text.Json;
 using BbQ.ChatWidgets.Models;
@@ -145,6 +146,8 @@ public sealed class DefaultWidgetValidator(
             return;
 
         var action = actionElement.GetString()!;
+        if (widgetType == "workflow" && action == WorkflowWidget.StartAction)
+            return; // Handled by the workflow runtime, independently of domain action handlers.
         var metadata = context.ActionRegistry?.GetAction(action);
         if (metadata is null)
         {

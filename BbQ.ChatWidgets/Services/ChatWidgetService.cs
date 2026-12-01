@@ -1,3 +1,4 @@
+using BbQ.ChatWidgets.Workflows;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
@@ -52,8 +53,11 @@ public sealed class ChatWidgetService(
     BbQChatOptions options,
     IWidgetSchemaCatalogue? schemaCatalogue = null,
     IWidgetValidator? widgetValidator = null,
-    ILogger<ChatWidgetService>? logger = null)
+    ILogger<ChatWidgetService>? logger = null,
+    GeneratedWorkflowSessions? workflowSessions = null)
 {
+    private readonly GeneratedWorkflowSessions workflows = workflowSessions ?? new();
+
     /// <summary>
     /// Processes a user message and generates an AI response with optional embedded widgets.
     /// </summary>
@@ -128,10 +132,10 @@ public sealed class ChatWidgetService(
             ? emittedWidgets
             : legacyWidgets;
 
-        messages = threadService.AppendMessageToThread(threadId, new ChatTurn(ChatRole.Assistant, content, widgets, threadId)
+        messages = threadService.AppendMessageToThread(threadId, workflows.Start(new ChatTurn(ChatRole.Assistant, content, widgets, threadId)
         {
             WidgetGeneration = GetWidgetOutcome(emissionTool, emittedWidgets.Count, threadId)
-        });
+        }));
 
         return messages.Turns[messages.Turns.Count - 1];
     }
@@ -219,10 +223,10 @@ public sealed class ChatWidgetService(
         var finalWidgets = options.WidgetGenerationMode is WidgetGenerationMode.StrictToolCall or WidgetGenerationMode.StructuredResponse
             ? emittedWidgets
             : chatWidgets;
-        messages = threadService.AppendMessageToThread(threadId, new ChatTurn(ChatRole.Assistant, displayText, finalWidgets, threadId)
+        messages = threadService.AppendMessageToThread(threadId, workflows.Start(new ChatTurn(ChatRole.Assistant, displayText, finalWidgets, threadId)
         {
             WidgetGeneration = GetWidgetOutcome(emissionTool, emittedWidgets.Count, threadId)
-        });
+        }));
 
         yield return messages.Turns[messages.Turns.Count - 1];
     }
@@ -510,6 +514,9 @@ public sealed class ChatWidgetService(
         IServiceProvider serviceProvider,
         CancellationToken ct = default)
     {
+        if (action.StartsWith(GeneratedWorkflowSessions.Prefix, StringComparison.Ordinal))
+            return workflows.Advance(threadId, action, payload, threadService);
+
         // Get action metadata from registry
         var actionMetadata = actionRegistry.GetAction(action);
         if (actionMetadata == null)

@@ -14,9 +14,9 @@
         <div class="conversation-preview">
             <div class="preview-heading"><span><span class="status-dot"></span> Interactive preview</span><button @onclick="() => Select(selected)">Reset</button></div>
             <div class="preview-user">@Examples[selected].Prompt</div>
-            <div class="preview-assistant"><span class="assistant-mark" aria-hidden="true">B</span><div><p>@Examples[selected].Reply</p>
+            <div class="preview-assistant"><span class="assistant-mark" aria-hidden="true">B</span><div><p>@(decisionTurn?.Content ?? Examples[selected].Reply)</p>
                 <div class="preview-widgets" @key="revision">
-                    @foreach (var widget in Examples[selected].Widgets)
+                    @foreach (var widget in CurrentWidgets)
                     {
                         <WidgetRenderer Widget="widget" OnAction="HandleAction" />
                     }
@@ -24,7 +24,7 @@
             </div></div>
             <div role="status" class="action-result @(result.Length > 0 ? "visible" : "")">@(result.Length > 0 ? result : "Interact with a widget to see its action result.")</div>
             <div class="preview-toolbar"><button aria-expanded="@showJson.ToString().ToLowerInvariant()" @onclick="() => showJson = !showJson">@(showJson ? "Hide" : "View") widget JSON</button></div>
-            @if (showJson) { <pre class="widget-json"><code>@System.Text.Json.JsonSerializer.Serialize(Examples[selected].Widgets, Serialization.Default)</code></pre> }
+            @if (showJson) { <pre class="widget-json"><code>@System.Text.Json.JsonSerializer.Serialize(CurrentWidgets, Serialization.Default)</code></pre> }
         </div>
     </div>
 </section>
@@ -43,19 +43,43 @@
         ("Customer support", "Resolve a problem", "I need help with my order.", "What would you like to do?", [
             new ButtonWidget("Track my order", "track_order"), new ButtonWidget("Contact support", "contact_support")
         ]),
-        ("Internal tools", "Make a decision", "The request is ready for review.", "Choose the next step for this sample request.", [
-            new ButtonWidget("Approve request", "approve"), new ButtonWidget("Request changes", "request_changes")
-        ])
+        ("Internal tools", "Make a decision", "Show me the purchase request awaiting approval.", "", [])
     ];
-    private void Select(int index) { selected = index; result = ""; revision++; }
+    private const int PurchaseExample = 2;
+    private string currentStep = PurchaseReview.Workflow.InitialStep;
+    private ChatTurn? decisionTurn;
+    private IReadOnlyList<ChatWidget> CurrentWidgets => decisionTurn?.Widgets ?? Examples[selected].Widgets;
+
+    private void Select(int index)
+    {
+        selected = index;
+        currentStep = PurchaseReview.Workflow.InitialStep;
+        decisionTurn = index == PurchaseExample ? PurchaseReview.Workflow.Render(currentStep) : null;
+        result = "";
+        revision++;
+    }
+
     private void HandleAction((string Action, object? Payload) action)
     {
+        if (selected == PurchaseExample)
+        {
+            if (PurchaseReview.Workflow.TryAdvance(currentStep, action.Action, action.Payload, out var next))
+            {
+                currentStep = next;
+                decisionTurn = PurchaseReview.Workflow.Render(next);
+                result = decisionTurn.Widgets?.Count == 0 ? "Workflow complete." : "Review the available actions above.";
+                revision++;
+            }
+            else if (currentStep == "reason" && action.Action == "submit_reason")
+            {
+                result = "Enter a reason with at least 10 characters.";
+            }
+            return;
+        }
         result = action.Action switch {
             "book_visit" => "Your demo walkthrough request is ready. Nothing was booked or saved.",
             "track_order" => "Demo update: your order is on its way.",
             "contact_support" => "Demo request: a support conversation would start here.",
-            "approve" => "Demo request approved.",
-            "request_changes" => "Demo request returned for changes.",
             _ => "Demo action received. Nothing was sent or saved."
         };
     }

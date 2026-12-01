@@ -1,3 +1,4 @@
+using BbQ.ChatWidgets.Workflows;
 // Services/WidgetRegistry.cs
 using System.Collections.Concurrent;
 using BbQ.ChatWidgets.Abstractions;
@@ -32,6 +33,9 @@ public sealed class WidgetRegistry : IWidgetRegistry
     {
         // Register built-in widgets with template instances
         // Type identifiers are extracted from the widget instances
+        Register(new WorkflowWidget("Guided decision", WorkflowWidget.StartAction, [
+            new("Ready to continue?", [new("Continue", 1)]), new("Review complete.", [])
+        ]));
         Register(new ButtonWidget("Click Action", "click"));
         Register(new CardWidget("View Details", "view", "Card Title", "Card description text", null));
         Register(new InputWidget("Enter Text", "input", "placeholder text", MaxLength: 100));

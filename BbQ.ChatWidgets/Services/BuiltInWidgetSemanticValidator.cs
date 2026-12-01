@@ -1,3 +1,4 @@
+using BbQ.ChatWidgets.Workflows;
 using System.Text.Json;
 using BbQ.ChatWidgets.Models;
 
@@ -16,6 +17,18 @@ public sealed class BuiltInWidgetSemanticValidator : IWidgetSemanticValidator
     {
         switch (widgetType)
         {
+            case "workflow":
+                string? error;
+                try
+                {
+                    error = candidate.Deserialize<WorkflowWidget>(new JsonSerializerOptions(JsonSerializerDefaults.Web))?.ValidationError();
+                }
+                catch (JsonException)
+                {
+                    error = "Invalid workflow step or choice.";
+                }
+                if (error is not null) yield return Error(error, "/steps");
+                break;
             case "slider":
                 foreach (var diagnostic in ValidateSlider(candidate))
                     yield return diagnostic;

@@ -1,3 +1,4 @@
+using BbQ.ChatWidgets.Workflows;
 using System.Text.Json;
 using BbQ.ChatWidgets.Abstractions;
 using BbQ.ChatWidgets.Agents;
@@ -66,6 +67,7 @@ public static class ServiceCollectionExtensions
 #pragma warning restore MEAI001
 
         services.AddSingleton<WidgetActionRegistry>();
+        services.AddSingleton<GeneratedWorkflowSessions>();
         services.AddScoped<ChatWidgetService>();
         services.AddSingleton<IChatWidgetRenderer, Renderers.SsrWidgetRenderer>();
         services.AddSingleton<IThreadService, DefaultThreadService>();

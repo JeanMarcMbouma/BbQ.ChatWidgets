@@ -46,3 +46,25 @@ The pre-approval hint is explanatory copy supplied by the host. A generated resp
 ## Try the purchase review
 
 Run `dotnet run --project Sample/BbQ.ChatWidgets.Sample.Blazor -- --OpenAI:ApiKey=playground-only` and open the printed URL. The placeholder satisfies sample startup. The playground itself makes no model calls. Choose **Make a decision** → **Review approval**. Use **Go back** to try the other branch, or confirm and inspect the terminal state. **Reset** starts a fresh example. The playground keeps its state in the component and performs no purchase.
+
+## Let the assistant create a workflow during chat
+
+Ask the assistant, “Walk me through reviewing a draft announcement. Let me accept it or send it back with a reason.” The built-in `workflow` type lets the model author the steps, prompts, hints, and destinations in that response. No workflow registration or custom renderer is needed. For example, the model can emit:
+
+```json
+{
+  "type": "workflow", "action": "start_workflow", "label": "Draft review",
+  "steps": [
+    {"content": "How should we handle this draft?", "hint": "Read the wording before you decide.", "choices": [
+      {"label": "Accept", "next": 1, "inputLabel": null},
+      {"label": "Return for edits", "next": 2, "inputLabel": "What should change?"}
+    ]},
+    {"content": "Draft accepted in this review.", "choices": [], "hint": null},
+    {"content": "Draft marked for revision in this review.", "choices": [], "hint": null}
+  ]
+}
+```
+
+The chat service validates the graph, opens step zero, and returns ordinary buttons and forms. Clients submit the returned action identifier, payload, and thread ID to the usual action endpoint. A choice with an input label requires a nonblank string in the `answer` field. Subsequent decisions run on the server without another model call.
+
+A graph contains 2–32 reachable steps and up to eight choices per step. Destinations point forward. An empty choices array finishes that branch. Generated routes record conversational progress. Publishing the draft or updating a business record still requires a host-owned operation. The built-in session store runs in one application process, holds up to 4,096 workflows and expires idle sessions after one hour. A restart ends active sessions.

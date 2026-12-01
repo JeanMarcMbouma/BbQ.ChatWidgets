@@ -1,3 +1,4 @@
+using BbQ.ChatWidgets.Workflows;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -56,6 +57,9 @@ namespace BbQ.ChatWidgets.Services
                 ? "Action IDs: " + string.Join(", ", _actionRegistry.GetActions().Select(action => action.Name))
                 : BuildDynamicActionInstructions();
 
+            if (_widgetRegistry.GetInstance("workflow") is WorkflowWidget workflow)
+                staticInstructions += "\n" + workflow.Purpose;
+
             return staticInstructions + (string.IsNullOrEmpty(dynamicActions) ? "" : $"\n\n## Registered Actions\n\n{dynamicActions}");
         }
 
@@ -89,13 +93,13 @@ namespace BbQ.ChatWidgets.Services
             {
                 // Built-in templates can contain placeholder actions. Do not teach the
                 // model to emit those when the application requires registered actions.
-                if (_options.RequireRegisteredWidgetActions && _actionRegistry.GetAction(widget.Action) is null)
+                if (widget is not WorkflowWidget && _options.RequireRegisteredWidgetActions && _actionRegistry.GetAction(widget.Action) is null)
                     continue;
 
                 var example = JsonSerializer.SerializeToNode(widget, widget.GetType(), Serialization.Default)!.AsObject();
                 example["type"] = typeId;
                 // Purpose contains legacy markup instructions on some widget types.
-                example["purpose"] = null;
+                if (widget is not WorkflowWidget) example["purpose"] = null;
                 examples.Add(example.ToJsonString());
             }
             return string.Join("\n", examples);

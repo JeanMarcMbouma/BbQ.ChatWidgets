@@ -110,7 +110,7 @@ public class DefaultWidgetToolsProviderTests
         var tools = provider.GetTools();
 
         // Assert - verify all registered widgets have tools
-        Assert.Equal(15, tools.Count());
+        Assert.Equal(16, tools.Count());
 
         // Expected widget type IDs
         var expectedWidgetIds = new[]

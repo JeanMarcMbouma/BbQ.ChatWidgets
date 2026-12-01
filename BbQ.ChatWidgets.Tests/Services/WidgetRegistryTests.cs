@@ -21,7 +21,7 @@ public class WidgetRegistryTests
         // Assert
         Assert.NotNull(instances);
         Assert.NotEmpty(instances);
-        Assert.Equal(15, instances.Count());
+        Assert.Equal(16, instances.Count());
     }
 
     [Fact]

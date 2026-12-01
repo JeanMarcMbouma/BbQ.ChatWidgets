@@ -2719,6 +2719,118 @@
       "Summary": null
     },
     {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BbQ.ChatWidgets.Workflows.DecisionRoute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BbQ.ChatWidgets.Workflows.DecisionRoute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BbQ.ChatWidgets.Workflows.DecisionRoute",
+      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Workflows.DecisionRoute.yml\" sourcestartlinenumber=\"1\">A widget action available at this step and the step it leads to.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BbQ.ChatWidgets.Workflows.DecisionStep.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BbQ.ChatWidgets.Workflows.DecisionStep.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BbQ.ChatWidgets.Workflows.DecisionStep",
+      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Workflows.DecisionStep.yml\" sourcestartlinenumber=\"1\">A decision gate. A step with zero routes ends the workflow.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BbQ.ChatWidgets.Workflows.DecisionWorkflow.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BbQ.ChatWidgets.Workflows.DecisionWorkflow.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BbQ.ChatWidgets.Workflows.DecisionWorkflow",
+      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Workflows.DecisionWorkflow.yml\" sourcestartlinenumber=\"1\">Renders host-authored decisions as chat turns. Each caller owns its current step.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions",
+      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.yml\" sourcestartlinenumber=\"1\">In-process sessions for interactive decisions generated during chat.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowChoice.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BbQ.ChatWidgets.Workflows.WorkflowChoice.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BbQ.ChatWidgets.Workflows.WorkflowChoice",
+      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Workflows.WorkflowChoice.yml\" sourcestartlinenumber=\"1\">A local transition that can optionally require a text answer.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowNode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BbQ.ChatWidgets.Workflows.WorkflowNode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BbQ.ChatWidgets.Workflows.WorkflowNode",
+      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Workflows.WorkflowNode.yml\" sourcestartlinenumber=\"1\">One prompt, its available choices, and optional pre-approval copy.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowWidget.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BbQ.ChatWidgets.Workflows.WorkflowWidget.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BbQ.ChatWidgets.Workflows.WorkflowWidget",
+      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Workflows.WorkflowWidget.yml\" sourcestartlinenumber=\"1\">A model-authored decision graph. The server renders its first step immediately.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BbQ.ChatWidgets.Workflows.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BbQ.ChatWidgets.Workflows.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BbQ.ChatWidgets.Workflows",
+      "Summary": null
+    },
+    {
       "type": "Conceptual",
       "source_relative_path": "docs_src/ARCHITECTURE.md",
       "output": {
@@ -3034,6 +3146,16 @@
       "output": {
         ".html": {
           "relative_path": "guides/CUSTOM_WIDGETS.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs_src/guides/DECISION_WORKFLOWS.md",
+      "output": {
+        ".html": {
+          "relative_path": "guides/DECISION_WORKFLOWS.html"
         }
       },
       "version": ""

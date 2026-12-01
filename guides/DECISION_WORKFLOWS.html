@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Add an approval step to a conversation | BbQ.ChatWidgets </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Add an approval step to a conversation | BbQ.ChatWidgets ">
+    
+    
+      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="../toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        <div class="article row grid">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="add-an-approval-step-to-a-conversation">Add an approval step to a conversation</h1>
+
+<p>A draft release note can start with two choices. The author can return it for edits or review what publishing will do. Only the review step offers <strong>Publish</strong>. Each step produces a regular <code>ChatTurn</code>, so existing React, Angular, Blazor and JavaScript clients can render its text and controls.</p>
+<pre><code class="lang-csharp">using BbQ.ChatWidgets.Models;
+using BbQ.ChatWidgets.Workflows;
+
+var workflow = new DecisionWorkflow(&quot;draft&quot;, [
+    new(&quot;draft&quot;, &quot;The release note is ready for review.&quot;, [
+        new(new ButtonWidget(&quot;Review publication&quot;, &quot;review&quot;), &quot;confirm&quot;),
+        new(new ButtonWidget(&quot;Return for edits&quot;, &quot;revise&quot;), &quot;editing&quot;)
+    ]),
+    new(&quot;confirm&quot;, &quot;Publish this release note?&quot;, [
+        new(new ButtonWidget(&quot;Publish&quot;, &quot;publish&quot;), &quot;published&quot;),
+        new(new ButtonWidget(&quot;Back to draft&quot;, &quot;back&quot;), &quot;draft&quot;)
+    ], PreApprovalHint: &quot;The note will appear on the public changelog.&quot;),
+    new(&quot;editing&quot;, &quot;Returned to the author for edits.&quot;, []),
+    new(&quot;published&quot;, &quot;The release note is public.&quot;, [])
+]);
+
+var turn = workflow.Render(workflow.InitialStep, threadId);
+</code></pre>
+<p>Send the turn through your usual chat response. To customise a gate, change its copy, supply a different widget, or add another route. For example, a form can collect a reason for returning a draft. The route uses the widget's action identifier. Set <code>AcceptsPayload</code> on a route to evaluate submitted data before advancing. For example, a host that binds input to a <code>ChangeRequest</code> record can use this gate:</p>
+<pre><code class="lang-csharp">var returnRoute = new DecisionRoute(reasonForm, &quot;editing&quot;)
+{
+    AcceptsPayload = payload =&gt; payload is ChangeRequest request
+        &amp;&amp; !string.IsNullOrWhiteSpace(request.Reason)
+};
+</code></pre>
+<p>Pass the bound record, JSON element, or form dictionary your handler receives. The predicate receives that same object. If the payload is missing or the predicate returns false, the workflow returns false and keeps the current step. Unguarded routes still accept the original action-only overload.</p>
+<h2 id="handle-decisions-on-the-server">Handle decisions on the server</h2>
+<ol>
+<li>Load the workflow instance and its current step and revision from your store. Check the caller's permission for this record and action.</li>
+<li>Call <code>workflow.TryAdvance(currentStep, action, payload, out var nextStep)</code>. A false result means the action is unavailable or its gate rejected the payload. Render the stored step again if the client needs to refresh.</li>
+<li>Validate the payload and perform the domain operation. Persist the transition using the expected revision. Couple side effects and state updates transactionally or through an idempotent outbox so duplicate clicks and stale tabs cannot repeat the operation.</li>
+<li>Return <code>workflow.Render(nextStep, threadId)</code> after the transition succeeds. Terminal steps have an empty widget list.</li>
+</ol>
+<p>The pre-approval hint is explanatory copy supplied by the host. A generated response can introduce the task. The host chooses the workflow and its permitted actions.</p>
+<h2 id="try-the-purchase-review">Try the purchase review</h2>
+<p>Run <code>dotnet run --project Sample/BbQ.ChatWidgets.Sample.Blazor -- --OpenAI:ApiKey=playground-only</code> and open the printed URL. The placeholder satisfies sample startup. The playground itself makes no model calls. Choose <strong>Make a decision</strong> → <strong>Review approval</strong>. Use <strong>Go back</strong> to try the other branch, or confirm and inspect the terminal state. <strong>Reset</strong> starts a fresh example. The playground keeps its state in the component and performs no purchase.</p>
+<h2 id="let-the-assistant-create-a-workflow-during-chat">Let the assistant create a workflow during chat</h2>
+<p>Ask the assistant, “Walk me through reviewing a draft announcement. Let me accept it or send it back with a reason.” The built-in <code>workflow</code> type lets the model author the steps, prompts, hints, and destinations in that response. No workflow registration or custom renderer is needed. For example, the model can emit:</p>
+<pre><code class="lang-json">{
+  &quot;type&quot;: &quot;workflow&quot;, &quot;action&quot;: &quot;start_workflow&quot;, &quot;label&quot;: &quot;Draft review&quot;,
+  &quot;steps&quot;: [
+    {&quot;content&quot;: &quot;How should we handle this draft?&quot;, &quot;hint&quot;: &quot;Read the wording before you decide.&quot;, &quot;choices&quot;: [
+      {&quot;label&quot;: &quot;Accept&quot;, &quot;next&quot;: 1, &quot;inputLabel&quot;: null},
+      {&quot;label&quot;: &quot;Return for edits&quot;, &quot;next&quot;: 2, &quot;inputLabel&quot;: &quot;What should change?&quot;}
+    ]},
+    {&quot;content&quot;: &quot;Draft accepted in this review.&quot;, &quot;choices&quot;: [], &quot;hint&quot;: null},
+    {&quot;content&quot;: &quot;Draft marked for revision in this review.&quot;, &quot;choices&quot;: [], &quot;hint&quot;: null}
+  ]
+}
+</code></pre>
+<p>The chat service validates the graph, opens step zero, and returns ordinary buttons and forms. Clients submit the returned action identifier, payload, and thread ID to the usual action endpoint. A choice with an input label requires a nonblank string in the <code>answer</code> field. Subsequent decisions run on the server without another model call.</p>
+<p>A graph contains 2–32 reachable steps and up to eight choices per step. Destinations point forward. An empty choices array finishes that branch. Generated routes record conversational progress. Publishing the draft or updating a business record still requires a host-owned operation. The built-in session store runs in one application process, holds up to 4,096 workflows and expires idle sessions after one hour. A restart ends active sessions.</p>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/docs_src/guides/DECISION_WORKFLOWS.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

@@ -17121,15 +17121,15 @@ references:
   commentId: T:BbQ.ChatWidgets.Services.ChatWidgetService
   fullName: BbQ.ChatWidgets.Services.ChatWidgetService
   nameWithType: ChatWidgetService
-- uid: BbQ.ChatWidgets.Services.ChatWidgetService.#ctor(Microsoft.Extensions.AI.IChatClient,BbQ.ChatWidgets.Abstractions.IWidgetHintParser,BbQ.ChatWidgets.Abstractions.IWidgetHintSanitizer,BbQ.ChatWidgets.Abstractions.IWidgetToolsProvider,BbQ.ChatWidgets.Abstractions.IAIToolsProvider,BbQ.ChatWidgets.Abstractions.IThreadService,BbQ.ChatWidgets.Abstractions.IThreadPersonaStore,BbQ.ChatWidgets.Abstractions.IAIInstructionProvider,BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry,BbQ.ChatWidgets.Abstractions.IWidgetActionHandlerResolver,BbQ.ChatWidgets.Abstractions.IChatHistorySummarizer,BbQ.ChatWidgets.Agents.Abstractions.IAgentEventDispatcher,BbQChatOptions,BbQ.ChatWidgets.Abstractions.IWidgetSchemaCatalogue,BbQ.ChatWidgets.Models.IWidgetValidator,Microsoft.Extensions.Logging.ILogger{BbQ.ChatWidgets.Services.ChatWidgetService})
-  name: ChatWidgetService(IChatClient, IWidgetHintParser, IWidgetHintSanitizer, IWidgetToolsProvider, IAIToolsProvider, IThreadService, IThreadPersonaStore, IAIInstructionProvider, IWidgetActionRegistry, IWidgetActionHandlerResolver, IChatHistorySummarizer, IAgentEventDispatcher, BbQChatOptions, IWidgetSchemaCatalogue?, IWidgetValidator?, ILogger<ChatWidgetService>?)
-  href: BbQ.ChatWidgets.Services.ChatWidgetService.html#BbQ_ChatWidgets_Services_ChatWidgetService__ctor_Microsoft_Extensions_AI_IChatClient_BbQ_ChatWidgets_Abstractions_IWidgetHintParser_BbQ_ChatWidgets_Abstractions_IWidgetHintSanitizer_BbQ_ChatWidgets_Abstractions_IWidgetToolsProvider_BbQ_ChatWidgets_Abstractions_IAIToolsProvider_BbQ_ChatWidgets_Abstractions_IThreadService_BbQ_ChatWidgets_Abstractions_IThreadPersonaStore_BbQ_ChatWidgets_Abstractions_IAIInstructionProvider_BbQ_ChatWidgets_Abstractions_IWidgetActionRegistry_BbQ_ChatWidgets_Abstractions_IWidgetActionHandlerResolver_BbQ_ChatWidgets_Abstractions_IChatHistorySummarizer_BbQ_ChatWidgets_Agents_Abstractions_IAgentEventDispatcher_BbQChatOptions_BbQ_ChatWidgets_Abstractions_IWidgetSchemaCatalogue_BbQ_ChatWidgets_Models_IWidgetValidator_Microsoft_Extensions_Logging_ILogger_BbQ_ChatWidgets_Services_ChatWidgetService__
-  commentId: M:BbQ.ChatWidgets.Services.ChatWidgetService.#ctor(Microsoft.Extensions.AI.IChatClient,BbQ.ChatWidgets.Abstractions.IWidgetHintParser,BbQ.ChatWidgets.Abstractions.IWidgetHintSanitizer,BbQ.ChatWidgets.Abstractions.IWidgetToolsProvider,BbQ.ChatWidgets.Abstractions.IAIToolsProvider,BbQ.ChatWidgets.Abstractions.IThreadService,BbQ.ChatWidgets.Abstractions.IThreadPersonaStore,BbQ.ChatWidgets.Abstractions.IAIInstructionProvider,BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry,BbQ.ChatWidgets.Abstractions.IWidgetActionHandlerResolver,BbQ.ChatWidgets.Abstractions.IChatHistorySummarizer,BbQ.ChatWidgets.Agents.Abstractions.IAgentEventDispatcher,BbQChatOptions,BbQ.ChatWidgets.Abstractions.IWidgetSchemaCatalogue,BbQ.ChatWidgets.Models.IWidgetValidator,Microsoft.Extensions.Logging.ILogger{BbQ.ChatWidgets.Services.ChatWidgetService})
-  name.vb: New(IChatClient, IWidgetHintParser, IWidgetHintSanitizer, IWidgetToolsProvider, IAIToolsProvider, IThreadService, IThreadPersonaStore, IAIInstructionProvider, IWidgetActionRegistry, IWidgetActionHandlerResolver, IChatHistorySummarizer, IAgentEventDispatcher, BbQChatOptions, IWidgetSchemaCatalogue, IWidgetValidator, ILogger(Of ChatWidgetService))
-  fullName: BbQ.ChatWidgets.Services.ChatWidgetService.ChatWidgetService(Microsoft.Extensions.AI.IChatClient, BbQ.ChatWidgets.Abstractions.IWidgetHintParser, BbQ.ChatWidgets.Abstractions.IWidgetHintSanitizer, BbQ.ChatWidgets.Abstractions.IWidgetToolsProvider, BbQ.ChatWidgets.Abstractions.IAIToolsProvider, BbQ.ChatWidgets.Abstractions.IThreadService, BbQ.ChatWidgets.Abstractions.IThreadPersonaStore, BbQ.ChatWidgets.Abstractions.IAIInstructionProvider, BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry, BbQ.ChatWidgets.Abstractions.IWidgetActionHandlerResolver, BbQ.ChatWidgets.Abstractions.IChatHistorySummarizer, BbQ.ChatWidgets.Agents.Abstractions.IAgentEventDispatcher, BbQChatOptions, BbQ.ChatWidgets.Abstractions.IWidgetSchemaCatalogue?, BbQ.ChatWidgets.Models.IWidgetValidator?, Microsoft.Extensions.Logging.ILogger<BbQ.ChatWidgets.Services.ChatWidgetService>?)
-  fullName.vb: BbQ.ChatWidgets.Services.ChatWidgetService.New(Microsoft.Extensions.AI.IChatClient, BbQ.ChatWidgets.Abstractions.IWidgetHintParser, BbQ.ChatWidgets.Abstractions.IWidgetHintSanitizer, BbQ.ChatWidgets.Abstractions.IWidgetToolsProvider, BbQ.ChatWidgets.Abstractions.IAIToolsProvider, BbQ.ChatWidgets.Abstractions.IThreadService, BbQ.ChatWidgets.Abstractions.IThreadPersonaStore, BbQ.ChatWidgets.Abstractions.IAIInstructionProvider, BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry, BbQ.ChatWidgets.Abstractions.IWidgetActionHandlerResolver, BbQ.ChatWidgets.Abstractions.IChatHistorySummarizer, BbQ.ChatWidgets.Agents.Abstractions.IAgentEventDispatcher, BbQChatOptions, BbQ.ChatWidgets.Abstractions.IWidgetSchemaCatalogue, BbQ.ChatWidgets.Models.IWidgetValidator, Microsoft.Extensions.Logging.ILogger(Of BbQ.ChatWidgets.Services.ChatWidgetService))
-  nameWithType: ChatWidgetService.ChatWidgetService(IChatClient, IWidgetHintParser, IWidgetHintSanitizer, IWidgetToolsProvider, IAIToolsProvider, IThreadService, IThreadPersonaStore, IAIInstructionProvider, IWidgetActionRegistry, IWidgetActionHandlerResolver, IChatHistorySummarizer, IAgentEventDispatcher, BbQChatOptions, IWidgetSchemaCatalogue?, IWidgetValidator?, ILogger<ChatWidgetService>?)
-  nameWithType.vb: ChatWidgetService.New(IChatClient, IWidgetHintParser, IWidgetHintSanitizer, IWidgetToolsProvider, IAIToolsProvider, IThreadService, IThreadPersonaStore, IAIInstructionProvider, IWidgetActionRegistry, IWidgetActionHandlerResolver, IChatHistorySummarizer, IAgentEventDispatcher, BbQChatOptions, IWidgetSchemaCatalogue, IWidgetValidator, ILogger(Of ChatWidgetService))
+- uid: BbQ.ChatWidgets.Services.ChatWidgetService.#ctor(Microsoft.Extensions.AI.IChatClient,BbQ.ChatWidgets.Abstractions.IWidgetHintParser,BbQ.ChatWidgets.Abstractions.IWidgetHintSanitizer,BbQ.ChatWidgets.Abstractions.IWidgetToolsProvider,BbQ.ChatWidgets.Abstractions.IAIToolsProvider,BbQ.ChatWidgets.Abstractions.IThreadService,BbQ.ChatWidgets.Abstractions.IThreadPersonaStore,BbQ.ChatWidgets.Abstractions.IAIInstructionProvider,BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry,BbQ.ChatWidgets.Abstractions.IWidgetActionHandlerResolver,BbQ.ChatWidgets.Abstractions.IChatHistorySummarizer,BbQ.ChatWidgets.Agents.Abstractions.IAgentEventDispatcher,BbQChatOptions,BbQ.ChatWidgets.Abstractions.IWidgetSchemaCatalogue,BbQ.ChatWidgets.Models.IWidgetValidator,Microsoft.Extensions.Logging.ILogger{BbQ.ChatWidgets.Services.ChatWidgetService},BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions)
+  name: ChatWidgetService(IChatClient, IWidgetHintParser, IWidgetHintSanitizer, IWidgetToolsProvider, IAIToolsProvider, IThreadService, IThreadPersonaStore, IAIInstructionProvider, IWidgetActionRegistry, IWidgetActionHandlerResolver, IChatHistorySummarizer, IAgentEventDispatcher, BbQChatOptions, IWidgetSchemaCatalogue?, IWidgetValidator?, ILogger<ChatWidgetService>?, GeneratedWorkflowSessions?)
+  href: BbQ.ChatWidgets.Services.ChatWidgetService.html#BbQ_ChatWidgets_Services_ChatWidgetService__ctor_Microsoft_Extensions_AI_IChatClient_BbQ_ChatWidgets_Abstractions_IWidgetHintParser_BbQ_ChatWidgets_Abstractions_IWidgetHintSanitizer_BbQ_ChatWidgets_Abstractions_IWidgetToolsProvider_BbQ_ChatWidgets_Abstractions_IAIToolsProvider_BbQ_ChatWidgets_Abstractions_IThreadService_BbQ_ChatWidgets_Abstractions_IThreadPersonaStore_BbQ_ChatWidgets_Abstractions_IAIInstructionProvider_BbQ_ChatWidgets_Abstractions_IWidgetActionRegistry_BbQ_ChatWidgets_Abstractions_IWidgetActionHandlerResolver_BbQ_ChatWidgets_Abstractions_IChatHistorySummarizer_BbQ_ChatWidgets_Agents_Abstractions_IAgentEventDispatcher_BbQChatOptions_BbQ_ChatWidgets_Abstractions_IWidgetSchemaCatalogue_BbQ_ChatWidgets_Models_IWidgetValidator_Microsoft_Extensions_Logging_ILogger_BbQ_ChatWidgets_Services_ChatWidgetService__BbQ_ChatWidgets_Workflows_GeneratedWorkflowSessions_
+  commentId: M:BbQ.ChatWidgets.Services.ChatWidgetService.#ctor(Microsoft.Extensions.AI.IChatClient,BbQ.ChatWidgets.Abstractions.IWidgetHintParser,BbQ.ChatWidgets.Abstractions.IWidgetHintSanitizer,BbQ.ChatWidgets.Abstractions.IWidgetToolsProvider,BbQ.ChatWidgets.Abstractions.IAIToolsProvider,BbQ.ChatWidgets.Abstractions.IThreadService,BbQ.ChatWidgets.Abstractions.IThreadPersonaStore,BbQ.ChatWidgets.Abstractions.IAIInstructionProvider,BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry,BbQ.ChatWidgets.Abstractions.IWidgetActionHandlerResolver,BbQ.ChatWidgets.Abstractions.IChatHistorySummarizer,BbQ.ChatWidgets.Agents.Abstractions.IAgentEventDispatcher,BbQChatOptions,BbQ.ChatWidgets.Abstractions.IWidgetSchemaCatalogue,BbQ.ChatWidgets.Models.IWidgetValidator,Microsoft.Extensions.Logging.ILogger{BbQ.ChatWidgets.Services.ChatWidgetService},BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions)
+  name.vb: New(IChatClient, IWidgetHintParser, IWidgetHintSanitizer, IWidgetToolsProvider, IAIToolsProvider, IThreadService, IThreadPersonaStore, IAIInstructionProvider, IWidgetActionRegistry, IWidgetActionHandlerResolver, IChatHistorySummarizer, IAgentEventDispatcher, BbQChatOptions, IWidgetSchemaCatalogue, IWidgetValidator, ILogger(Of ChatWidgetService), GeneratedWorkflowSessions)
+  fullName: BbQ.ChatWidgets.Services.ChatWidgetService.ChatWidgetService(Microsoft.Extensions.AI.IChatClient, BbQ.ChatWidgets.Abstractions.IWidgetHintParser, BbQ.ChatWidgets.Abstractions.IWidgetHintSanitizer, BbQ.ChatWidgets.Abstractions.IWidgetToolsProvider, BbQ.ChatWidgets.Abstractions.IAIToolsProvider, BbQ.ChatWidgets.Abstractions.IThreadService, BbQ.ChatWidgets.Abstractions.IThreadPersonaStore, BbQ.ChatWidgets.Abstractions.IAIInstructionProvider, BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry, BbQ.ChatWidgets.Abstractions.IWidgetActionHandlerResolver, BbQ.ChatWidgets.Abstractions.IChatHistorySummarizer, BbQ.ChatWidgets.Agents.Abstractions.IAgentEventDispatcher, BbQChatOptions, BbQ.ChatWidgets.Abstractions.IWidgetSchemaCatalogue?, BbQ.ChatWidgets.Models.IWidgetValidator?, Microsoft.Extensions.Logging.ILogger<BbQ.ChatWidgets.Services.ChatWidgetService>?, BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions?)
+  fullName.vb: BbQ.ChatWidgets.Services.ChatWidgetService.New(Microsoft.Extensions.AI.IChatClient, BbQ.ChatWidgets.Abstractions.IWidgetHintParser, BbQ.ChatWidgets.Abstractions.IWidgetHintSanitizer, BbQ.ChatWidgets.Abstractions.IWidgetToolsProvider, BbQ.ChatWidgets.Abstractions.IAIToolsProvider, BbQ.ChatWidgets.Abstractions.IThreadService, BbQ.ChatWidgets.Abstractions.IThreadPersonaStore, BbQ.ChatWidgets.Abstractions.IAIInstructionProvider, BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry, BbQ.ChatWidgets.Abstractions.IWidgetActionHandlerResolver, BbQ.ChatWidgets.Abstractions.IChatHistorySummarizer, BbQ.ChatWidgets.Agents.Abstractions.IAgentEventDispatcher, BbQChatOptions, BbQ.ChatWidgets.Abstractions.IWidgetSchemaCatalogue, BbQ.ChatWidgets.Models.IWidgetValidator, Microsoft.Extensions.Logging.ILogger(Of BbQ.ChatWidgets.Services.ChatWidgetService), BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions)
+  nameWithType: ChatWidgetService.ChatWidgetService(IChatClient, IWidgetHintParser, IWidgetHintSanitizer, IWidgetToolsProvider, IAIToolsProvider, IThreadService, IThreadPersonaStore, IAIInstructionProvider, IWidgetActionRegistry, IWidgetActionHandlerResolver, IChatHistorySummarizer, IAgentEventDispatcher, BbQChatOptions, IWidgetSchemaCatalogue?, IWidgetValidator?, ILogger<ChatWidgetService>?, GeneratedWorkflowSessions?)
+  nameWithType.vb: ChatWidgetService.New(IChatClient, IWidgetHintParser, IWidgetHintSanitizer, IWidgetToolsProvider, IAIToolsProvider, IThreadService, IThreadPersonaStore, IAIInstructionProvider, IWidgetActionRegistry, IWidgetActionHandlerResolver, IChatHistorySummarizer, IAgentEventDispatcher, BbQChatOptions, IWidgetSchemaCatalogue, IWidgetValidator, ILogger(Of ChatWidgetService), GeneratedWorkflowSessions)
 - uid: BbQ.ChatWidgets.Services.ChatWidgetService.#ctor*
   name: ChatWidgetService
   href: BbQ.ChatWidgets.Services.ChatWidgetService.html#BbQ_ChatWidgets_Services_ChatWidgetService__ctor_
@@ -18399,3 +18399,948 @@ references:
   commentId: Overload:BbQ.ChatWidgets.Services.WidgetStreamEventFactory.Transition
   fullName: BbQ.ChatWidgets.Services.WidgetStreamEventFactory.Transition
   nameWithType: WidgetStreamEventFactory.Transition
+- uid: BbQ.ChatWidgets.Workflows
+  name: BbQ.ChatWidgets.Workflows
+  href: BbQ.ChatWidgets.Workflows.html
+  commentId: N:BbQ.ChatWidgets.Workflows
+  fullName: BbQ.ChatWidgets.Workflows
+  nameWithType: BbQ.ChatWidgets.Workflows
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute
+  name: DecisionRoute
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html
+  commentId: T:BbQ.ChatWidgets.Workflows.DecisionRoute
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute
+  nameWithType: DecisionRoute
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.#ctor(BbQ.ChatWidgets.Models.ChatWidget,System.String)
+  name: DecisionRoute(ChatWidget, string)
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute__ctor_BbQ_ChatWidgets_Models_ChatWidget_System_String_
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionRoute.#ctor(BbQ.ChatWidgets.Models.ChatWidget,System.String)
+  name.vb: New(ChatWidget, String)
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.DecisionRoute(BbQ.ChatWidgets.Models.ChatWidget, string)
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionRoute.New(BbQ.ChatWidgets.Models.ChatWidget, String)
+  nameWithType: DecisionRoute.DecisionRoute(ChatWidget, string)
+  nameWithType.vb: DecisionRoute.New(ChatWidget, String)
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.#ctor*
+  name: DecisionRoute
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute__ctor_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionRoute.#ctor
+  name.vb: New
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.DecisionRoute
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionRoute.New
+  nameWithType: DecisionRoute.DecisionRoute
+  nameWithType.vb: DecisionRoute.New
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.AcceptsPayload
+  name: AcceptsPayload
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute_AcceptsPayload
+  commentId: P:BbQ.ChatWidgets.Workflows.DecisionRoute.AcceptsPayload
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.AcceptsPayload
+  nameWithType: DecisionRoute.AcceptsPayload
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.AcceptsPayload*
+  name: AcceptsPayload
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute_AcceptsPayload_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionRoute.AcceptsPayload
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.AcceptsPayload
+  nameWithType: DecisionRoute.AcceptsPayload
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.Deconstruct(BbQ.ChatWidgets.Models.ChatWidget@,System.String@)
+  name: Deconstruct(out ChatWidget, out string)
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute_Deconstruct_BbQ_ChatWidgets_Models_ChatWidget__System_String__
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionRoute.Deconstruct(BbQ.ChatWidgets.Models.ChatWidget@,System.String@)
+  name.vb: Deconstruct(ChatWidget, String)
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.Deconstruct(out BbQ.ChatWidgets.Models.ChatWidget, out string)
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionRoute.Deconstruct(BbQ.ChatWidgets.Models.ChatWidget, String)
+  nameWithType: DecisionRoute.Deconstruct(out ChatWidget, out string)
+  nameWithType.vb: DecisionRoute.Deconstruct(ChatWidget, String)
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.Deconstruct*
+  name: Deconstruct
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute_Deconstruct_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionRoute.Deconstruct
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.Deconstruct
+  nameWithType: DecisionRoute.Deconstruct
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.Equals(BbQ.ChatWidgets.Workflows.DecisionRoute)
+  name: Equals(DecisionRoute?)
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute_Equals_BbQ_ChatWidgets_Workflows_DecisionRoute_
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionRoute.Equals(BbQ.ChatWidgets.Workflows.DecisionRoute)
+  name.vb: Equals(DecisionRoute)
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.Equals(BbQ.ChatWidgets.Workflows.DecisionRoute?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionRoute.Equals(BbQ.ChatWidgets.Workflows.DecisionRoute)
+  nameWithType: DecisionRoute.Equals(DecisionRoute?)
+  nameWithType.vb: DecisionRoute.Equals(DecisionRoute)
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.Equals(System.Object)
+  name: Equals(object?)
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute_Equals_System_Object_
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionRoute.Equals(System.Object)
+  name.vb: Equals(Object)
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.Equals(object?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionRoute.Equals(Object)
+  nameWithType: DecisionRoute.Equals(object?)
+  nameWithType.vb: DecisionRoute.Equals(Object)
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.Equals*
+  name: Equals
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute_Equals_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionRoute.Equals
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.Equals
+  nameWithType: DecisionRoute.Equals
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.GetHashCode
+  name: GetHashCode()
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute_GetHashCode
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionRoute.GetHashCode
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.GetHashCode()
+  nameWithType: DecisionRoute.GetHashCode()
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.GetHashCode*
+  name: GetHashCode
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute_GetHashCode_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionRoute.GetHashCode
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.GetHashCode
+  nameWithType: DecisionRoute.GetHashCode
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.NextStep
+  name: NextStep
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute_NextStep
+  commentId: P:BbQ.ChatWidgets.Workflows.DecisionRoute.NextStep
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.NextStep
+  nameWithType: DecisionRoute.NextStep
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.NextStep*
+  name: NextStep
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute_NextStep_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionRoute.NextStep
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.NextStep
+  nameWithType: DecisionRoute.NextStep
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.ToString
+  name: ToString()
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute_ToString
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionRoute.ToString
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.ToString()
+  nameWithType: DecisionRoute.ToString()
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.ToString*
+  name: ToString
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute_ToString_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionRoute.ToString
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.ToString
+  nameWithType: DecisionRoute.ToString
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.Widget
+  name: Widget
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute_Widget
+  commentId: P:BbQ.ChatWidgets.Workflows.DecisionRoute.Widget
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.Widget
+  nameWithType: DecisionRoute.Widget
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.Widget*
+  name: Widget
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute_Widget_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionRoute.Widget
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.Widget
+  nameWithType: DecisionRoute.Widget
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.op_Equality(BbQ.ChatWidgets.Workflows.DecisionRoute,BbQ.ChatWidgets.Workflows.DecisionRoute)
+  name: operator ==(DecisionRoute?, DecisionRoute?)
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute_op_Equality_BbQ_ChatWidgets_Workflows_DecisionRoute_BbQ_ChatWidgets_Workflows_DecisionRoute_
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionRoute.op_Equality(BbQ.ChatWidgets.Workflows.DecisionRoute,BbQ.ChatWidgets.Workflows.DecisionRoute)
+  name.vb: =(DecisionRoute, DecisionRoute)
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.operator ==(BbQ.ChatWidgets.Workflows.DecisionRoute?, BbQ.ChatWidgets.Workflows.DecisionRoute?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionRoute.=(BbQ.ChatWidgets.Workflows.DecisionRoute, BbQ.ChatWidgets.Workflows.DecisionRoute)
+  nameWithType: DecisionRoute.operator ==(DecisionRoute?, DecisionRoute?)
+  nameWithType.vb: DecisionRoute.=(DecisionRoute, DecisionRoute)
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.op_Equality*
+  name: operator ==
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute_op_Equality_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionRoute.op_Equality
+  name.vb: =
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.operator ==
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionRoute.=
+  nameWithType: DecisionRoute.operator ==
+  nameWithType.vb: DecisionRoute.=
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.op_Inequality(BbQ.ChatWidgets.Workflows.DecisionRoute,BbQ.ChatWidgets.Workflows.DecisionRoute)
+  name: operator !=(DecisionRoute?, DecisionRoute?)
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute_op_Inequality_BbQ_ChatWidgets_Workflows_DecisionRoute_BbQ_ChatWidgets_Workflows_DecisionRoute_
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionRoute.op_Inequality(BbQ.ChatWidgets.Workflows.DecisionRoute,BbQ.ChatWidgets.Workflows.DecisionRoute)
+  name.vb: <>(DecisionRoute, DecisionRoute)
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.operator !=(BbQ.ChatWidgets.Workflows.DecisionRoute?, BbQ.ChatWidgets.Workflows.DecisionRoute?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionRoute.<>(BbQ.ChatWidgets.Workflows.DecisionRoute, BbQ.ChatWidgets.Workflows.DecisionRoute)
+  nameWithType: DecisionRoute.operator !=(DecisionRoute?, DecisionRoute?)
+  nameWithType.vb: DecisionRoute.<>(DecisionRoute, DecisionRoute)
+- uid: BbQ.ChatWidgets.Workflows.DecisionRoute.op_Inequality*
+  name: operator !=
+  href: BbQ.ChatWidgets.Workflows.DecisionRoute.html#BbQ_ChatWidgets_Workflows_DecisionRoute_op_Inequality_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionRoute.op_Inequality
+  name.vb: <>
+  fullName: BbQ.ChatWidgets.Workflows.DecisionRoute.operator !=
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionRoute.<>
+  nameWithType: DecisionRoute.operator !=
+  nameWithType.vb: DecisionRoute.<>
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep
+  name: DecisionStep
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html
+  commentId: T:BbQ.ChatWidgets.Workflows.DecisionStep
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep
+  nameWithType: DecisionStep
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.#ctor(System.String,System.String,System.Collections.Generic.IReadOnlyList{BbQ.ChatWidgets.Workflows.DecisionRoute},System.String)
+  name: DecisionStep(string, string, IReadOnlyList<DecisionRoute>, string?)
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep__ctor_System_String_System_String_System_Collections_Generic_IReadOnlyList_BbQ_ChatWidgets_Workflows_DecisionRoute__System_String_
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionStep.#ctor(System.String,System.String,System.Collections.Generic.IReadOnlyList{BbQ.ChatWidgets.Workflows.DecisionRoute},System.String)
+  name.vb: New(String, String, IReadOnlyList(Of DecisionRoute), String)
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.DecisionStep(string, string, System.Collections.Generic.IReadOnlyList<BbQ.ChatWidgets.Workflows.DecisionRoute>, string?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionStep.New(String, String, System.Collections.Generic.IReadOnlyList(Of BbQ.ChatWidgets.Workflows.DecisionRoute), String)
+  nameWithType: DecisionStep.DecisionStep(string, string, IReadOnlyList<DecisionRoute>, string?)
+  nameWithType.vb: DecisionStep.New(String, String, IReadOnlyList(Of DecisionRoute), String)
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.#ctor*
+  name: DecisionStep
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep__ctor_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionStep.#ctor
+  name.vb: New
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.DecisionStep
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionStep.New
+  nameWithType: DecisionStep.DecisionStep
+  nameWithType.vb: DecisionStep.New
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.Content
+  name: Content
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_Content
+  commentId: P:BbQ.ChatWidgets.Workflows.DecisionStep.Content
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.Content
+  nameWithType: DecisionStep.Content
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.Content*
+  name: Content
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_Content_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionStep.Content
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.Content
+  nameWithType: DecisionStep.Content
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.Deconstruct(System.String@,System.String@,System.Collections.Generic.IReadOnlyList{BbQ.ChatWidgets.Workflows.DecisionRoute}@,System.String@)
+  name: Deconstruct(out string, out string, out IReadOnlyList<DecisionRoute>, out string?)
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_Deconstruct_System_String__System_String__System_Collections_Generic_IReadOnlyList_BbQ_ChatWidgets_Workflows_DecisionRoute___System_String__
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionStep.Deconstruct(System.String@,System.String@,System.Collections.Generic.IReadOnlyList{BbQ.ChatWidgets.Workflows.DecisionRoute}@,System.String@)
+  name.vb: Deconstruct(String, String, IReadOnlyList(Of DecisionRoute), String)
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.Deconstruct(out string, out string, out System.Collections.Generic.IReadOnlyList<BbQ.ChatWidgets.Workflows.DecisionRoute>, out string?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionStep.Deconstruct(String, String, System.Collections.Generic.IReadOnlyList(Of BbQ.ChatWidgets.Workflows.DecisionRoute), String)
+  nameWithType: DecisionStep.Deconstruct(out string, out string, out IReadOnlyList<DecisionRoute>, out string?)
+  nameWithType.vb: DecisionStep.Deconstruct(String, String, IReadOnlyList(Of DecisionRoute), String)
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.Deconstruct*
+  name: Deconstruct
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_Deconstruct_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionStep.Deconstruct
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.Deconstruct
+  nameWithType: DecisionStep.Deconstruct
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.Equals(BbQ.ChatWidgets.Workflows.DecisionStep)
+  name: Equals(DecisionStep?)
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_Equals_BbQ_ChatWidgets_Workflows_DecisionStep_
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionStep.Equals(BbQ.ChatWidgets.Workflows.DecisionStep)
+  name.vb: Equals(DecisionStep)
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.Equals(BbQ.ChatWidgets.Workflows.DecisionStep?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionStep.Equals(BbQ.ChatWidgets.Workflows.DecisionStep)
+  nameWithType: DecisionStep.Equals(DecisionStep?)
+  nameWithType.vb: DecisionStep.Equals(DecisionStep)
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.Equals(System.Object)
+  name: Equals(object?)
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_Equals_System_Object_
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionStep.Equals(System.Object)
+  name.vb: Equals(Object)
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.Equals(object?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionStep.Equals(Object)
+  nameWithType: DecisionStep.Equals(object?)
+  nameWithType.vb: DecisionStep.Equals(Object)
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.Equals*
+  name: Equals
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_Equals_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionStep.Equals
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.Equals
+  nameWithType: DecisionStep.Equals
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.GetHashCode
+  name: GetHashCode()
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_GetHashCode
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionStep.GetHashCode
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.GetHashCode()
+  nameWithType: DecisionStep.GetHashCode()
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.GetHashCode*
+  name: GetHashCode
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_GetHashCode_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionStep.GetHashCode
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.GetHashCode
+  nameWithType: DecisionStep.GetHashCode
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.Id
+  name: Id
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_Id
+  commentId: P:BbQ.ChatWidgets.Workflows.DecisionStep.Id
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.Id
+  nameWithType: DecisionStep.Id
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.Id*
+  name: Id
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_Id_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionStep.Id
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.Id
+  nameWithType: DecisionStep.Id
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.PreApprovalHint
+  name: PreApprovalHint
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_PreApprovalHint
+  commentId: P:BbQ.ChatWidgets.Workflows.DecisionStep.PreApprovalHint
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.PreApprovalHint
+  nameWithType: DecisionStep.PreApprovalHint
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.PreApprovalHint*
+  name: PreApprovalHint
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_PreApprovalHint_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionStep.PreApprovalHint
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.PreApprovalHint
+  nameWithType: DecisionStep.PreApprovalHint
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.Routes
+  name: Routes
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_Routes
+  commentId: P:BbQ.ChatWidgets.Workflows.DecisionStep.Routes
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.Routes
+  nameWithType: DecisionStep.Routes
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.Routes*
+  name: Routes
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_Routes_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionStep.Routes
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.Routes
+  nameWithType: DecisionStep.Routes
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.ToString
+  name: ToString()
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_ToString
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionStep.ToString
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.ToString()
+  nameWithType: DecisionStep.ToString()
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.ToString*
+  name: ToString
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_ToString_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionStep.ToString
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.ToString
+  nameWithType: DecisionStep.ToString
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.op_Equality(BbQ.ChatWidgets.Workflows.DecisionStep,BbQ.ChatWidgets.Workflows.DecisionStep)
+  name: operator ==(DecisionStep?, DecisionStep?)
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_op_Equality_BbQ_ChatWidgets_Workflows_DecisionStep_BbQ_ChatWidgets_Workflows_DecisionStep_
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionStep.op_Equality(BbQ.ChatWidgets.Workflows.DecisionStep,BbQ.ChatWidgets.Workflows.DecisionStep)
+  name.vb: =(DecisionStep, DecisionStep)
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.operator ==(BbQ.ChatWidgets.Workflows.DecisionStep?, BbQ.ChatWidgets.Workflows.DecisionStep?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionStep.=(BbQ.ChatWidgets.Workflows.DecisionStep, BbQ.ChatWidgets.Workflows.DecisionStep)
+  nameWithType: DecisionStep.operator ==(DecisionStep?, DecisionStep?)
+  nameWithType.vb: DecisionStep.=(DecisionStep, DecisionStep)
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.op_Equality*
+  name: operator ==
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_op_Equality_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionStep.op_Equality
+  name.vb: =
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.operator ==
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionStep.=
+  nameWithType: DecisionStep.operator ==
+  nameWithType.vb: DecisionStep.=
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.op_Inequality(BbQ.ChatWidgets.Workflows.DecisionStep,BbQ.ChatWidgets.Workflows.DecisionStep)
+  name: operator !=(DecisionStep?, DecisionStep?)
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_op_Inequality_BbQ_ChatWidgets_Workflows_DecisionStep_BbQ_ChatWidgets_Workflows_DecisionStep_
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionStep.op_Inequality(BbQ.ChatWidgets.Workflows.DecisionStep,BbQ.ChatWidgets.Workflows.DecisionStep)
+  name.vb: <>(DecisionStep, DecisionStep)
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.operator !=(BbQ.ChatWidgets.Workflows.DecisionStep?, BbQ.ChatWidgets.Workflows.DecisionStep?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionStep.<>(BbQ.ChatWidgets.Workflows.DecisionStep, BbQ.ChatWidgets.Workflows.DecisionStep)
+  nameWithType: DecisionStep.operator !=(DecisionStep?, DecisionStep?)
+  nameWithType.vb: DecisionStep.<>(DecisionStep, DecisionStep)
+- uid: BbQ.ChatWidgets.Workflows.DecisionStep.op_Inequality*
+  name: operator !=
+  href: BbQ.ChatWidgets.Workflows.DecisionStep.html#BbQ_ChatWidgets_Workflows_DecisionStep_op_Inequality_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionStep.op_Inequality
+  name.vb: <>
+  fullName: BbQ.ChatWidgets.Workflows.DecisionStep.operator !=
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionStep.<>
+  nameWithType: DecisionStep.operator !=
+  nameWithType.vb: DecisionStep.<>
+- uid: BbQ.ChatWidgets.Workflows.DecisionWorkflow
+  name: DecisionWorkflow
+  href: BbQ.ChatWidgets.Workflows.DecisionWorkflow.html
+  commentId: T:BbQ.ChatWidgets.Workflows.DecisionWorkflow
+  fullName: BbQ.ChatWidgets.Workflows.DecisionWorkflow
+  nameWithType: DecisionWorkflow
+- uid: BbQ.ChatWidgets.Workflows.DecisionWorkflow.#ctor(System.String,System.Collections.Generic.IEnumerable{BbQ.ChatWidgets.Workflows.DecisionStep})
+  name: DecisionWorkflow(string, IEnumerable<DecisionStep>)
+  href: BbQ.ChatWidgets.Workflows.DecisionWorkflow.html#BbQ_ChatWidgets_Workflows_DecisionWorkflow__ctor_System_String_System_Collections_Generic_IEnumerable_BbQ_ChatWidgets_Workflows_DecisionStep__
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionWorkflow.#ctor(System.String,System.Collections.Generic.IEnumerable{BbQ.ChatWidgets.Workflows.DecisionStep})
+  name.vb: New(String, IEnumerable(Of DecisionStep))
+  fullName: BbQ.ChatWidgets.Workflows.DecisionWorkflow.DecisionWorkflow(string, System.Collections.Generic.IEnumerable<BbQ.ChatWidgets.Workflows.DecisionStep>)
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionWorkflow.New(String, System.Collections.Generic.IEnumerable(Of BbQ.ChatWidgets.Workflows.DecisionStep))
+  nameWithType: DecisionWorkflow.DecisionWorkflow(string, IEnumerable<DecisionStep>)
+  nameWithType.vb: DecisionWorkflow.New(String, IEnumerable(Of DecisionStep))
+- uid: BbQ.ChatWidgets.Workflows.DecisionWorkflow.#ctor*
+  name: DecisionWorkflow
+  href: BbQ.ChatWidgets.Workflows.DecisionWorkflow.html#BbQ_ChatWidgets_Workflows_DecisionWorkflow__ctor_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionWorkflow.#ctor
+  name.vb: New
+  fullName: BbQ.ChatWidgets.Workflows.DecisionWorkflow.DecisionWorkflow
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionWorkflow.New
+  nameWithType: DecisionWorkflow.DecisionWorkflow
+  nameWithType.vb: DecisionWorkflow.New
+- uid: BbQ.ChatWidgets.Workflows.DecisionWorkflow.InitialStep
+  name: InitialStep
+  href: BbQ.ChatWidgets.Workflows.DecisionWorkflow.html#BbQ_ChatWidgets_Workflows_DecisionWorkflow_InitialStep
+  commentId: P:BbQ.ChatWidgets.Workflows.DecisionWorkflow.InitialStep
+  fullName: BbQ.ChatWidgets.Workflows.DecisionWorkflow.InitialStep
+  nameWithType: DecisionWorkflow.InitialStep
+- uid: BbQ.ChatWidgets.Workflows.DecisionWorkflow.InitialStep*
+  name: InitialStep
+  href: BbQ.ChatWidgets.Workflows.DecisionWorkflow.html#BbQ_ChatWidgets_Workflows_DecisionWorkflow_InitialStep_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionWorkflow.InitialStep
+  fullName: BbQ.ChatWidgets.Workflows.DecisionWorkflow.InitialStep
+  nameWithType: DecisionWorkflow.InitialStep
+- uid: BbQ.ChatWidgets.Workflows.DecisionWorkflow.Render(System.String,System.String)
+  name: Render(string, string)
+  href: BbQ.ChatWidgets.Workflows.DecisionWorkflow.html#BbQ_ChatWidgets_Workflows_DecisionWorkflow_Render_System_String_System_String_
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionWorkflow.Render(System.String,System.String)
+  name.vb: Render(String, String)
+  fullName: BbQ.ChatWidgets.Workflows.DecisionWorkflow.Render(string, string)
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionWorkflow.Render(String, String)
+  nameWithType: DecisionWorkflow.Render(string, string)
+  nameWithType.vb: DecisionWorkflow.Render(String, String)
+- uid: BbQ.ChatWidgets.Workflows.DecisionWorkflow.Render*
+  name: Render
+  href: BbQ.ChatWidgets.Workflows.DecisionWorkflow.html#BbQ_ChatWidgets_Workflows_DecisionWorkflow_Render_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionWorkflow.Render
+  fullName: BbQ.ChatWidgets.Workflows.DecisionWorkflow.Render
+  nameWithType: DecisionWorkflow.Render
+- uid: BbQ.ChatWidgets.Workflows.DecisionWorkflow.TryAdvance(System.String,System.String,System.Object,System.String@)
+  name: TryAdvance(string, string, object?, out string)
+  href: BbQ.ChatWidgets.Workflows.DecisionWorkflow.html#BbQ_ChatWidgets_Workflows_DecisionWorkflow_TryAdvance_System_String_System_String_System_Object_System_String__
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionWorkflow.TryAdvance(System.String,System.String,System.Object,System.String@)
+  name.vb: TryAdvance(String, String, Object, String)
+  fullName: BbQ.ChatWidgets.Workflows.DecisionWorkflow.TryAdvance(string, string, object?, out string)
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionWorkflow.TryAdvance(String, String, Object, String)
+  nameWithType: DecisionWorkflow.TryAdvance(string, string, object?, out string)
+  nameWithType.vb: DecisionWorkflow.TryAdvance(String, String, Object, String)
+- uid: BbQ.ChatWidgets.Workflows.DecisionWorkflow.TryAdvance(System.String,System.String,System.String@)
+  name: TryAdvance(string, string, out string)
+  href: BbQ.ChatWidgets.Workflows.DecisionWorkflow.html#BbQ_ChatWidgets_Workflows_DecisionWorkflow_TryAdvance_System_String_System_String_System_String__
+  commentId: M:BbQ.ChatWidgets.Workflows.DecisionWorkflow.TryAdvance(System.String,System.String,System.String@)
+  name.vb: TryAdvance(String, String, String)
+  fullName: BbQ.ChatWidgets.Workflows.DecisionWorkflow.TryAdvance(string, string, out string)
+  fullName.vb: BbQ.ChatWidgets.Workflows.DecisionWorkflow.TryAdvance(String, String, String)
+  nameWithType: DecisionWorkflow.TryAdvance(string, string, out string)
+  nameWithType.vb: DecisionWorkflow.TryAdvance(String, String, String)
+- uid: BbQ.ChatWidgets.Workflows.DecisionWorkflow.TryAdvance*
+  name: TryAdvance
+  href: BbQ.ChatWidgets.Workflows.DecisionWorkflow.html#BbQ_ChatWidgets_Workflows_DecisionWorkflow_TryAdvance_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.DecisionWorkflow.TryAdvance
+  fullName: BbQ.ChatWidgets.Workflows.DecisionWorkflow.TryAdvance
+  nameWithType: DecisionWorkflow.TryAdvance
+- uid: BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions
+  name: GeneratedWorkflowSessions
+  href: BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.html
+  commentId: T:BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions
+  fullName: BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions
+  nameWithType: GeneratedWorkflowSessions
+- uid: BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.#ctor
+  name: GeneratedWorkflowSessions()
+  href: BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.html#BbQ_ChatWidgets_Workflows_GeneratedWorkflowSessions__ctor
+  commentId: M:BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.#ctor
+  name.vb: New()
+  fullName: BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.GeneratedWorkflowSessions()
+  fullName.vb: BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.New()
+  nameWithType: GeneratedWorkflowSessions.GeneratedWorkflowSessions()
+  nameWithType.vb: GeneratedWorkflowSessions.New()
+- uid: BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.#ctor*
+  name: GeneratedWorkflowSessions
+  href: BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.html#BbQ_ChatWidgets_Workflows_GeneratedWorkflowSessions__ctor_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.#ctor
+  name.vb: New
+  fullName: BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.GeneratedWorkflowSessions
+  fullName.vb: BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.New
+  nameWithType: GeneratedWorkflowSessions.GeneratedWorkflowSessions
+  nameWithType.vb: GeneratedWorkflowSessions.New
+- uid: BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.Dispose
+  name: Dispose()
+  href: BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.html#BbQ_ChatWidgets_Workflows_GeneratedWorkflowSessions_Dispose
+  commentId: M:BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.Dispose
+  fullName: BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.Dispose()
+  nameWithType: GeneratedWorkflowSessions.Dispose()
+- uid: BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.Dispose*
+  name: Dispose
+  href: BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.html#BbQ_ChatWidgets_Workflows_GeneratedWorkflowSessions_Dispose_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.Dispose
+  fullName: BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.Dispose
+  nameWithType: GeneratedWorkflowSessions.Dispose
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice
+  name: WorkflowChoice
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html
+  commentId: T:BbQ.ChatWidgets.Workflows.WorkflowChoice
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice
+  nameWithType: WorkflowChoice
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.#ctor(System.String,System.Int32,System.String)
+  name: WorkflowChoice(string, int, string?)
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice__ctor_System_String_System_Int32_System_String_
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowChoice.#ctor(System.String,System.Int32,System.String)
+  name.vb: New(String, Integer, String)
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.WorkflowChoice(string, int, string?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowChoice.New(String, Integer, String)
+  nameWithType: WorkflowChoice.WorkflowChoice(string, int, string?)
+  nameWithType.vb: WorkflowChoice.New(String, Integer, String)
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.#ctor*
+  name: WorkflowChoice
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice__ctor_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowChoice.#ctor
+  name.vb: New
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.WorkflowChoice
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowChoice.New
+  nameWithType: WorkflowChoice.WorkflowChoice
+  nameWithType.vb: WorkflowChoice.New
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.Deconstruct(System.String@,System.Int32@,System.String@)
+  name: Deconstruct(out string, out int, out string?)
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice_Deconstruct_System_String__System_Int32__System_String__
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowChoice.Deconstruct(System.String@,System.Int32@,System.String@)
+  name.vb: Deconstruct(String, Integer, String)
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.Deconstruct(out string, out int, out string?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowChoice.Deconstruct(String, Integer, String)
+  nameWithType: WorkflowChoice.Deconstruct(out string, out int, out string?)
+  nameWithType.vb: WorkflowChoice.Deconstruct(String, Integer, String)
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.Deconstruct*
+  name: Deconstruct
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice_Deconstruct_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowChoice.Deconstruct
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.Deconstruct
+  nameWithType: WorkflowChoice.Deconstruct
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.Equals(BbQ.ChatWidgets.Workflows.WorkflowChoice)
+  name: Equals(WorkflowChoice?)
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice_Equals_BbQ_ChatWidgets_Workflows_WorkflowChoice_
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowChoice.Equals(BbQ.ChatWidgets.Workflows.WorkflowChoice)
+  name.vb: Equals(WorkflowChoice)
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.Equals(BbQ.ChatWidgets.Workflows.WorkflowChoice?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowChoice.Equals(BbQ.ChatWidgets.Workflows.WorkflowChoice)
+  nameWithType: WorkflowChoice.Equals(WorkflowChoice?)
+  nameWithType.vb: WorkflowChoice.Equals(WorkflowChoice)
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.Equals(System.Object)
+  name: Equals(object?)
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice_Equals_System_Object_
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowChoice.Equals(System.Object)
+  name.vb: Equals(Object)
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.Equals(object?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowChoice.Equals(Object)
+  nameWithType: WorkflowChoice.Equals(object?)
+  nameWithType.vb: WorkflowChoice.Equals(Object)
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.Equals*
+  name: Equals
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice_Equals_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowChoice.Equals
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.Equals
+  nameWithType: WorkflowChoice.Equals
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.GetHashCode
+  name: GetHashCode()
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice_GetHashCode
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowChoice.GetHashCode
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.GetHashCode()
+  nameWithType: WorkflowChoice.GetHashCode()
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.GetHashCode*
+  name: GetHashCode
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice_GetHashCode_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowChoice.GetHashCode
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.GetHashCode
+  nameWithType: WorkflowChoice.GetHashCode
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.InputLabel
+  name: InputLabel
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice_InputLabel
+  commentId: P:BbQ.ChatWidgets.Workflows.WorkflowChoice.InputLabel
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.InputLabel
+  nameWithType: WorkflowChoice.InputLabel
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.InputLabel*
+  name: InputLabel
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice_InputLabel_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowChoice.InputLabel
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.InputLabel
+  nameWithType: WorkflowChoice.InputLabel
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.Label
+  name: Label
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice_Label
+  commentId: P:BbQ.ChatWidgets.Workflows.WorkflowChoice.Label
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.Label
+  nameWithType: WorkflowChoice.Label
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.Label*
+  name: Label
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice_Label_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowChoice.Label
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.Label
+  nameWithType: WorkflowChoice.Label
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.Next
+  name: Next
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice_Next
+  commentId: P:BbQ.ChatWidgets.Workflows.WorkflowChoice.Next
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.Next
+  nameWithType: WorkflowChoice.Next
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.Next*
+  name: Next
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice_Next_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowChoice.Next
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.Next
+  nameWithType: WorkflowChoice.Next
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.ToString
+  name: ToString()
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice_ToString
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowChoice.ToString
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.ToString()
+  nameWithType: WorkflowChoice.ToString()
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.ToString*
+  name: ToString
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice_ToString_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowChoice.ToString
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.ToString
+  nameWithType: WorkflowChoice.ToString
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.op_Equality(BbQ.ChatWidgets.Workflows.WorkflowChoice,BbQ.ChatWidgets.Workflows.WorkflowChoice)
+  name: operator ==(WorkflowChoice?, WorkflowChoice?)
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice_op_Equality_BbQ_ChatWidgets_Workflows_WorkflowChoice_BbQ_ChatWidgets_Workflows_WorkflowChoice_
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowChoice.op_Equality(BbQ.ChatWidgets.Workflows.WorkflowChoice,BbQ.ChatWidgets.Workflows.WorkflowChoice)
+  name.vb: =(WorkflowChoice, WorkflowChoice)
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.operator ==(BbQ.ChatWidgets.Workflows.WorkflowChoice?, BbQ.ChatWidgets.Workflows.WorkflowChoice?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowChoice.=(BbQ.ChatWidgets.Workflows.WorkflowChoice, BbQ.ChatWidgets.Workflows.WorkflowChoice)
+  nameWithType: WorkflowChoice.operator ==(WorkflowChoice?, WorkflowChoice?)
+  nameWithType.vb: WorkflowChoice.=(WorkflowChoice, WorkflowChoice)
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.op_Equality*
+  name: operator ==
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice_op_Equality_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowChoice.op_Equality
+  name.vb: =
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.operator ==
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowChoice.=
+  nameWithType: WorkflowChoice.operator ==
+  nameWithType.vb: WorkflowChoice.=
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.op_Inequality(BbQ.ChatWidgets.Workflows.WorkflowChoice,BbQ.ChatWidgets.Workflows.WorkflowChoice)
+  name: operator !=(WorkflowChoice?, WorkflowChoice?)
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice_op_Inequality_BbQ_ChatWidgets_Workflows_WorkflowChoice_BbQ_ChatWidgets_Workflows_WorkflowChoice_
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowChoice.op_Inequality(BbQ.ChatWidgets.Workflows.WorkflowChoice,BbQ.ChatWidgets.Workflows.WorkflowChoice)
+  name.vb: <>(WorkflowChoice, WorkflowChoice)
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.operator !=(BbQ.ChatWidgets.Workflows.WorkflowChoice?, BbQ.ChatWidgets.Workflows.WorkflowChoice?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowChoice.<>(BbQ.ChatWidgets.Workflows.WorkflowChoice, BbQ.ChatWidgets.Workflows.WorkflowChoice)
+  nameWithType: WorkflowChoice.operator !=(WorkflowChoice?, WorkflowChoice?)
+  nameWithType.vb: WorkflowChoice.<>(WorkflowChoice, WorkflowChoice)
+- uid: BbQ.ChatWidgets.Workflows.WorkflowChoice.op_Inequality*
+  name: operator !=
+  href: BbQ.ChatWidgets.Workflows.WorkflowChoice.html#BbQ_ChatWidgets_Workflows_WorkflowChoice_op_Inequality_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowChoice.op_Inequality
+  name.vb: <>
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowChoice.operator !=
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowChoice.<>
+  nameWithType: WorkflowChoice.operator !=
+  nameWithType.vb: WorkflowChoice.<>
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode
+  name: WorkflowNode
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html
+  commentId: T:BbQ.ChatWidgets.Workflows.WorkflowNode
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode
+  nameWithType: WorkflowNode
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.#ctor(System.String,System.Collections.Generic.IReadOnlyList{BbQ.ChatWidgets.Workflows.WorkflowChoice},System.String)
+  name: WorkflowNode(string, IReadOnlyList<WorkflowChoice>, string?)
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode__ctor_System_String_System_Collections_Generic_IReadOnlyList_BbQ_ChatWidgets_Workflows_WorkflowChoice__System_String_
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowNode.#ctor(System.String,System.Collections.Generic.IReadOnlyList{BbQ.ChatWidgets.Workflows.WorkflowChoice},System.String)
+  name.vb: New(String, IReadOnlyList(Of WorkflowChoice), String)
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.WorkflowNode(string, System.Collections.Generic.IReadOnlyList<BbQ.ChatWidgets.Workflows.WorkflowChoice>, string?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowNode.New(String, System.Collections.Generic.IReadOnlyList(Of BbQ.ChatWidgets.Workflows.WorkflowChoice), String)
+  nameWithType: WorkflowNode.WorkflowNode(string, IReadOnlyList<WorkflowChoice>, string?)
+  nameWithType.vb: WorkflowNode.New(String, IReadOnlyList(Of WorkflowChoice), String)
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.#ctor*
+  name: WorkflowNode
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode__ctor_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowNode.#ctor
+  name.vb: New
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.WorkflowNode
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowNode.New
+  nameWithType: WorkflowNode.WorkflowNode
+  nameWithType.vb: WorkflowNode.New
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.Choices
+  name: Choices
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode_Choices
+  commentId: P:BbQ.ChatWidgets.Workflows.WorkflowNode.Choices
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.Choices
+  nameWithType: WorkflowNode.Choices
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.Choices*
+  name: Choices
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode_Choices_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowNode.Choices
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.Choices
+  nameWithType: WorkflowNode.Choices
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.Content
+  name: Content
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode_Content
+  commentId: P:BbQ.ChatWidgets.Workflows.WorkflowNode.Content
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.Content
+  nameWithType: WorkflowNode.Content
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.Content*
+  name: Content
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode_Content_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowNode.Content
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.Content
+  nameWithType: WorkflowNode.Content
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.Deconstruct(System.String@,System.Collections.Generic.IReadOnlyList{BbQ.ChatWidgets.Workflows.WorkflowChoice}@,System.String@)
+  name: Deconstruct(out string, out IReadOnlyList<WorkflowChoice>, out string?)
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode_Deconstruct_System_String__System_Collections_Generic_IReadOnlyList_BbQ_ChatWidgets_Workflows_WorkflowChoice___System_String__
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowNode.Deconstruct(System.String@,System.Collections.Generic.IReadOnlyList{BbQ.ChatWidgets.Workflows.WorkflowChoice}@,System.String@)
+  name.vb: Deconstruct(String, IReadOnlyList(Of WorkflowChoice), String)
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.Deconstruct(out string, out System.Collections.Generic.IReadOnlyList<BbQ.ChatWidgets.Workflows.WorkflowChoice>, out string?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowNode.Deconstruct(String, System.Collections.Generic.IReadOnlyList(Of BbQ.ChatWidgets.Workflows.WorkflowChoice), String)
+  nameWithType: WorkflowNode.Deconstruct(out string, out IReadOnlyList<WorkflowChoice>, out string?)
+  nameWithType.vb: WorkflowNode.Deconstruct(String, IReadOnlyList(Of WorkflowChoice), String)
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.Deconstruct*
+  name: Deconstruct
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode_Deconstruct_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowNode.Deconstruct
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.Deconstruct
+  nameWithType: WorkflowNode.Deconstruct
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.Equals(BbQ.ChatWidgets.Workflows.WorkflowNode)
+  name: Equals(WorkflowNode?)
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode_Equals_BbQ_ChatWidgets_Workflows_WorkflowNode_
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowNode.Equals(BbQ.ChatWidgets.Workflows.WorkflowNode)
+  name.vb: Equals(WorkflowNode)
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.Equals(BbQ.ChatWidgets.Workflows.WorkflowNode?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowNode.Equals(BbQ.ChatWidgets.Workflows.WorkflowNode)
+  nameWithType: WorkflowNode.Equals(WorkflowNode?)
+  nameWithType.vb: WorkflowNode.Equals(WorkflowNode)
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.Equals(System.Object)
+  name: Equals(object?)
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode_Equals_System_Object_
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowNode.Equals(System.Object)
+  name.vb: Equals(Object)
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.Equals(object?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowNode.Equals(Object)
+  nameWithType: WorkflowNode.Equals(object?)
+  nameWithType.vb: WorkflowNode.Equals(Object)
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.Equals*
+  name: Equals
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode_Equals_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowNode.Equals
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.Equals
+  nameWithType: WorkflowNode.Equals
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.GetHashCode
+  name: GetHashCode()
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode_GetHashCode
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowNode.GetHashCode
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.GetHashCode()
+  nameWithType: WorkflowNode.GetHashCode()
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.GetHashCode*
+  name: GetHashCode
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode_GetHashCode_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowNode.GetHashCode
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.GetHashCode
+  nameWithType: WorkflowNode.GetHashCode
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.Hint
+  name: Hint
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode_Hint
+  commentId: P:BbQ.ChatWidgets.Workflows.WorkflowNode.Hint
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.Hint
+  nameWithType: WorkflowNode.Hint
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.Hint*
+  name: Hint
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode_Hint_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowNode.Hint
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.Hint
+  nameWithType: WorkflowNode.Hint
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.ToString
+  name: ToString()
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode_ToString
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowNode.ToString
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.ToString()
+  nameWithType: WorkflowNode.ToString()
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.ToString*
+  name: ToString
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode_ToString_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowNode.ToString
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.ToString
+  nameWithType: WorkflowNode.ToString
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.op_Equality(BbQ.ChatWidgets.Workflows.WorkflowNode,BbQ.ChatWidgets.Workflows.WorkflowNode)
+  name: operator ==(WorkflowNode?, WorkflowNode?)
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode_op_Equality_BbQ_ChatWidgets_Workflows_WorkflowNode_BbQ_ChatWidgets_Workflows_WorkflowNode_
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowNode.op_Equality(BbQ.ChatWidgets.Workflows.WorkflowNode,BbQ.ChatWidgets.Workflows.WorkflowNode)
+  name.vb: =(WorkflowNode, WorkflowNode)
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.operator ==(BbQ.ChatWidgets.Workflows.WorkflowNode?, BbQ.ChatWidgets.Workflows.WorkflowNode?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowNode.=(BbQ.ChatWidgets.Workflows.WorkflowNode, BbQ.ChatWidgets.Workflows.WorkflowNode)
+  nameWithType: WorkflowNode.operator ==(WorkflowNode?, WorkflowNode?)
+  nameWithType.vb: WorkflowNode.=(WorkflowNode, WorkflowNode)
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.op_Equality*
+  name: operator ==
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode_op_Equality_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowNode.op_Equality
+  name.vb: =
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.operator ==
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowNode.=
+  nameWithType: WorkflowNode.operator ==
+  nameWithType.vb: WorkflowNode.=
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.op_Inequality(BbQ.ChatWidgets.Workflows.WorkflowNode,BbQ.ChatWidgets.Workflows.WorkflowNode)
+  name: operator !=(WorkflowNode?, WorkflowNode?)
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode_op_Inequality_BbQ_ChatWidgets_Workflows_WorkflowNode_BbQ_ChatWidgets_Workflows_WorkflowNode_
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowNode.op_Inequality(BbQ.ChatWidgets.Workflows.WorkflowNode,BbQ.ChatWidgets.Workflows.WorkflowNode)
+  name.vb: <>(WorkflowNode, WorkflowNode)
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.operator !=(BbQ.ChatWidgets.Workflows.WorkflowNode?, BbQ.ChatWidgets.Workflows.WorkflowNode?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowNode.<>(BbQ.ChatWidgets.Workflows.WorkflowNode, BbQ.ChatWidgets.Workflows.WorkflowNode)
+  nameWithType: WorkflowNode.operator !=(WorkflowNode?, WorkflowNode?)
+  nameWithType.vb: WorkflowNode.<>(WorkflowNode, WorkflowNode)
+- uid: BbQ.ChatWidgets.Workflows.WorkflowNode.op_Inequality*
+  name: operator !=
+  href: BbQ.ChatWidgets.Workflows.WorkflowNode.html#BbQ_ChatWidgets_Workflows_WorkflowNode_op_Inequality_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowNode.op_Inequality
+  name.vb: <>
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowNode.operator !=
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowNode.<>
+  nameWithType: WorkflowNode.operator !=
+  nameWithType.vb: WorkflowNode.<>
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget
+  name: WorkflowWidget
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html
+  commentId: T:BbQ.ChatWidgets.Workflows.WorkflowWidget
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget
+  nameWithType: WorkflowWidget
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.#ctor(System.String,System.String,System.Collections.Generic.IReadOnlyList{BbQ.ChatWidgets.Workflows.WorkflowNode})
+  name: WorkflowWidget(string, string, IReadOnlyList<WorkflowNode>)
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget__ctor_System_String_System_String_System_Collections_Generic_IReadOnlyList_BbQ_ChatWidgets_Workflows_WorkflowNode__
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowWidget.#ctor(System.String,System.String,System.Collections.Generic.IReadOnlyList{BbQ.ChatWidgets.Workflows.WorkflowNode})
+  name.vb: New(String, String, IReadOnlyList(Of WorkflowNode))
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.WorkflowWidget(string, string, System.Collections.Generic.IReadOnlyList<BbQ.ChatWidgets.Workflows.WorkflowNode>)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowWidget.New(String, String, System.Collections.Generic.IReadOnlyList(Of BbQ.ChatWidgets.Workflows.WorkflowNode))
+  nameWithType: WorkflowWidget.WorkflowWidget(string, string, IReadOnlyList<WorkflowNode>)
+  nameWithType.vb: WorkflowWidget.New(String, String, IReadOnlyList(Of WorkflowNode))
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.#ctor*
+  name: WorkflowWidget
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget__ctor_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowWidget.#ctor
+  name.vb: New
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.WorkflowWidget
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowWidget.New
+  nameWithType: WorkflowWidget.WorkflowWidget
+  nameWithType.vb: WorkflowWidget.New
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.Deconstruct(System.String@,System.String@,System.Collections.Generic.IReadOnlyList{BbQ.ChatWidgets.Workflows.WorkflowNode}@)
+  name: Deconstruct(out string, out string, out IReadOnlyList<WorkflowNode>)
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_Deconstruct_System_String__System_String__System_Collections_Generic_IReadOnlyList_BbQ_ChatWidgets_Workflows_WorkflowNode___
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowWidget.Deconstruct(System.String@,System.String@,System.Collections.Generic.IReadOnlyList{BbQ.ChatWidgets.Workflows.WorkflowNode}@)
+  name.vb: Deconstruct(String, String, IReadOnlyList(Of WorkflowNode))
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.Deconstruct(out string, out string, out System.Collections.Generic.IReadOnlyList<BbQ.ChatWidgets.Workflows.WorkflowNode>)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowWidget.Deconstruct(String, String, System.Collections.Generic.IReadOnlyList(Of BbQ.ChatWidgets.Workflows.WorkflowNode))
+  nameWithType: WorkflowWidget.Deconstruct(out string, out string, out IReadOnlyList<WorkflowNode>)
+  nameWithType.vb: WorkflowWidget.Deconstruct(String, String, IReadOnlyList(Of WorkflowNode))
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.Deconstruct*
+  name: Deconstruct
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_Deconstruct_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowWidget.Deconstruct
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.Deconstruct
+  nameWithType: WorkflowWidget.Deconstruct
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.EqualityContract
+  name: EqualityContract
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_EqualityContract
+  commentId: P:BbQ.ChatWidgets.Workflows.WorkflowWidget.EqualityContract
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.EqualityContract
+  nameWithType: WorkflowWidget.EqualityContract
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.EqualityContract*
+  name: EqualityContract
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_EqualityContract_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowWidget.EqualityContract
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.EqualityContract
+  nameWithType: WorkflowWidget.EqualityContract
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.Equals(BbQ.ChatWidgets.Models.ChatWidget)
+  name: Equals(ChatWidget?)
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_Equals_BbQ_ChatWidgets_Models_ChatWidget_
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowWidget.Equals(BbQ.ChatWidgets.Models.ChatWidget)
+  name.vb: Equals(ChatWidget)
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.Equals(BbQ.ChatWidgets.Models.ChatWidget?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowWidget.Equals(BbQ.ChatWidgets.Models.ChatWidget)
+  nameWithType: WorkflowWidget.Equals(ChatWidget?)
+  nameWithType.vb: WorkflowWidget.Equals(ChatWidget)
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.Equals(BbQ.ChatWidgets.Workflows.WorkflowWidget)
+  name: Equals(WorkflowWidget?)
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_Equals_BbQ_ChatWidgets_Workflows_WorkflowWidget_
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowWidget.Equals(BbQ.ChatWidgets.Workflows.WorkflowWidget)
+  name.vb: Equals(WorkflowWidget)
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.Equals(BbQ.ChatWidgets.Workflows.WorkflowWidget?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowWidget.Equals(BbQ.ChatWidgets.Workflows.WorkflowWidget)
+  nameWithType: WorkflowWidget.Equals(WorkflowWidget?)
+  nameWithType.vb: WorkflowWidget.Equals(WorkflowWidget)
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.Equals(System.Object)
+  name: Equals(object?)
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_Equals_System_Object_
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowWidget.Equals(System.Object)
+  name.vb: Equals(Object)
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.Equals(object?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowWidget.Equals(Object)
+  nameWithType: WorkflowWidget.Equals(object?)
+  nameWithType.vb: WorkflowWidget.Equals(Object)
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.Equals*
+  name: Equals
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_Equals_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowWidget.Equals
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.Equals
+  nameWithType: WorkflowWidget.Equals
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.GetHashCode
+  name: GetHashCode()
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_GetHashCode
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowWidget.GetHashCode
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.GetHashCode()
+  nameWithType: WorkflowWidget.GetHashCode()
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.GetHashCode*
+  name: GetHashCode
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_GetHashCode_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowWidget.GetHashCode
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.GetHashCode
+  nameWithType: WorkflowWidget.GetHashCode
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.PrintMembers(System.Text.StringBuilder)
+  name: PrintMembers(StringBuilder)
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_PrintMembers_System_Text_StringBuilder_
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowWidget.PrintMembers(System.Text.StringBuilder)
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.PrintMembers(System.Text.StringBuilder)
+  nameWithType: WorkflowWidget.PrintMembers(StringBuilder)
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.PrintMembers*
+  name: PrintMembers
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_PrintMembers_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowWidget.PrintMembers
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.PrintMembers
+  nameWithType: WorkflowWidget.PrintMembers
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.Purpose
+  name: Purpose
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_Purpose
+  commentId: P:BbQ.ChatWidgets.Workflows.WorkflowWidget.Purpose
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.Purpose
+  nameWithType: WorkflowWidget.Purpose
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.Purpose*
+  name: Purpose
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_Purpose_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowWidget.Purpose
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.Purpose
+  nameWithType: WorkflowWidget.Purpose
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.Steps
+  name: Steps
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_Steps
+  commentId: P:BbQ.ChatWidgets.Workflows.WorkflowWidget.Steps
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.Steps
+  nameWithType: WorkflowWidget.Steps
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.Steps*
+  name: Steps
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_Steps_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowWidget.Steps
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.Steps
+  nameWithType: WorkflowWidget.Steps
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.ToString
+  name: ToString()
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_ToString
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowWidget.ToString
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.ToString()
+  nameWithType: WorkflowWidget.ToString()
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.ToString*
+  name: ToString
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_ToString_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowWidget.ToString
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.ToString
+  nameWithType: WorkflowWidget.ToString
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.op_Equality(BbQ.ChatWidgets.Workflows.WorkflowWidget,BbQ.ChatWidgets.Workflows.WorkflowWidget)
+  name: operator ==(WorkflowWidget?, WorkflowWidget?)
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_op_Equality_BbQ_ChatWidgets_Workflows_WorkflowWidget_BbQ_ChatWidgets_Workflows_WorkflowWidget_
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowWidget.op_Equality(BbQ.ChatWidgets.Workflows.WorkflowWidget,BbQ.ChatWidgets.Workflows.WorkflowWidget)
+  name.vb: =(WorkflowWidget, WorkflowWidget)
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.operator ==(BbQ.ChatWidgets.Workflows.WorkflowWidget?, BbQ.ChatWidgets.Workflows.WorkflowWidget?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowWidget.=(BbQ.ChatWidgets.Workflows.WorkflowWidget, BbQ.ChatWidgets.Workflows.WorkflowWidget)
+  nameWithType: WorkflowWidget.operator ==(WorkflowWidget?, WorkflowWidget?)
+  nameWithType.vb: WorkflowWidget.=(WorkflowWidget, WorkflowWidget)
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.op_Equality*
+  name: operator ==
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_op_Equality_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowWidget.op_Equality
+  name.vb: =
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.operator ==
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowWidget.=
+  nameWithType: WorkflowWidget.operator ==
+  nameWithType.vb: WorkflowWidget.=
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.op_Inequality(BbQ.ChatWidgets.Workflows.WorkflowWidget,BbQ.ChatWidgets.Workflows.WorkflowWidget)
+  name: operator !=(WorkflowWidget?, WorkflowWidget?)
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_op_Inequality_BbQ_ChatWidgets_Workflows_WorkflowWidget_BbQ_ChatWidgets_Workflows_WorkflowWidget_
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowWidget.op_Inequality(BbQ.ChatWidgets.Workflows.WorkflowWidget,BbQ.ChatWidgets.Workflows.WorkflowWidget)
+  name.vb: <>(WorkflowWidget, WorkflowWidget)
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.operator !=(BbQ.ChatWidgets.Workflows.WorkflowWidget?, BbQ.ChatWidgets.Workflows.WorkflowWidget?)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowWidget.<>(BbQ.ChatWidgets.Workflows.WorkflowWidget, BbQ.ChatWidgets.Workflows.WorkflowWidget)
+  nameWithType: WorkflowWidget.operator !=(WorkflowWidget?, WorkflowWidget?)
+  nameWithType.vb: WorkflowWidget.<>(WorkflowWidget, WorkflowWidget)
+- uid: BbQ.ChatWidgets.Workflows.WorkflowWidget.op_Inequality*
+  name: operator !=
+  href: BbQ.ChatWidgets.Workflows.WorkflowWidget.html#BbQ_ChatWidgets_Workflows_WorkflowWidget_op_Inequality_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowWidget.op_Inequality
+  name.vb: <>
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowWidget.operator !=
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowWidget.<>
+  nameWithType: WorkflowWidget.operator !=
+  nameWithType.vb: WorkflowWidget.<>

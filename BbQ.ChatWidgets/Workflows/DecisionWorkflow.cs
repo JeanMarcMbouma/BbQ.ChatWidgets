@@ -4,7 +4,12 @@ using Microsoft.Extensions.AI;
 namespace BbQ.ChatWidgets.Workflows;
 
 /// <summary>A widget action available at this step and the step it leads to.</summary>
-public sealed record DecisionRoute(ChatWidget Widget, string NextStep);
+public sealed record DecisionRoute(ChatWidget Widget, string NextStep)
+{
+    /// <summary>Optional host-side predicate for the submitted payload. Guarded routes require a payload.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public Func<object, bool>? AcceptsPayload { get; init; }
+}
 
 /// <summary>A decision gate. A step with zero routes ends the workflow.</summary>
 public sealed record DecisionStep(string Id, string Content, IReadOnlyList<DecisionRoute> Routes,
@@ -60,13 +65,17 @@ public sealed class DecisionWorkflow
 
     /// <summary>Resolves an offered action. An unavailable action leaves the current step in place.</summary>
     public bool TryAdvance(string currentStep, string action, out string nextStep)
+        => TryAdvance(currentStep, action, null, out nextStep);
+
+    /// <summary>Resolves the action only if its route accepts the submitted payload.</summary>
+    public bool TryAdvance(string currentStep, string action, object? payload, out string nextStep)
     {
         nextStep = currentStep;
         if (!steps.TryGetValue(currentStep, out var step))
             return false;
 
         var route = step.Routes.FirstOrDefault(candidate => candidate.Widget.Action == action);
-        if (route is null)
+        if (route is null || (route.AcceptsPayload is { } accepts && (payload is null || !accepts(payload))))
             return false;
 
         nextStep = route.NextStep;

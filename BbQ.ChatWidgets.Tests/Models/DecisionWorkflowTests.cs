@@ -35,6 +35,33 @@ public class DecisionWorkflowTests
         Assert.False(flow.TryAdvance(published, "publish", out _));
     }
 
+    private sealed record ChangeRequest(string Reason);
+
+    [Fact]
+    public void ChecksTheMatchingRoutesPayloadBeforeAdvancing()
+    {
+        var evaluations = 0;
+        var submit = new DecisionRoute(new ButtonWidget("Return", "return"), "returned")
+        {
+            AcceptsPayload = payload =>
+            {
+                evaluations++;
+                return payload is ChangeRequest request && !string.IsNullOrWhiteSpace(request.Reason);
+            }
+        };
+        var flow = new DecisionWorkflow("review", [new("review", "Review", [submit]), new("returned", "Returned", [])]);
+        Assert.False(flow.TryAdvance("review", "return", out var next));
+        Assert.Equal("review", next);
+        Assert.False(flow.TryAdvance("review", "unknown", new ChangeRequest("Correct the quantity"), out _));
+        Assert.Equal(0, evaluations);
+        Assert.False(flow.TryAdvance("review", "return", 42, out _));
+        Assert.False(flow.TryAdvance("review", "return", new ChangeRequest(" "), out next));
+        Assert.Equal("review", next);
+        Assert.True(flow.TryAdvance("review", "return", new ChangeRequest("Correct the quantity"), out next));
+        Assert.Equal("returned", next);
+        Assert.Equal(3, evaluations);
+    }
+
     [Fact]
     public void RejectsUndefinedDestinationsAndAmbiguousActions()
     {

@@ -63,12 +63,16 @@
     {
         if (selected == PurchaseExample)
         {
-            if (PurchaseReview.Workflow.TryAdvance(currentStep, action.Action, out var next))
+            if (PurchaseReview.Workflow.TryAdvance(currentStep, action.Action, action.Payload, out var next))
             {
                 currentStep = next;
                 decisionTurn = PurchaseReview.Workflow.Render(next);
                 result = decisionTurn.Widgets?.Count == 0 ? "Workflow complete." : "Review the available actions above.";
                 revision++;
+            }
+            else if (currentStep == "reason" && action.Action == "submit_reason")
+            {
+                result = "Enter a reason with at least 10 characters.";
             }
             return;
         }

@@ -22,12 +22,22 @@ var workflow = new DecisionWorkflow("draft", [
 var turn = workflow.Render(workflow.InitialStep, threadId);
 ```
 
-Send the turn through your usual chat response. To customise a gate, change its copy, supply a different widget, or add another route. For example, a form can collect a reason for returning a draft. The route uses the widget's action identifier. The host validates its payload.
+Send the turn through your usual chat response. To customise a gate, change its copy, supply a different widget, or add another route. For example, a form can collect a reason for returning a draft. The route uses the widget's action identifier. Set `AcceptsPayload` on a route to evaluate submitted data before advancing. For example, a host that binds input to a `ChangeRequest` record can use this gate:
+
+```csharp
+var returnRoute = new DecisionRoute(reasonForm, "editing")
+{
+    AcceptsPayload = payload => payload is ChangeRequest request
+        && !string.IsNullOrWhiteSpace(request.Reason)
+};
+```
+
+Pass the bound record, JSON element, or form dictionary your handler receives. The predicate receives that same object. If the payload is missing or the predicate returns false, the workflow returns false and keeps the current step. Unguarded routes still accept the original action-only overload.
 
 ## Handle decisions on the server
 
 1. Load the workflow instance and its current step and revision from your store. Check the caller's permission for this record and action.
-2. Call `workflow.TryAdvance(currentStep, action, out var nextStep)`. A false result means the action is unavailable. Render the stored step again if the client needs to refresh.
+2. Call `workflow.TryAdvance(currentStep, action, payload, out var nextStep)`. A false result means the action is unavailable or its gate rejected the payload. Render the stored step again if the client needs to refresh.
 3. Validate the payload and perform the domain operation. Persist the transition using the expected revision. Couple side effects and state updates transactionally or through an idempotent outbox so duplicate clicks and stale tabs cannot repeat the operation.
 4. Return `workflow.Render(nextStep, threadId)` after the transition succeeds. Terminal steps have an empty widget list.
 

@@ -1064,7 +1064,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BbQ.ChatWidgets.Models.ChatWidgetConverter",
-      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Models.ChatWidgetConverter.yml\" sourcestartlinenumber=\"1\">Custom JSON converter for ChatWidget that handles both built-in and custom widgets.</p>\n"
+      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Models.ChatWidgetConverter.yml\" sourcestartlinenumber=\"1\">Custom JSON converter for built-in and registered custom widgets.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -2801,6 +2801,34 @@
       "IsMRef": true,
       "Title": "BbQ.ChatWidgets.Workflows.WorkflowNode",
       "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Workflows.WorkflowNode.yml\" sourcestartlinenumber=\"1\">One prompt, its available choices, and optional pre-approval copy.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowStepChoice.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BbQ.ChatWidgets.Workflows.WorkflowStepChoice.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BbQ.ChatWidgets.Workflows.WorkflowStepChoice",
+      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Workflows.WorkflowStepChoice.yml\" sourcestartlinenumber=\"1\">A choice and its server-issued action identifier.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowStepState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "BbQ.ChatWidgets.Workflows.WorkflowStepState.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BbQ.ChatWidgets.Workflows.WorkflowStepState",
+      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Workflows.WorkflowStepState.yml\" sourcestartlinenumber=\"1\">Server-owned snapshot of the current step in a workflow.</p>\n"
     },
     {
       "type": "ManagedReference",

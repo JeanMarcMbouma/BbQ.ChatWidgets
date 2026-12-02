@@ -9,7 +9,7 @@
       <meta name="viewport" content="width=device-width">
       <meta name="title" content="Class ChatWidgetConverter | BbQ.ChatWidgets ">
     
-    <meta name="description" content="Custom JSON converter for ChatWidget that handles both built-in and custom widgets.">
+    <meta name="description" content="Custom JSON converter for built-in and registered custom widgets.">
       <link rel="shortcut icon" href="favicon.ico">
       <link rel="stylesheet" href="styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="styles/docfx.css">
@@ -74,7 +74,7 @@
 
 
   <h1 id="BbQ_ChatWidgets_Models_ChatWidgetConverter" data-uid="BbQ.ChatWidgets.Models.ChatWidgetConverter" class="text-break">Class ChatWidgetConverter</h1>
-  <div class="markdown level0 summary"><p>Custom JSON converter for ChatWidget that handles both built-in and custom widgets.</p>
+  <div class="markdown level0 summary"><p>Custom JSON converter for built-in and registered custom widgets.</p>
 </div>
   <div class="markdown level0 conceptual"></div>
   <div class="inheritance">
@@ -123,11 +123,6 @@
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public sealed class ChatWidgetConverter : JsonConverter&lt;ChatWidget&gt;</code></pre>
   </div>
-  <h5 id="BbQ_ChatWidgets_Models_ChatWidgetConverter_remarks"><strong>Remarks</strong></h5>
-  <div class="markdown level0 remarks"><p>This converter enables polymorphic deserialization of ChatWidget types, including custom ones
-registered in ICustomWidgetRegistry. It works alongside the standard JsonPolymorphic
-attributes for built-in types but provides fallback support for custom widgets.</p>
-</div>
   <h3 id="constructors">Constructors
 </h3>
 
@@ -136,7 +131,7 @@ attributes for built-in types but provides fallback support for custom widgets.<
   </span>
   <a id="BbQ_ChatWidgets_Models_ChatWidgetConverter__ctor_" data-uid="BbQ.ChatWidgets.Models.ChatWidgetConverter.#ctor*"></a>
   <h4 id="BbQ_ChatWidgets_Models_ChatWidgetConverter__ctor_BbQ_ChatWidgets_Abstractions_IWidgetRegistry_" data-uid="BbQ.ChatWidgets.Models.ChatWidgetConverter.#ctor(BbQ.ChatWidgets.Abstractions.IWidgetRegistry)">ChatWidgetConverter(IWidgetRegistry)</h4>
-  <div class="markdown level1 summary"><p>Custom JSON converter for ChatWidget that handles both built-in and custom widgets.</p>
+  <div class="markdown level1 summary"><p>Custom JSON converter for built-in and registered custom widgets.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -160,11 +155,6 @@ attributes for built-in types but provides fallback support for custom widgets.<
       </tr>
     </tbody>
   </table>
-  <h5 id="BbQ_ChatWidgets_Models_ChatWidgetConverter__ctor_BbQ_ChatWidgets_Abstractions_IWidgetRegistry__remarks">Remarks</h5>
-  <div class="markdown level1 remarks"><p>This converter enables polymorphic deserialization of ChatWidget types, including custom ones
-registered in ICustomWidgetRegistry. It works alongside the standard JsonPolymorphic
-attributes for built-in types but provides fallback support for custom widgets.</p>
-</div>
   <h3 id="methods">Methods
 </h3>
 
@@ -193,7 +183,8 @@ attributes for built-in types but provides fallback support for custom widgets.<
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></td>
         <td><span class="parametername">typeToConvert</span></td>
-        <td></td>
+        <td><p>The type to compare against.</p>
+</td>
       </tr>
     </tbody>
   </table>
@@ -208,7 +199,8 @@ attributes for built-in types but provides fallback support for custom widgets.<
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
-        <td></td>
+        <td><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the type can be converted; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+</td>
       </tr>
     </tbody>
   </table>
@@ -240,17 +232,20 @@ attributes for built-in types but provides fallback support for custom widgets.<
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.utf8jsonreader">Utf8JsonReader</a></td>
         <td><span class="parametername">reader</span></td>
-        <td></td>
+        <td><p>The reader.</p>
+</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></td>
         <td><span class="parametername">typeToConvert</span></td>
-        <td></td>
+        <td><p>The type to convert.</p>
+</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonserializeroptions">JsonSerializerOptions</a></td>
         <td><span class="parametername">options</span></td>
-        <td></td>
+        <td><p>An object that specifies serialization options to use.</p>
+</td>
       </tr>
     </tbody>
   </table>
@@ -265,27 +260,13 @@ attributes for built-in types but provides fallback support for custom widgets.<
     <tbody>
       <tr>
         <td><a class="xref" href="BbQ.ChatWidgets.Models.ChatWidget.html">ChatWidget</a></td>
-        <td></td>
+        <td><p>The converted value.</p>
+</td>
       </tr>
     </tbody>
   </table>
   <h5 class="overrides">Overrides</h5>
   <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.jsonconverter-1.read">JsonConverter&lt;ChatWidget&gt;.Read(ref Utf8JsonReader, Type, JsonSerializerOptions)</a></div>
-  <h5 class="exceptions">Exceptions</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Condition</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonexception">JsonException</a></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
 
   <span class="small pull-right mobile-hide">
     <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Models/ChatWidgetConverter.cs">View Source</a>
@@ -312,17 +293,20 @@ attributes for built-in types but provides fallback support for custom widgets.<
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.utf8jsonwriter">Utf8JsonWriter</a></td>
         <td><span class="parametername">writer</span></td>
-        <td></td>
+        <td><p>The writer to write to.</p>
+</td>
       </tr>
       <tr>
         <td><a class="xref" href="BbQ.ChatWidgets.Models.ChatWidget.html">ChatWidget</a></td>
         <td><span class="parametername">value</span></td>
-        <td></td>
+        <td><p>The value to convert to JSON.</p>
+</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonserializeroptions">JsonSerializerOptions</a></td>
         <td><span class="parametername">options</span></td>
-        <td></td>
+        <td><p>An object that specifies serialization options to use.</p>
+</td>
       </tr>
     </tbody>
   </table>

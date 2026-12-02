@@ -104,6 +104,31 @@
 </tr>
 </tbody>
 </table>
+<h2 id="try-order-cancellation-and-refund-review">Try order cancellation and refund review</h2>
+<p>Open <strong>Basic Chat</strong> in the React, Angular, or Blazor sample and select <strong>Order cancellation and refund review</strong>. The sample asks the model to generate a workflow for a fictional unshipped order with a £48 refund. <strong>Keep order</strong> ends the workflow. <strong>Review refund</strong> opens a confirmation step where the reviewer supplies a reason before confirming. All outcomes use sample data.</p>
+<p>For a local model, point the sample backend at your running llama.cpp server.</p>
+<pre><code class="lang-powershell">$env:OpenAI__Endpoint = 'http://127.0.0.1:8080/v1'
+$env:OpenAI__ModelId = 'local-model'
+$env:OpenAI__UseStructuredResponses = 'true'
+# Set OpenAI__ApiKey to the server key, or a placeholder for an unauthenticated local server.
+dotnet run --project Sample/BbQ.ChatWidgets.Sample.Blazor
+</code></pre>
+<p>For a hosted OpenAI model, use the hosted endpoint and a model that supports function calling. Supply its API key through configuration or a secret store.</p>
+<pre><code class="lang-powershell">$env:OpenAI__Endpoint = 'https://api.openai.com/v1'
+$env:OpenAI__UseStructuredResponses = 'false'
+# Set OpenAI__ModelId to your hosted model.
+dotnet run --project Sample/BbQ.ChatWidgets.Sample.Blazor
+</code></pre>
+<p>Either command can target <code>Sample/BbQ.ChatWidgets.Sample.React</code> or <code>Sample/BbQ.ChatWidgets.Sample.Angular</code> instead. Local structured responses and hosted tool calls enter the same workflow validator. The client sends the initial prompt to <code>/api/chat/message</code>, then sends each workflow choice and the same thread ID to <code>/api/chat/action</code>. The server advances the graph without another model call.</p>
+<h2 id="try-a-host-owned-damaged-shipment-review">Try a host-owned damaged shipment review</h2>
+<p>Open <strong>Basic Chat</strong> in the React, Angular, or Blazor sample and select <strong>Damaged shipment review</strong>. The same <a href="#try-order-cancellation-and-refund-review">local and hosted model settings</a> apply. A model that supports structured JSON interprets a predefined fictional report and suggests the affected item and condition. Check that suggestion in the wizard before choosing. The sample can continue with the original report if the model is unavailable.</p>
+<ol>
+<li>Choose <strong>Desk lamp</strong>, then <strong>Unusable</strong>. The wizard offers a replacement because one is in stock.</li>
+<li>Choose <strong>Request replacement</strong>, enter a demo address, and review the summary.</li>
+<li>Select <strong>Change resolution</strong> and then <strong>Review refund</strong>. The lamp stays selected and the address is cleared. The host subtracts the £10 prior credit from the £72 item price and shows a £62 proposed refund.</li>
+<li>Confirm to send the simulated case to supervisor review because the agent limit is £50. Start another review with <strong>Chair mat</strong> and <strong>Unusable</strong> to see a £38 refund within the limit. Choose <strong>Escalate case</strong> to see the required-reason branch.</li>
+</ol>
+<p>The shared sample backend owns the order data, stock rules, calculations, and transitions. The launch button and wizard choices post to <code>POST /api/chat/action</code>, where <code>ChatWidgetService</code> dispatches the registered <code>review_damaged_shipment</code> handler. The handler calls the configured model at launch to interpret the damage report. Later choices carry the current server-issued token and any required answer. Each update is a <code>ChatTurn.workflows</code> snapshot, so the wizard stays in place. All outcomes are simulated.</p>
 <h2 id="let-the-assistant-create-a-workflow-during-chat">Let the assistant create a workflow during chat</h2>
 <p>Ask the assistant, “Walk me through reviewing a draft announcement. Let me accept it or send it back with a reason.” The built-in <code>workflow</code> type lets the model author the steps, prompts, hints, and destinations in that response. With the chat endpoints mapped and a model configured, send that prompt to <code>POST /api/chat/message</code>. Both strict tool calls and structured responses support the graph. The following is one example of a model-generated widget.</p>
 <pre><code class="lang-json">{
@@ -118,12 +143,13 @@
   ]
 }
 </code></pre>
-<p>The server validates the graph and opens step zero in the same response. Its <code>ChatTurn</code> contains the first prompt and hint in <code>content</code>, plus ordinary buttons and forms in <code>widgets</code>. Render those controls with the existing client renderer.</p>
+<p>The server validates the graph and opens its first step in the same response. Each entry in <code>ChatTurn.workflows</code> is a server-owned step snapshot with a stable <code>id</code>, the step number, question, hint, and available choices. Render each snapshot in a wizard outside the chat transcript and replace it by ID when the next turn arrives. The JavaScript package exposes <code>renderWorkflowWizard</code> and <code>mergeWorkflowSteps</code>. Blazor provides the <code>WorkflowWizard</code> component.</p>
+<p>In a Blazor host, load the application's generated scoped stylesheet (<code>&lt;AppAssembly&gt;.styles.css</code>) to include the wizard styles. The Blazor sample links this stylesheet in <code>App.razor</code>.</p>
 <h3 id="submit-a-choice">Submit a choice</h3>
-<p>Post to <code>/api/chat/action</code> using the same chat route prefix as the message endpoint. Copy <code>threadId</code> from the returned turn and <code>action</code> from the <strong>clicked widget</strong>. These two placeholders represent values supplied by the server.</p>
+<p>Post to <code>/api/chat/action</code> using the same chat route prefix as the message endpoint. Copy <code>threadId</code> from the returned turn and <code>action</code> from the selected wizard choice. Submit only the selected choice and its required text. These two placeholders represent values supplied by the server.</p>
 <pre><code class="lang-json">{
   &quot;threadId&quot;: &quot;&lt;threadId from the turn&gt;&quot;,
-  &quot;action&quot;: &quot;&lt;action from the Return for edits form&gt;&quot;,
+  &quot;action&quot;: &quot;&lt;action from the Return for edits choice&gt;&quot;,
   &quot;payload&quot;: { &quot;answer&quot;: &quot;Please add the release date.&quot; }
 }
 </code></pre>
@@ -154,12 +180,12 @@
 <tr>
 <td>Finish a branch</td>
 <td>The final choice's payload</td>
-<td>The terminal message and its empty widget list</td>
+<td>The completed wizard with an empty choices list</td>
 </tr>
 <tr>
 <td>Use an expired session or a different thread</td>
 <td>Any payload</td>
-<td>An unavailable message and an empty widget list</td>
+<td>The unavailable wizard with an empty choices list</td>
 </tr>
 </tbody>
 </table>
@@ -167,6 +193,14 @@
 <h3 id="graph-and-session-limits">Graph and session limits</h3>
 <p>A generated graph has 2–32 reachable steps. Each step has nonblank content and at most eight choices. The first step needs a choice. Each <code>next</code> is a zero-based index pointing to a later step. An empty choices array ends the branch.</p>
 <p>The built-in session store holds up to 4,096 workflows per application process. An hour of inactivity expires a session, and a restart clears it. In a multi-instance deployment, route subsequent decisions to the process that started the workflow. For a durable approval or an operation such as publishing, the host-authored API below lets your application own the state and the business operation.</p>
+<h2 id="author-a-custom-workflow-renderer">Author a custom workflow renderer</h2>
+<p>A host can set <code>rendererKey</code> for the workflow, <code>stepKey</code> for the current step, and <code>presentation</code> for structured display data. The damaged shipment sample uses <code>damaged-shipment</code> and <code>refund-review</code>, with the calculated refund and its breakdown in <code>presentation</code>. The same sample uses a full renderer for the completed case receipt.</p>
+<p>In JavaScript, pass <code>renderStep</code> and <code>renderWizard</code> in the fourth argument to <code>renderWorkflowWizard</code>. Return a DOM node to replace that part of the view, or return no node to use the default. In Blazor, use the corresponding <code>StepRenderer</code> and <code>WizardRenderer</code> properties on <code>WorkflowWizard</code>. They return render fragments.</p>
+<ul>
+<li>A step renderer replaces the body. The wizard keeps progress, hints, validation messages, and choice controls.</li>
+<li>A full renderer owns the view. It can render the default wizard inside its layout, including the custom step body, or supply its own markup. A replacement should show the step error and provide accessible navigation and controls where applicable.</li>
+<li>For custom controls, call <code>submit(action, answer)</code> in JavaScript or <code>SubmitAsync(action, answer)</code> in Blazor. Use the action from the current snapshot. The shared callback checks the choice and required input and guards against duplicate in-flight submissions. The server still validates and applies the transition.</li>
+</ul>
 <h2 id="define-a-workflow-in-net">Define a workflow in .NET</h2>
 <p>A draft release note can start with two choices. The author can return it for edits or review what publishing will do. Only the review step offers <strong>Publish</strong>. Each step produces a regular <code>ChatTurn</code>, so existing React, Angular, Blazor and JavaScript clients can render its text and controls.</p>
 <pre><code class="lang-csharp">using BbQ.ChatWidgets.Models;

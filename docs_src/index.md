@@ -34,6 +34,8 @@ Get a working button widget in under 30 seconds! See quick start examples for:
 - **[Architecture Overview](ARCHITECTURE.md)** - Understand how the pieces fit together
 
 ### Tutorials & Examples
+
+- [Decision workflows](guides/DECISION_WORKFLOWS.md) walks through a model-generated draft review and a host-managed approval.
 - **[Use Cases & Tutorials](examples/USE_CASES.md)** - Real-world scenarios with step-by-step code
   - Support/Triage Bot
   - Form-Based Chat

@@ -10,6 +10,8 @@
   href: QUICK_REFERENCE.md
 - name: Guides
   href: guides/README.md
+- name: Decision Workflows
+  href: guides/DECISION_WORKFLOWS.md
 - name: Examples
   href: examples/README.md
 - name: Design

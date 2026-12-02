@@ -7,7 +7,7 @@
 
 Try the [local playground](docs_src/guides/PRODUCTION.md#try-the-product-without-an-ai-account): booking, customer support and approval flows run with the real widget library and sample responses, without an API key.
 
-Add [decision gates and pre-approval hints](docs_src/guides/DECISION_WORKFLOWS.md) to a .NET chat flow, or try the branching purchase review in the Blazor playground.
+Let the assistant create a branching workflow during chat, or define approval steps and payload gates in C#. Both paths use the existing button and form renderers. [Decision workflow guide](docs_src/guides/DECISION_WORKFLOWS.md)
 
 Build on .NET, TypeScript, React, Angular or Blazor. Keep your application logic and AI provider; ChatWidgets supplies the interactive layer.
 

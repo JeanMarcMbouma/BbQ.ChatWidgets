@@ -12,6 +12,10 @@ dotnet add package BbQ.ChatWidgets
 
 Register `AddBbQChatWidgets` with an application-provided `IChatClient`, then map `MapBbQChatEndpoints` in your ASP.NET Core host. Configure authentication, conversation storage, and the widget actions your application supports. See the [ASP.NET Core integration example](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/docs_src/INTEGRATION_PATHS.md) and the [widget catalog](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/docs_src/widgets/README.md).
 
+## Add a decision workflow
+
+Ask the assistant to guide a user through a review. It can generate the steps during chat, and the server renders each choice as a button or a form. For business approvals, define the routes in C#, evaluate submitted payloads and persist the resulting decision in your application. [Decision workflow guide](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/docs_src/guides/DECISION_WORKFLOWS.md)
+
 ## Expose reports and dashboards
 
 Implement `IReportingSource` for the catalog, presets and queries, and `IReportingStore` for saved definitions. Apply the caller's scope in the data source and store. The reporting endpoints run independently of the chat services.

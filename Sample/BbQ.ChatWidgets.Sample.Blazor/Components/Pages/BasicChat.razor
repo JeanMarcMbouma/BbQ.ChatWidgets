@@ -1,6 +1,8 @@
+@using BbQ.ChatWidgets.Sample.Shared.Workflows
 @rendermode @(new InteractiveServerRenderMode())
 @page "/basic-chat"
 @using BbQ.ChatWidgets.Models
+@using BbQ.ChatWidgets.Workflows
 @using BbQ.ChatWidgets.Sample.Blazor.Components.Models
 @using Microsoft.Extensions.AI
 @using Microsoft.AspNetCore.Components.Web
@@ -26,6 +28,16 @@
     <CustomChatContainer ChatTurns="chatTurns" IsLoading="isLoading" OnAction="@(EventCallback.Factory.Create<(string Action, object? Payload)>(this, HandleWidgetAction))" />
 
     <div class="chat-input-section">
+        @foreach (var step in workflows.Values)
+        {
+            <DamagedShipmentWizard @key="step.Id" Step="step" Busy="isLoading" OnAction="HandleWidgetAction" />
+        }
+        <button type="button" class="btn btn-send" @onclick="StartOrderCancellationReview" disabled="@isLoading">
+            Order cancellation and refund review
+        </button>
+        <button type="button" class="btn btn-send" @onclick="StartDamagedShipmentReview" disabled="@isLoading">
+            Damaged shipment review
+        </button>
         <div class="input-group">
             <label class="widget-preference"><input type="checkbox" @bind="requireWidgets" /> Include a widget</label>
             <input
@@ -195,12 +207,14 @@
 </style>
 
 @code {
+    private const string OrderCancellationPrompt = @"Show this fictional order review as one workflow widget. Use the following demo graph exactly, including the null input labels on both opening buttons and all four steps. {""type"":""workflow"",""steps"":[{""content"":""Order DEMO-1042 has not shipped and qualifies for a £48.00 refund."",""choices"":[{""label"":""Keep order"",""next"":1,""inputLabel"":null},{""label"":""Review refund"",""next"":2,""inputLabel"":null}],""hint"":null},{""content"":""Order kept. The demo review is complete."",""choices"":[],""hint"":null},{""content"":""Review the £48.00 refund and enter a cancellation reason."",""choices"":[{""label"":""Confirm demo cancellation"",""next"":3,""inputLabel"":""Cancellation reason""}],""hint"":null},{""content"":""Demo cancellation and refund reviewed."",""choices"":[],""hint"":null}],""label"":""Order cancellation and refund review"",""action"":""start_workflow""}";
     private bool requireWidgets = true;
     private string userInput = "";
     private string persona = "";
     private string error = "";
     private bool isLoading = false;
     private List<ChatTurn> chatTurns = new();
+    private readonly Dictionary<string, WorkflowStepState> workflows = new();
     private string threadId = Guid.NewGuid().ToString();
 
     protected override async Task OnInitializedAsync()
@@ -212,9 +226,17 @@
         ));
     }
 
-    private async Task SendMessage()
+    private Task SendMessage() => SendMessageAsync(userInput, requireWidgets);
+
+    private Task StartOrderCancellationReview() =>
+        SendMessageAsync(OrderCancellationPrompt, true, "Review cancellation and refund for order DEMO-1042.");
+
+    private Task StartDamagedShipmentReview() =>
+        HandleWidgetAction((DamagedShipmentAction.ActionName, new DamagedShipmentInput(null, null)));
+
+    private async Task SendMessageAsync(string message, bool includeWidget, string? displayText = null)
     {
-        if (string.IsNullOrWhiteSpace(userInput))
+        if (isLoading || string.IsNullOrWhiteSpace(message))
             return;
 
         try
@@ -224,14 +246,13 @@
             StateHasChanged();
 
             // Add user message to chat
-            chatTurns.Add(new ChatTurn(ChatRole.User, userInput));
-            var messageToSend = userInput;
+            chatTurns.Add(new ChatTurn(ChatRole.User, displayText ?? message));
             userInput = "";
             StateHasChanged();
             var baseUri = NavigationManager.BaseUri.TrimEnd('/');
             var response = await HttpClient.PostAsJsonAsync(
                 $"{baseUri}/api/chat/message",
-                new UserMessageRequest(Message: messageToSend, ThreadId: threadId, Persona: NormalizePersona(), RequireWidgets: requireWidgets));
+                new UserMessageRequest(Message: message, ThreadId: threadId, Persona: NormalizePersona(), RequireWidgets: includeWidget));
 
 
 
@@ -239,13 +260,16 @@
             {
                 var result = await response.Content.ReadFromJsonAsync<ChatTurn>(BbQ.ChatWidgets.Models.Serialization.Default);
 
+                ApplyWorkflowUpdates(result);
+                if (result is { Workflows.Count: > 0 } && string.IsNullOrEmpty(result.Content) && result.Widgets is not { Count: > 0 })
+                    return;
+
                 // Add assistant response (content + widgets)
                 chatTurns.Add(new ChatTurn(
                     ChatRole.Assistant,
                     result?.Content ?? "I didn't understand that. Could you rephrase?",
                     result?.Widgets) { WidgetGeneration = result?.WidgetGeneration });
 
-                threadId = result?.ThreadId ?? threadId;
             }
             else
             {
@@ -265,9 +289,20 @@
 
     private async Task HandleWidgetAction((string Action, object? Payload) args)
     {
+        if (isLoading) return;
+
         var (action, payload) = args;
 
-        if (string.IsNullOrWhiteSpace(threadId))
+        var isShipmentChoice = action.StartsWith(DamagedShipmentReview.ActionPrefix, StringComparison.Ordinal);
+        if (isShipmentChoice)
+        {
+            var answer = (payload as IReadOnlyDictionary<string, object?>)?.GetValueOrDefault("answer") as string;
+            payload = new DamagedShipmentInput(action, answer);
+            action = DamagedShipmentAction.ActionName;
+        }
+
+        var isShipmentAction = action == DamagedShipmentAction.ActionName;
+        if (string.IsNullOrWhiteSpace(threadId) && (!isShipmentAction || isShipmentChoice))
         {
             error = "No active thread.";
             return;
@@ -278,27 +313,26 @@
             error = "";
             isLoading = true;
 
-            // Surface the action in the chat history, like the React demo pages do.
-            chatTurns.Add(new ChatTurn(
-                ChatRole.User,
-                $"**Action triggered:** `{action}`"));
+            if (!isShipmentAction && !action.StartsWith("bbq.workflow/", StringComparison.Ordinal))
+                chatTurns.Add(new ChatTurn(ChatRole.User, $"Action triggered: {action}"));
             StateHasChanged();
 
             var baseUri = NavigationManager.BaseUri.TrimEnd('/');
             var response = await HttpClient.PostAsJsonAsync(
-                $"{baseUri}/api/chat/action",
+                baseUri + "/api/chat/action",
                 new ChatActionRequest(Action: action, Payload: payload, ThreadId: threadId));
 
             if (response.IsSuccessStatusCode)
             {
                 var turn = await response.Content.ReadFromJsonAsync<ChatTurn>(BbQ.ChatWidgets.Models.Serialization.Default);
 
+                ApplyWorkflowUpdates(turn);
+                if (turn is { Workflows.Count: > 0 }) return;
+
                 chatTurns.Add(new ChatTurn(
                     ChatRole.Assistant,
                     turn?.Content ?? "",
                     turn?.Widgets) { WidgetGeneration = turn?.WidgetGeneration });
-
-                threadId = turn?.ThreadId ?? threadId;
             }
             else
             {
@@ -314,6 +348,14 @@
             isLoading = false;
             StateHasChanged();
         }
+    }
+
+    private void ApplyWorkflowUpdates(ChatTurn? turn)
+    {
+        threadId = turn?.ThreadId ?? threadId;
+        if (turn?.Workflows is { } updates)
+            foreach (var step in updates)
+                workflows[step.Id] = step;
     }
 
     private async Task HandleKeyUp(KeyboardEventArgs args)

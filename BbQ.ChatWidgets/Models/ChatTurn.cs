@@ -1,3 +1,4 @@
+using BbQ.ChatWidgets.Workflows;
 using Microsoft.Extensions.AI;
 
 namespace BbQ.ChatWidgets.Models;
@@ -30,6 +31,10 @@ public record ChatTurn(
     /// <summary>Strict-mode widget outcome, independent of the model's prose.</summary>
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public WidgetGenerationOutcome? WidgetGeneration { get; init; }
+
+    /// <summary>Updates to server-owned workflow wizards associated with this turn.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<WorkflowStepState>? Workflows { get; init; }
 }
 
 /// <summary>Actual widget outcome: emitted, none, rejected, or not_called.</summary>

@@ -59,11 +59,7 @@ describe('ChatWidget Serialization', () => {
 
   describe('DropdownWidget', () => {
     it('should serialize with options array', () => {
-      const widget = new DropdownWidget('Choose Size', 'select_size', [
-        'Small',
-        'Medium',
-        'Large',
-      ]);
+      const widget = new DropdownWidget('Choose Size', 'select_size', ['Small', 'Medium', 'Large']);
       const json = widget.toJson();
       const deserialized = ChatWidget.fromJson(json) as DropdownWidget;
 
@@ -99,12 +95,7 @@ describe('ChatWidget Serialization', () => {
 
   describe('FileUploadWidget', () => {
     it('should serialize with optional properties', () => {
-      const widget = new FileUploadWidget(
-        'Upload Document',
-        'upload_file',
-        '.pdf,.docx',
-        5000000
-      );
+      const widget = new FileUploadWidget('Upload Document', 'upload_file', '.pdf,.docx', 5000000);
       const json = widget.toJson();
       const deserialized = ChatWidget.fromJson(json) as FileUploadWidget;
 
@@ -116,12 +107,7 @@ describe('ChatWidget Serialization', () => {
 
   describe('DatePickerWidget', () => {
     it('should serialize with date range', () => {
-      const widget = new DatePickerWidget(
-        'Select Date',
-        'pick_date',
-        '2024-01-01',
-        '2024-12-31'
-      );
+      const widget = new DatePickerWidget('Select Date', 'pick_date', '2024-01-01', '2024-12-31');
       const json = widget.toJson();
       const deserialized = ChatWidget.fromJson(json) as DatePickerWidget;
 

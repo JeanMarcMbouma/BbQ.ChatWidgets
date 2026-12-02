@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace BbQ.ChatWidgets.Endpoints;
 
 /// <summary>
@@ -33,3 +35,9 @@ public sealed record WidgetActionDto(
     string Action,
     Dictionary<string, object?>? Payload,
     string ThreadId);
+
+internal sealed record WidgetActionRequest(string Action, JsonElement Payload, string? ThreadId);
+
+internal sealed record ChatEndpointError(string Error);
+
+internal sealed record ChatVoiceTranscript(string? Transcript);

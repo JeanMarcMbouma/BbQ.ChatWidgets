@@ -2,6 +2,7 @@ using BbQ.ChatWidgets.Workflows;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 using BbQ.ChatWidgets.Abstractions;
 using BbQ.ChatWidgets.Agents;
 using BbQ.ChatWidgets.Agents.Abstractions;
@@ -127,7 +128,7 @@ public sealed class ChatWidgetService(
 
         var (content, legacyWidgets) = widgetHintParser.Parse(completion.Text);
         if (options.WidgetGenerationMode is WidgetGenerationMode.StructuredResponse)
-            content = await AcceptStructuredResponseAsync(completion.Text, emissionTool!, ct);
+            content = await AcceptOrRepairStructuredResponseAsync(completion.Text, aiMessages, chatOptions, emissionTool!, ct);
         var widgets = options.WidgetGenerationMode is WidgetGenerationMode.StrictToolCall or WidgetGenerationMode.StructuredResponse
             ? emittedWidgets
             : legacyWidgets;
@@ -219,7 +220,7 @@ public sealed class ChatWidgetService(
         }
 
         if (options.WidgetGenerationMode is WidgetGenerationMode.StructuredResponse)
-            displayText = await AcceptStructuredResponseAsync(responseText, emissionTool!, cancellationToken);
+            displayText = await AcceptOrRepairStructuredResponseAsync(responseText, aiMessages, chatOptions, emissionTool!, cancellationToken);
         var finalWidgets = options.WidgetGenerationMode is WidgetGenerationMode.StrictToolCall or WidgetGenerationMode.StructuredResponse
             ? emittedWidgets
             : chatWidgets;
@@ -292,7 +293,7 @@ public sealed class ChatWidgetService(
         return new ChatOptions
         {
             ResponseFormat = options.WidgetGenerationMode is WidgetGenerationMode.StructuredResponse
-                ? ChatResponseFormat.ForJsonSchema(WidgetEmissionSchemaBuilder.BuildResponse(schemaCatalogue!, requireWidgets), "widget_response") : null,
+                ? ChatResponseFormat.ForJsonSchema(WidgetEmissionSchemaBuilder.BuildResponse(emissionTool!.JsonSchema), "widget_response") : null,
             Tools = WrapWithEventFiring(tools, eventDispatcher, threadId),
             ToolMode = options.WidgetGenerationMode is WidgetGenerationMode.StrictToolCall && (options.RequireWidgetDecision || requireWidgets)
                 // With only the emission tool, generic required mode has broader
@@ -303,6 +304,31 @@ public sealed class ChatWidgetService(
             Instructions = BuildInstructions(effectivePersona) + (requireWidgets
                 ? "\nThis request requires at least one widget. Generate the requested widget state; an empty widgets array is not allowed." : "")
         };
+    }
+
+    private async Task<string> AcceptOrRepairStructuredResponseAsync(
+        string json,
+        IReadOnlyList<ChatMessage> messages,
+        ChatOptions chatOptions,
+        EmitWidgetsAIFunction tool,
+        CancellationToken ct)
+    {
+        var content = await AcceptStructuredResponseAsync(json, tool, ct);
+        if (tool.LastResult is not { Accepted: false, RepairAllowed: true, Diagnostics: { } diagnostics })
+            return content;
+
+        var errors = string.Join("\n", diagnostics
+            .Where(diagnostic => diagnostic.Severity is WidgetDiagnosticSeverity.Error)
+            .Take(8)
+            .Select(diagnostic => $"- {diagnostic.Path}: {diagnostic.Message}"));
+        var repair = new ChatMessage(ChatRole.User,
+            "Generate the complete response again for the original request. Correct these server validation errors " +
+            "and preserve all requested choices. Return only the JSON response object.\n" + errors);
+        var corrected = await chat.GetResponseAsync(messages.Append(repair), chatOptions, ct);
+        content = await AcceptStructuredResponseAsync(corrected.Text, tool, ct);
+        return tool.LastResult is { Accepted: true }
+            ? content
+            : "The model could not produce a valid widget response. Please try again.";
     }
 
     private static async Task<string> AcceptStructuredResponseAsync(string json, EmitWidgetsAIFunction tool, CancellationToken ct)
@@ -507,51 +533,96 @@ public sealed class ChatWidgetService(
     /// <exception cref="OperationCanceledException">
     /// Thrown if the operation is cancelled via the cancellation token.
     /// </exception>
-    public async Task<ChatTurn> HandleActionAsync(
+    public Task<ChatTurn> HandleActionAsync(
         string action,
         IReadOnlyDictionary<string, object?> payload,
         string threadId,
         IServiceProvider serviceProvider,
-        CancellationToken ct = default)
-    {
-        if (action.StartsWith(GeneratedWorkflowSessions.Prefix, StringComparison.Ordinal))
-            return workflows.Advance(threadId, action, payload, threadService);
+        CancellationToken ct = default) =>
+        HandleActionCoreAsync(action, payload, default, threadId, serviceProvider, ct);
 
-        // Get action metadata from registry
-        var actionMetadata = actionRegistry.GetAction(action);
-        if (actionMetadata == null)
+    internal Task<ChatTurn> HandleJsonActionAsync(
+        string action,
+        JsonElement payload,
+        string? threadId,
+        IServiceProvider serviceProvider,
+        CancellationToken ct) =>
+        HandleActionCoreAsync(action, null, payload, threadId, serviceProvider, ct);
+
+    private async Task<ChatTurn> HandleActionCoreAsync(
+        string action,
+        IReadOnlyDictionary<string, object?>? payload,
+        JsonElement jsonPayload,
+        string? threadId,
+        IServiceProvider serviceProvider,
+        CancellationToken ct)
+    {
+        if (jsonPayload.ValueKind is JsonValueKind.Undefined or JsonValueKind.Null)
+            jsonPayload = WidgetJsonContext.EmptyObject;
+
+        if (action.StartsWith(GeneratedWorkflowSessions.Prefix, StringComparison.Ordinal))
         {
-            // Fallback to legacy behavior if no registered action
-            var content = $"Action '{action}' received with payload: {JsonSerializer.Serialize(payload)}";
+            payload ??= jsonPayload.Deserialize(WidgetJsonContext.Default.DictionaryStringObject);
+            return workflows.Advance(threadId ?? string.Empty, action, payload!, threadService);
+        }
+
+        var actionMetadata = actionRegistry.GetAction(action);
+        if (actionMetadata is null)
+        {
+            payload ??= jsonPayload.Deserialize(WidgetJsonContext.Default.DictionaryStringObject);
+            var content = $"Action '{action}' received with payload: {JsonSerializer.Serialize(payload!, GetActionInputContract())}";
             return await RespondAsync(content, threadId, ct);
         }
 
-        // Resolve handler
+        var actionThreadId = !string.IsNullOrWhiteSpace(threadId) ? threadId : threadService.CreateThread();
+
         var handler = handlerResolver.ResolveHandler(action, serviceProvider) ?? throw new InvalidOperationException($"No handler registered for action: {action}");
+        var utf8Payload = payload is null ? null : JsonSerializer.SerializeToUtf8Bytes(payload, GetActionInputContract());
 
-        // Deserialize payload to correct type
-        var payloadJson = JsonSerializer.Serialize(payload);
+        var invocation = (actionMetadata as WidgetActionMetadata)?.InvokeHandler?.Invoke(handler, jsonPayload, utf8Payload, actionThreadId, serviceProvider);
+        var result = invocation is not null
+            ? await invocation
+            : await InvokeLegacyHandler(action, actionMetadata, handler, jsonPayload, utf8Payload, actionThreadId, serviceProvider);
+
+        if (result.Workflows is not { Count: > 0 } || !string.IsNullOrEmpty(result.Content) || result.Widgets is { Count: > 0 })
+            threadService.AppendMessageToThread(actionThreadId, result.Workflows is null ? result : result with { Workflows = null });
+        return result.ThreadId is null && actionThreadId != threadId ? result with { ThreadId = actionThreadId } : result;
+    }
+
+    private static JsonTypeInfo<IReadOnlyDictionary<string, object?>> GetActionInputContract() =>
+        JsonSerializer.IsReflectionEnabledByDefault
+            ? (JsonTypeInfo<IReadOnlyDictionary<string, object?>>)JsonSerializerOptions.Default.GetTypeInfo(typeof(IReadOnlyDictionary<string, object?>))
+            : Serialization.GetContract<IReadOnlyDictionary<string, object?>>();
+
+    private static Task<ChatTurn> InvokeLegacyHandler(
+        string action,
+        IWidgetActionMetadata metadata,
+        object handler,
+        JsonElement payload,
+        byte[]? utf8Payload,
+        string threadId,
+        IServiceProvider serviceProvider)
+    {
+        if (!JsonSerializer.IsReflectionEnabledByDefault)
+            throw new InvalidOperationException($"Register action '{action}' with a typed action handler when reflection is disabled.");
+
         object? typedPayload;
-
         try
         {
-            typedPayload = JsonSerializer.Deserialize(payloadJson, actionMetadata.PayloadType, Serialization.Default);
+            var contract = Serialization.Current.GetTypeInfo(metadata.PayloadType);
+            typedPayload = utf8Payload is null
+                ? payload.Deserialize(contract)
+                : JsonSerializer.Deserialize(utf8Payload, contract);
         }
         catch (JsonException ex)
         {
             throw new InvalidOperationException($"Failed to deserialize payload for action '{action}'", ex);
         }
 
-        // Invoke handler via reflection
         var handleMethod = handler.GetType()
             .GetMethods(BindingFlags.Public | BindingFlags.Instance)
-            .FirstOrDefault(m => m.Name == "HandleActionAsync" && m.IsGenericMethodDefinition == false)
+            .FirstOrDefault(m => m.Name == "HandleActionAsync" && !m.IsGenericMethodDefinition)
             ?? throw new InvalidOperationException($"Handler for action '{action}' does not have HandleActionAsync method");
-        var result = await (Task<ChatTurn>)handleMethod.Invoke(handler, [typedPayload, threadId, serviceProvider])!;
-
-        // Append to thread history
-        threadService.AppendMessageToThread(threadId, result);
-
-        return result;
+        return (Task<ChatTurn>)handleMethod.Invoke(handler, [typedPayload, threadId, serviceProvider])!;
     }
 }

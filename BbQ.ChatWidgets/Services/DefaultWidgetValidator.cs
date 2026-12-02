@@ -151,9 +151,12 @@ public sealed class DefaultWidgetValidator(
         var metadata = context.ActionRegistry?.GetAction(action);
         if (metadata is null)
         {
+            var guidance = action == WorkflowWidget.StartAction && context.Catalogue.TryGetDefinition("workflow", out _)
+                ? $"'{WorkflowWidget.StartAction}' is the built-in action for a 'workflow' widget. Replace this '{widgetType}' widget with a complete 'workflow' widget containing its steps and choices."
+                : $"Widget action '{action}' is not registered. Choose an appropriate registered action: {string.Join(", ", (context.ActionRegistry?.GetActions().Select(item => item.Name) ?? []).Order())}.";
             diagnostics.Add(new(
                 WidgetValidationCodes.ActionNotRegistered,
-                $"Widget action '{action}' is not registered. Choose an appropriate registered action: {string.Join(", ", (context.ActionRegistry?.GetActions().Select(item => item.Name) ?? []).Order())}.",
+                guidance,
                 "/action",
                 WidgetValidationStage.RegisteredAction));
             return;

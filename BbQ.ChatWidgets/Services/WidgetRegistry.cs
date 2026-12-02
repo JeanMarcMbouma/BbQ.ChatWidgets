@@ -34,7 +34,9 @@ public sealed class WidgetRegistry : IWidgetRegistry
         // Register built-in widgets with template instances
         // Type identifiers are extracted from the widget instances
         Register(new WorkflowWidget("Guided decision", WorkflowWidget.StartAction, [
-            new("Ready to continue?", [new("Continue", 1)]), new("Review complete.", [])
+            new("Review the draft. Accept it or send it back with a reason.", [new("Accept", 1), new("Send back", 2, "What needs to change?")]),
+            new("Draft accepted.", []),
+            new("Draft returned for revision.", [])
         ]));
         Register(new ButtonWidget("Click Action", "click"));
         Register(new CardWidget("View Details", "view", "Card Title", "Card description text", null));

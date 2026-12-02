@@ -129,12 +129,7 @@ describe('SsrWidgetRenderer', () => {
 
   describe('Date picker rendering', () => {
     it('should render date picker with constraints', () => {
-      const widget = new DatePickerWidget(
-        'Date',
-        'date',
-        '2024-01-01',
-        '2024-12-31'
-      );
+      const widget = new DatePickerWidget('Date', 'date', '2024-01-01', '2024-12-31');
       const html = renderer.renderWidget(widget);
 
       expect(html).toContain('bbq-date-picker');

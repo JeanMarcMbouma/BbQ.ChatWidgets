@@ -213,10 +213,48 @@ public class ChatWidgetServiceTests
         var turn = await service.RespondAsync("Hello", threads.CreateThread(), null, default, requireWidgets: required);
         Assert.Equal(status, turn.WidgetGeneration!.Status);
         Assert.Equal(count, turn.Widgets!.Count);
+        Assert.Equal(status == "rejected" ? 2 : 1, mockChat.ResponseCalls);
         Assert.Empty(mockChat.LastChatOptions!.Tools!);
         var format = Assert.IsType<ChatResponseFormatJson>(mockChat.LastChatOptions.ResponseFormat);
         Assert.Equal(required ? 1 : 0, format.Schema!.Value.GetProperty("properties").GetProperty("widgets").GetProperty("minItems").GetInt32());
         Assert.DoesNotContain("\"widgets\"", turn.Content);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task StructuredWorkflow_RepairsInvalidDestinationOnce(bool stream)
+    {
+        SetupBasicConversationFlow();
+        options.WidgetGenerationMode = WidgetGenerationMode.StructuredResponse;
+        const string invalid = """
+            {"content":"Draft.","widgets":[{"type":"workflow","label":"Review","action":"start_workflow","steps":[
+              {"content":"Ready?","choices":[{"label":"Continue","next":4}]},{"content":"Done","choices":[]}]}]}
+            """;
+        mockChat.ResponseText = invalid;
+        mockChat.RepairResponse = invalid.Replace("\"next\":4", "\"next\":1", StringComparison.Ordinal);
+        var threads = new DefaultThreadService();
+        var thread = threads.CreateThread();
+        var service = CreateService(new WidgetSchemaCatalogue(new WidgetRegistry()), threads);
+        ChatTurn turn;
+        if (stream)
+        {
+            var turns = new List<ChatTurn>();
+            await foreach (var update in service.StreamResponseAsync("Start review", thread))
+                turns.Add(update);
+            turn = Assert.Single(turns);
+        }
+        else
+        {
+            turn = await service.RespondAsync("Start review", thread);
+        }
+
+        Assert.Equal("emitted", turn.WidgetGeneration!.Status);
+        Assert.Empty(turn.Widgets!);
+        Assert.Single(turn.Workflows!);
+        Assert.Equal(stream ? 1 : 2, mockChat.ResponseCalls);
+        Assert.Contains("/widgets/0/steps/0/choices/0/next", mockChat.LastRequestMessages!.Last().Text);
+        Assert.Equal(2, threads.GetMessage(thread).Turns.Count);
     }
 
     [Theory]
@@ -250,18 +288,34 @@ public class ChatWidgetServiceTests
 
         Assert.NotNull(first);
         Assert.Equal("emitted", first.WidgetGeneration!.Status);
-        Assert.Contains("Review the wording first.", first.Content);
-        var approve = Assert.IsType<ButtonWidget>(first.Widgets![0]);
-        var form = Assert.IsType<FormWidget>(first.Widgets[1]);
+        Assert.Empty(first.Widgets!);
+        var step = Assert.Single(first.Workflows!);
+        Assert.Equal("Review the wording first.", step.Hint);
+        Assert.Equal(1, step.StepNumber);
+        Assert.Equal(2, step.Choices.Count);
+        var approve = step.Choices[0];
+        var form = step.Choices[1];
+        Assert.Null(approve.InputLabel);
+        Assert.Equal("Reason", form.InputLabel);
         var actions = CreateService(catalogue, threads, sessions);
         var other = await actions.HandleActionAsync(approve.Action, new Dictionary<string, object?>(), threads.CreateThread(), null!);
-        Assert.Empty(other.Widgets!);
+        Assert.Empty(Assert.Single(other.Workflows!).Choices);
+        Assert.Equal(0, Assert.Single(other.Workflows!).StepNumber);
         var retry = await actions.HandleActionAsync(form.Action, new Dictionary<string, object?>(), id, null!);
-        Assert.Equal(2, retry.Widgets!.Count);
+        var same = Assert.Single(retry.Workflows!);
+        Assert.Equal(step.Id, same.Id);
+        Assert.Equal(1, same.StepNumber);
+        Assert.Equal(2, same.Choices.Count);
+        Assert.NotNull(same.Error);
         var result = await actions.HandleActionAsync(form.Action,
             new Dictionary<string, object?> { ["answer"] = JsonSerializer.SerializeToElement("Update the date") }, id, null!);
         Assert.Equal("Returned.", result.Content);
         Assert.Empty(result.Widgets!);
+        var terminal = Assert.Single(result.Workflows!);
+        Assert.Equal(step.Id, terminal.Id);
+        Assert.Equal(2, terminal.StepNumber);
+        Assert.Empty(terminal.Choices);
+        Assert.Null(threads.GetMessage(id).Turns[^1].Workflows);
         var count = threads.GetMessage(id).Turns.Count;
         await actions.HandleActionAsync(approve.Action, new Dictionary<string, object?>(), id, null!);
         Assert.Equal(count, threads.GetMessage(id).Turns.Count);
@@ -425,6 +479,10 @@ class MockChatClient : IChatClient
     public string? EmissionJson { get; set; }
     public string? ResponseText { get; set; }
     public ChatOptions? LastChatOptions { get; private set; }
+    public string? RepairResponse { get; set; }
+    public int ResponseCalls { get; private set; }
+    public IReadOnlyList<ChatMessage>? LastRequestMessages { get; private set; }
+    private bool hasStreamed;
 
     public void Dispose()
     {
@@ -434,6 +492,8 @@ class MockChatClient : IChatClient
     public async Task<ChatResponse> GetResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default)
     {
         LastChatOptions = options;
+        ResponseCalls++;
+        LastRequestMessages = messages.ToArray();
         if (EmissionJson is not null)
         {
             var tool = options!.Tools!.OfType<AIFunction>().Single(item => item.Name == EmitWidgetsAIFunction.FunctionName);
@@ -441,7 +501,7 @@ class MockChatClient : IChatClient
         }
         var input = @"This is a widget: <widget>{""type"":""input"",""label"":""Email"",""action"":""email"",""placeholder"":""user@example.com"",""maxLength"":100}</widget>";
 
-        return new ChatResponse([new ChatMessage(ChatRole.Assistant, ResponseText ?? input)]);
+        return new ChatResponse([new ChatMessage(ChatRole.Assistant, ((hasStreamed || ResponseCalls > 1) ? RepairResponse : null) ?? ResponseText ?? input)]);
     }
 
     public object? GetService(Type serviceType, object? serviceKey = null)
@@ -452,6 +512,7 @@ class MockChatClient : IChatClient
     public async IAsyncEnumerable<ChatResponseUpdate> GetStreamingResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         LastChatOptions = options;
+        hasStreamed = true;
         var text = ResponseText ?? "Hello";
         await Task.Yield();
         yield return new ChatResponseUpdate(ChatRole.Assistant, text[..(text.Length / 2)]);

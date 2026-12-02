@@ -45,6 +45,37 @@ public sealed class EmitWidgetsAIFunctionTests
         Assert.Contains(logger.Messages, message => message.Contains("widget.action.unregistered") && message.Contains("/widgets/0/action") && message.Contains("greet"));
     }
 
+    [Fact]
+    public async Task WorkflowAction_IsReservedForWorkflowInGeneratedSchemaAndRepairGuidance()
+    {
+        var catalogue = new WidgetSchemaCatalogue(new WidgetRegistry());
+        var actions = new WidgetActionRegistry();
+        actions.RegisterAction(new WidgetActionMetadata("greet", "Greet", "{}", typeof(object)));
+        var function = new EmitWidgetsAIFunction(catalogue, (_, _) => ValueTask.CompletedTask,
+            validationContext: new WidgetValidationContext(catalogue, actions, true));
+
+        var structured = WidgetEmissionSchemaBuilder.BuildResponse(function.JsonSchema);
+        foreach (var schema in new[] { function.JsonSchema, structured })
+        {
+            var branches = schema.GetProperty("properties").GetProperty("widgets")
+                .GetProperty("items").GetProperty("oneOf").EnumerateArray()
+                .ToDictionary(branch => branch.GetProperty("properties").GetProperty("type").GetProperty("const").GetString()!);
+            var button = branches["button"].GetProperty("properties").GetProperty("action");
+            Assert.Equal("greet", Assert.Single(button.GetProperty("enum").EnumerateArray()).GetString());
+            var workflow = branches["workflow"].GetProperty("properties").GetProperty("action");
+            Assert.Equal("start_workflow", workflow.GetProperty("const").GetString());
+        }
+
+        using var payload = JsonDocument.Parse("""[{"type":"button","label":"Begin review","action":"start_workflow"}]""");
+        var result = Assert.IsType<WidgetEmissionResult>(await function.InvokeAsync(
+            new AIFunctionArguments { ["widgets"] = payload.RootElement }));
+        var diagnostic = Assert.Single(result.Diagnostics!);
+        Assert.Equal(WidgetValidationCodes.ActionNotRegistered, diagnostic.Code);
+        Assert.Equal("/widgets/0/action", diagnostic.Path);
+        Assert.Contains("Replace this 'button' widget with a complete 'workflow' widget", diagnostic.Message);
+        Assert.True(result.RepairAllowed);
+    }
+
     private sealed class CapturingLogger : ILogger
     {
         public List<string> Messages { get; } = [];

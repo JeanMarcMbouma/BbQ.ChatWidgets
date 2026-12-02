@@ -1,4 +1,8 @@
+using System.Reflection;
+using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 using BbQ.ChatWidgets.Abstractions;
+using BbQ.ChatWidgets.Models;
 
 namespace BbQ.ChatWidgets.Services;
 
@@ -48,6 +52,49 @@ public sealed class WidgetActionMetadata : IWidgetActionMetadata
     /// </remarks>
     public Type PayloadType { get; }
 
+    internal WidgetActionInvoker? InvokeHandler { get; private init; }
+
+    internal static WidgetActionMetadata Create<TAction, TPayload>(JsonTypeInfo<TPayload>? payloadContract)
+        where TAction : IWidgetAction<TPayload>, new()
+    {
+        var action = new TAction();
+        var name = action.Name;
+        return new(name, action.Description, action.PayloadSchema, typeof(TPayload))
+        {
+            InvokeHandler = (handler, payload, utf8Payload, threadId, services) =>
+            {
+                if (handler is not IActionWidgetActionHandler<TAction, TPayload> typedHandler)
+                    return null;
+
+                TPayload? value;
+                try
+                {
+                    var contract = payloadContract ?? Serialization.GetContract<TPayload>();
+                    value = utf8Payload is null
+                        ? payload.Deserialize(contract)
+                        : JsonSerializer.Deserialize(utf8Payload, contract);
+                }
+                catch (JsonException ex)
+                {
+                    throw new InvalidOperationException($"Failed to deserialize payload for action '{name}'", ex);
+                }
+
+                Task<ChatTurn> invocation;
+                try
+                {
+                    invocation = typedHandler.HandleActionAsync(value!, threadId, services);
+                }
+                catch (Exception ex)
+                {
+                    // Preserve the exception shape of synchronous handler failures.
+                    throw new TargetInvocationException(ex);
+                }
+
+                return invocation ?? throw new InvalidOperationException($"Handler for action '{name}' returned no task.");
+            }
+        };
+    }
+
     /// <summary>
     /// Initializes a new instance of the <see cref="WidgetActionMetadata"/> class.
     /// </summary>
@@ -70,3 +117,11 @@ public sealed class WidgetActionMetadata : IWidgetActionMetadata
         PayloadType = payloadType ?? typeof(object);
     }
 }
+
+
+internal delegate Task<ChatTurn>? WidgetActionInvoker(
+    object handler,
+    JsonElement payload,
+    byte[]? utf8Payload,
+    string threadId,
+    IServiceProvider services);

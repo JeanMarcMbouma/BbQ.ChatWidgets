@@ -9,6 +9,8 @@ namespace BbQ.ChatWidgets.Services;
 /// </summary>
 public sealed class BuiltInWidgetSemanticValidator : IWidgetSemanticValidator
 {
+    private static readonly WidgetJsonContext WebJsonContext = new(new JsonSerializerOptions(JsonSerializerDefaults.Web));
+
     /// <inheritdoc />
     public IEnumerable<WidgetValidationDiagnostic> Validate(
         string widgetType,
@@ -18,16 +20,16 @@ public sealed class BuiltInWidgetSemanticValidator : IWidgetSemanticValidator
         switch (widgetType)
         {
             case "workflow":
-                string? error;
+                (string Path, string Message)? error;
                 try
                 {
-                    error = candidate.Deserialize<WorkflowWidget>(new JsonSerializerOptions(JsonSerializerDefaults.Web))?.ValidationError();
+                    error = candidate.Deserialize(WebJsonContext.WorkflowWidget)?.ValidationError();
                 }
                 catch (JsonException)
                 {
-                    error = "Invalid workflow step or choice.";
+                    error = (string.Empty, "Invalid workflow step or choice.");
                 }
-                if (error is not null) yield return Error(error, "/steps");
+                if (error is { } failure) yield return Error(failure.Message, failure.Path);
                 break;
             case "slider":
                 foreach (var diagnostic in ValidateSlider(candidate))

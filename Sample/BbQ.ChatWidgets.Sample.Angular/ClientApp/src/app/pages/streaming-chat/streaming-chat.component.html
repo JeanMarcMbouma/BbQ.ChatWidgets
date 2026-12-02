@@ -35,6 +35,9 @@
       <div class="error-message">{{ streamingService.error() }}</div>
     }
 
+    @for (step of streamingService.workflows(); track step.id) {
+      <app-workflow-wizard [step]="step" [onAction]="handleWorkflowAction" />
+    }
     <div class="input-area">
       <label><input type="checkbox" [checked]="requireWidgets()" (change)="requireWidgets.set($any($event.target).checked)" /> Include a widget</label>
       <input

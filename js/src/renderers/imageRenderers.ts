@@ -51,7 +51,7 @@ export const renderImageCollection: RenderFn = (widget: ImageCollectionWidget) =
 
   // Match Blazor `ImageCollectionWidgetComponent.razor`
   const items = images
-    .map(img => {
+    .map((img) => {
       const imageUrl = escapeHtml(img.imageUrl);
       const alt = escapeHtml(img.alt || '');
       const itemAction = escapeHtml(img.action || widget.action);

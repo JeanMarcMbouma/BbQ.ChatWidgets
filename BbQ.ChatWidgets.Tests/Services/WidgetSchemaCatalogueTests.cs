@@ -49,6 +49,26 @@ public sealed class WidgetSchemaCatalogueTests
     }
 
     [Fact]
+    public void WorkflowEmissionSchema_ConveysActionAndGraphBounds()
+    {
+        var registry = new WidgetRegistry();
+        var tool = new EmitWidgetsAIFunction(new WidgetSchemaCatalogue(registry), (_, _) => ValueTask.CompletedTask);
+        var branches = tool.JsonSchema.GetProperty("properties").GetProperty("widgets").GetProperty("items").GetProperty("oneOf");
+        var workflow = branches.EnumerateArray().Single(branch =>
+            branch.GetProperty("properties").GetProperty("type").GetProperty("const").GetString() == "workflow");
+        var fields = workflow.GetProperty("properties");
+
+        Assert.Equal("start_workflow", fields.GetProperty("action").GetProperty("const").GetString());
+        var steps = fields.GetProperty("steps");
+        Assert.Equal(2, steps.GetProperty("minItems").GetInt32());
+        Assert.Equal(32, steps.GetProperty("maxItems").GetInt32());
+        Assert.Equal("object", steps.GetProperty("items").GetProperty("type").GetString());
+        var choices = steps.GetProperty("items").GetProperty("properties").GetProperty("choices");
+        Assert.Equal(8, choices.GetProperty("maxItems").GetInt32());
+        Assert.Equal("object", choices.GetProperty("items").GetProperty("type").GetString());
+    }
+
+    [Fact]
     public void Constructor_UsesRegistryTypeOverrideAsSchemaDiscriminator()
     {
         var registry = new WidgetRegistry();

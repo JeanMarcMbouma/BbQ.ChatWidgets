@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Schema;
+using BbQ.ChatWidgets.Workflows;
 
 namespace BbQ.ChatWidgets.Models;
 
@@ -23,7 +24,7 @@ internal static class WidgetSchemaBuilder
         // Export the concrete runtime contract without the polymorphic ChatWidget
         // converter. That converter is correct for wire serialization, but schema
         // exporters must inspect the derived widget properties directly.
-        var exporterOptions = new JsonSerializerOptions(Serialization.Default);
+        var exporterOptions = new JsonSerializerOptions(Serialization.Current);
         var widgetConverter = exporterOptions.Converters
             .FirstOrDefault(converter => converter is ChatWidgetConverter);
         if (widgetConverter is not null)
@@ -82,6 +83,19 @@ internal static class WidgetSchemaBuilder
         if (!required.Any(node => string.Equals(node?.GetValue<string>(), "type", StringComparison.Ordinal)))
             required.Insert(0, "type");
 
-        return JsonSerializer.SerializeToElement(schema, Serialization.Default);
+        if (runtimeType == typeof(WorkflowWidget) && typeId == "workflow")
+        {
+            properties["action"]!["const"] = WorkflowWidget.StartAction;
+            var steps = properties["steps"]!.AsObject();
+            steps["minItems"] = WorkflowWidget.MinSteps;
+            steps["maxItems"] = WorkflowWidget.MaxSteps;
+            var step = steps["items"]!.AsObject();
+            step["type"] = "object";
+            var choices = step["properties"]!["choices"]!.AsObject();
+            choices["maxItems"] = WorkflowWidget.MaxChoices;
+            choices["items"]!["type"] = "object";
+        }
+
+        return JsonSerializer.SerializeToElement(schema, WidgetJsonContext.Default.JsonObject);
     }
 }

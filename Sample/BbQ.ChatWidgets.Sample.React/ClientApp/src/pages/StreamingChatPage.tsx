@@ -1,3 +1,5 @@
+import { mergeWorkflowSteps, submitWorkflowChoice, type WorkflowStepState } from '@bbq-chat/widgets';
+import { WorkflowWizard } from '../components/WorkflowWizard';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { ChatMessage } from '../types';
 import { WidgetRenderer } from '../components/WidgetRenderer';
@@ -10,6 +12,7 @@ interface StreamingChatPageProps {
 
 export function StreamingChatPage({ onBack }: StreamingChatPageProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [workflows, setWorkflows] = useState<WorkflowStepState[]>([]);
   const [input, setInput] = useState('');
   const [persona, setPersona] = useState('');
   const [requireWidgets, setRequireWidgets] = useState(true);
@@ -117,6 +120,10 @@ export function StreamingChatPage({ onBack }: StreamingChatPageProps) {
           setThreadId(lastTurn.threadId);
         }
 
+        if (lastTurn.workflows?.length) {
+          setWorkflows(current => mergeWorkflowSteps(current, lastTurn.workflows));
+          if (!lastTurn.content && !lastTurn.widgets?.length) return;
+        }
         const assistantMessage: ChatMessage = {
           id: (Date.now() + 1).toString(),
           role: 'assistant',
@@ -141,6 +148,20 @@ export function StreamingChatPage({ onBack }: StreamingChatPageProps) {
       }
     }
   };
+
+  async function handleWorkflowAction(action: string, payload: Record<string, string>) {
+    if (!threadId || activeRequest.current) return;
+    const request = new AbortController();
+    activeRequest.current = request;
+    try {
+      const turn = await submitWorkflowChoice(threadId, action, payload, request.signal);
+      if (activeRequest.current === request && turn.workflows?.length) {
+        setWorkflows(current => mergeWorkflowSteps(current, turn.workflows!));
+      }
+    } finally {
+      if (activeRequest.current === request) activeRequest.current = null;
+    }
+  }
 
   return (
     <div className="page streaming-chat-page">
@@ -182,6 +203,9 @@ export function StreamingChatPage({ onBack }: StreamingChatPageProps) {
 
         {error && <div className="error-message">{error}</div>}
 
+        {workflows.map(step => (
+          <WorkflowWizard key={step.id} step={step} onAction={handleWorkflowAction} />
+        ))}
         <div className="input-area">
           <label><input type="checkbox" checked={requireWidgets} onChange={event => setRequireWidgets(event.target.checked)} /> Include a widget</label>
           <input

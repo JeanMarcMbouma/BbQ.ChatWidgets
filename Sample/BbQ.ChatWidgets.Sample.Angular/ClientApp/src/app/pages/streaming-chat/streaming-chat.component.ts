@@ -1,3 +1,4 @@
+import { WorkflowWizardComponent } from '../../components/workflow-wizard.component';
 import { Component, OnInit, Output, EventEmitter, signal, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +9,7 @@ import { WidgetGenerationNoticeComponent } from '../../components/widget-generat
 @Component({
   selector: 'app-streaming-chat',
   standalone: true,
-  imports: [CommonModule, FormsModule, WidgetRendererComponent, WidgetGenerationNoticeComponent],
+  imports: [CommonModule, FormsModule, WidgetRendererComponent, WidgetGenerationNoticeComponent, WorkflowWizardComponent],
   templateUrl: './streaming-chat.component.html',
   styleUrls: ['../shared-chat-styles.css']
 })
@@ -49,6 +50,9 @@ export class StreamingChatComponent implements OnInit {
     console.log('Widget action triggered:', event.actionName, event.payload);
     // Handle widget actions if needed
   }
+
+  readonly handleWorkflowAction = (action: string, payload: Record<string, string>) =>
+    this.streamingService.sendWorkflowChoice(action, payload);
 
   private scrollToBottom() {
     const element = document.querySelector('.messages-list');

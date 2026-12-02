@@ -53,7 +53,7 @@ public sealed class EmitWidgetsAIFunction : AIFunction
         _allowEmpty = allowEmpty;
         _validator = validator ?? new DefaultWidgetValidator();
         _validationContext = validationContext ?? new WidgetValidationContext(catalogue);
-        JsonSchema = WidgetEmissionSchemaBuilder.Build(catalogue, allowEmpty);
+        JsonSchema = WidgetEmissionSchemaBuilder.Build(_validationContext, allowEmpty);
     }
 
     /// <inheritdoc />
@@ -129,7 +129,7 @@ public sealed class EmitWidgetsAIFunction : AIFunction
         var widgets = new List<ChatWidget>();
         foreach (var candidate in candidates)
         {
-            var widget = JsonSerializer.Deserialize<ChatWidget>(candidate, Serialization.Default)
+            var widget = candidate.Deserialize(Serialization.GetContract<ChatWidget>())
                 ?? throw new JsonException("An emitted widget could not be deserialized.");
             widgets.Add(widget);
         }
@@ -167,7 +167,7 @@ public sealed class EmitWidgetsAIFunction : AIFunction
     {
         JsonElement element => element,
         JsonDocument document => document.RootElement.Clone(),
-        JsonNode node => JsonSerializer.SerializeToElement(node, Serialization.Default),
-        _ => JsonSerializer.SerializeToElement(value, Serialization.Default)
+        JsonNode node => JsonSerializer.SerializeToElement(node, WidgetJsonContext.Default.JsonNode),
+        _ => JsonSerializer.SerializeToElement(value, Serialization.GetContract<object>())
     };
 }

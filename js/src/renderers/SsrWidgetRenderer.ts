@@ -1,8 +1,20 @@
 import { renderReporting } from '../reporting/engine';
 import type {
-  CardWidget, DatePickerWidget, DropdownWidget, FileUploadWidget, FormWidget, ImageCollectionWidget, ImageWidget,
-  InputWidget, MultiSelectWidget, ProgressBarWidget, ReportingWidget, SliderWidget, TextAreaWidget,
-  ThemeSwitcherWidget, ToggleWidget,
+  CardWidget,
+  DatePickerWidget,
+  DropdownWidget,
+  FileUploadWidget,
+  FormWidget,
+  ImageCollectionWidget,
+  ImageWidget,
+  InputWidget,
+  MultiSelectWidget,
+  ProgressBarWidget,
+  ReportingWidget,
+  SliderWidget,
+  TextAreaWidget,
+  ThemeSwitcherWidget,
+  ToggleWidget,
 } from '../models/ChatWidget';
 import type { WidgetPayload } from '../models/WidgetPayload';
 import { ChatWidget } from '../models/ChatWidget';

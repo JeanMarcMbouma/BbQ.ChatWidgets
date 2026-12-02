@@ -25,7 +25,16 @@ function isReportingTimeSeriesKind(kind) {
 
 // src/reporting/engine.ts
 var initialContext = { settings: {}, sources: {}, filters: [] };
-var palette = ["#2366ba", "#147c68", "#a45c16", "#883fa1", "#ae3c59", "#467336", "#5968a5", "#9b5f55"];
+var palette = [
+  "#2366ba",
+  "#147c68",
+  "#a45c16",
+  "#883fa1",
+  "#ae3c59",
+  "#467336",
+  "#5968a5",
+  "#9b5f55"
+];
 var chartLimit = 60;
 function escapeHtml(value) {
   return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -38,7 +47,12 @@ var formatter = new Intl.NumberFormat("en", { maximumFractionDigits: 4 });
 var format = (value) => formatter.format(value);
 var control = (path, id) => `data-report-focus="${escapeHtml(path + ":" + id)}"`;
 var settingsFor = (widget, parent) => ({
-  settings: { ...parent.settings, ...Object.fromEntries(Object.entries(widget.settings ?? {}).filter(([, value]) => value != null)) },
+  settings: {
+    ...parent.settings,
+    ...Object.fromEntries(
+      Object.entries(widget.settings ?? {}).filter(([, value]) => value != null)
+    )
+  },
   sources: { ...parent.sources, ...widget.sources },
   filters: parent.filters
 });
@@ -64,7 +78,9 @@ function getRows(widget, context, state) {
   return source.flatMap((values, index) => {
     if (!values || typeof values !== "object" || Array.isArray(values)) return [];
     const row = { index, values: state.edits.get(index) ?? values };
-    return context.filters.every((filter) => filter.source !== context.settings.dataSource || cell(row, filter.field) === filter.value) ? [row] : [];
+    return context.filters.every(
+      (filter) => filter.source !== context.settings.dataSource || cell(row, filter.field) === filter.value
+    ) ? [row] : [];
   });
 }
 function getColumns(context, rows) {
@@ -103,41 +119,73 @@ function renderNode(widget, parent, session, path, depth) {
         childState.filter = void 0;
       }
     });
-    const rendered = children.map((child, index) => renderNode(
-      child,
-      child?.kind === "filter" ? context : { ...context, filters: [...context.filters, ...filters] },
-      session,
-      `${path}.${index}`,
-      depth + 1
-    ));
+    const rendered = children.map(
+      (child, index) => renderNode(
+        child,
+        child?.kind === "filter" ? context : { ...context, filters: [...context.filters, ...filters] },
+        session,
+        `${path}.${index}`,
+        depth + 1
+      )
+    );
     const layout = widget.settings?.layout;
     if (Array.isArray(layout)) {
       const cards = layout.map((card) => {
         const span = (value, maximum, fallback) => typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= maximum ? value : fallback;
-        const content2 = Array.isArray(card?.children) ? card.children.map((index) => Number.isInteger(index) && index >= 0 ? rendered[index] ?? "" : "").join("") : "";
+        const content2 = Array.isArray(card?.children) ? card.children.map(
+          (index) => Number.isInteger(index) && index >= 0 ? rendered[index] ?? "" : ""
+        ).join("") : "";
         return content2 ? `<div class="bbq-report-placement" data-region="${escapeHtml(card.region)}"
           style="--bbq-column-span:${span(card.columnSpan, 12, 12)};--bbq-row-span:${span(card.rowSpan, 4, 1)}">${content2}</div>` : "";
       }).join("");
       return section(widget, path, `<div class="bbq-report-layout">${cards}</div>`);
     }
     const content = rendered.join("");
-    return section(widget, path, `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem">${content}</div>`);
+    return section(
+      widget,
+      path,
+      `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem">${content}</div>`
+    );
   }
   if (widget.kind === "filter") {
     if (!widget.filterField) return section(widget, path, "<p>Choose a filter field.</p>");
     const choices = [...new Set(rows.map((row) => cell(row, widget.filterField)))];
-    const options = choices.map((value, index) => `<option value="${index}"${value === state.filter ? " selected" : ""}>${escapeHtml(text(value) || "(blank)")}</option>`).join("");
-    return section(widget, path, `<label>Filter by ${escapeHtml(widget.filterField)}
-      <select data-report-command="filter" ${control(path, "filter")}><option value="">All</option>${options}</select></label>`);
+    const options = choices.map(
+      (value, index) => `<option value="${index}"${value === state.filter ? " selected" : ""}>${escapeHtml(text(value) || "(blank)")}</option>`
+    ).join("");
+    return section(
+      widget,
+      path,
+      `<label>Filter by ${escapeHtml(widget.filterField)}
+      <select data-report-command="filter" ${control(path, "filter")}><option value="">All</option>${options}</select></label>`
+    );
   }
   if (widget.kind === "table" || widget.kind === "grid") {
-    return section(widget, path, renderTable(widget.kind, path, rows, columns, state, context.settings.groupBy, !!widget.action));
+    return section(
+      widget,
+      path,
+      renderTable(
+        widget.kind,
+        path,
+        rows,
+        columns,
+        state,
+        context.settings.groupBy,
+        !!widget.action
+      )
+    );
   }
   if (rows.length === 0) return section(widget, path, "<p>No results.</p>");
   if (widget.kind === "metric") {
-    const values = rows.flatMap((row) => number(cell(row, context.settings.valueField ?? "value")) ?? []);
+    const values = rows.flatMap(
+      (row) => number(cell(row, context.settings.valueField ?? "value")) ?? []
+    );
     const total = values.reduce((sum, value) => sum + value, 0);
-    return section(widget, path, `<p><strong>${Number.isFinite(total) && values.length ? format(total) : "\u2014"}</strong></p>`);
+    return section(
+      widget,
+      path,
+      `<p><strong>${Number.isFinite(total) && values.length ? format(total) : "\u2014"}</strong></p>`
+    );
   }
   return section(widget, path, renderChart(binding));
 }
@@ -146,10 +194,14 @@ function compare(a, b) {
 }
 function tableRows(rows, columns, state) {
   const search = state.search.trim().toLocaleLowerCase();
-  const filtered = search ? rows.filter((row) => columns.some((col) => text(cell(row, col.field)).toLocaleLowerCase().includes(search))) : rows;
+  const filtered = search ? rows.filter(
+    (row) => columns.some((col) => text(cell(row, col.field)).toLocaleLowerCase().includes(search))
+  ) : rows;
   if (!state.sort) return filtered;
   const field = state.sort;
-  return [...filtered].sort((a, b) => compare(cell(a, field), cell(b, field)) * (state.descending ? -1 : 1));
+  return [...filtered].sort(
+    (a, b) => compare(cell(a, field), cell(b, field)) * (state.descending ? -1 : 1)
+  );
 }
 function renderTable(kind, path, rows, columns, state, defaultGroup, actionable) {
   const grid = kind === "grid";
@@ -160,9 +212,13 @@ function renderTable(kind, path, rows, columns, state, defaultGroup, actionable)
   const lastPage = Math.max(0, Math.ceil(ordered.length / state.size) - 1);
   state.page = Math.min(state.page, lastPage);
   const page = grid ? ordered.slice(state.page * state.size, (state.page + 1) * state.size) : ordered;
-  const columnOptions = columns.map((col) => `<label style="display:block"><input type="checkbox" data-report-command="column"
-    data-field="${escapeHtml(col.field)}" ${control(path, "column:" + col.field)}${state.hidden.has(col.field) ? "" : " checked"}> ${escapeHtml(col.label)}</label>`).join("");
-  const groupOptions = columns.map((col) => `<option value="${escapeHtml(col.field)}"${field === col.field ? " selected" : ""}>${escapeHtml(col.label)}</option>`).join("");
+  const columnOptions = columns.map(
+    (col) => `<label style="display:block"><input type="checkbox" data-report-command="column"
+    data-field="${escapeHtml(col.field)}" ${control(path, "column:" + col.field)}${state.hidden.has(col.field) ? "" : " checked"}> ${escapeHtml(col.label)}</label>`
+  ).join("");
+  const groupOptions = columns.map(
+    (col) => `<option value="${escapeHtml(col.field)}"${field === col.field ? " selected" : ""}>${escapeHtml(col.label)}</option>`
+  ).join("");
   const tools = grid ? `<div style="display:flex;flex-wrap:wrap;gap:.55rem;align-items:baseline">
     <label>Search <input type="search" data-report-command="search" ${control(path, "search")} value="${escapeHtml(state.search)}"></label>
     <label>Group by <select data-report-command="group" ${control(path, "group")}><option value="">None</option>${groupOptions}</select></label>
@@ -205,7 +261,8 @@ function references(settings, rows) {
   const lines = settings.presentation?.referenceLines;
   if (!Array.isArray(lines)) return [];
   return lines.slice(0, 4).flatMap((line) => {
-    if (!line || line.axis !== "X" && line.axis !== "Y" || typeof line.label !== "string") return [];
+    if (!line || line.axis !== "X" && line.axis !== "Y" || typeof line.label !== "string")
+      return [];
     const field = line.field;
     const values = typeof field === "string" ? new Set(rows.flatMap((row) => number(cell(row, field)) ?? [])) : null;
     const value = line.value ?? (values?.size === 1 ? values.values().next().value : void 0);
@@ -221,11 +278,23 @@ function referenceMarks(lines, axis, at, start, end) {
   }).join("");
 }
 function renderChart(binding) {
-  const { widget, rows, context: { settings }, state: { selected } } = binding;
+  const {
+    widget,
+    rows,
+    context: { settings },
+    state: { selected }
+  } = binding;
   const timeSeries = isReportingTimeSeriesKind(widget.kind) ? widget.kind : void 0;
   const presentation = settings.presentation;
   const hex = /^#[a-fA-F0-9]{6}$/;
-  const colors = new Map((Array.isArray(presentation?.colors) ? presentation.colors.slice(0, 32) : []).filter((item) => item && typeof item.key === "string" && typeof item.color === "string" && hex.test(item.color)).map((item) => [item.key, typeof item.darkColor === "string" && hex.test(item.darkColor) ? `light-dark(${item.color},${item.darkColor})` : item.color]));
+  const colors = new Map(
+    (Array.isArray(presentation?.colors) ? presentation.colors.slice(0, 32) : []).filter(
+      (item) => item && typeof item.key === "string" && typeof item.color === "string" && hex.test(item.color)
+    ).map((item) => [
+      item.key,
+      typeof item.darkColor === "string" && hex.test(item.darkColor) ? `light-dark(${item.color},${item.darkColor})` : item.color
+    ])
+  );
   const colorFor = (point, fallback) => colors.get(point.series?.key ?? point.label) ?? fallback;
   const valueField = presentation?.valueField ?? settings.valueField ?? "value";
   const xField = presentation?.xField ?? settings.xField ?? "x";
@@ -239,7 +308,10 @@ function renderChart(binding) {
   let points = [];
   const byGroup = /* @__PURE__ */ new Map();
   rows.forEach((row, index) => {
-    const category = cell(row, groupField ?? presentation?.categoryField ?? settings.categoryField ?? "label");
+    const category = cell(
+      row,
+      groupField ?? presentation?.categoryField ?? settings.categoryField ?? "label"
+    );
     const label = text(category) || "(blank)";
     const date = cell(row, presentation?.dateField ?? settings.dateField ?? "date");
     const x2 = timeSeries ? timeValue(date) : widget.kind === "timeline" ? typeof date === "string" ? Date.parse(date) : NaN : widget.kind === "scatter" || binned ? number(cell(row, xField)) : index;
@@ -248,12 +320,20 @@ function renderChart(binding) {
     if (series.length) {
       series.forEach((item, index2) => {
         const value2 = item && typeof item.field === "string" ? number(cell(row, item.field)) : void 0;
-        if (value2 !== void 0) points.push({ label, value: value2, x: x2, index: row.index, series: { key: item.field, label: item.label, index: index2 } });
+        if (value2 !== void 0)
+          points.push({
+            label,
+            value: value2,
+            x: x2,
+            index: row.index,
+            series: { key: item.field, label: item.label, index: index2 }
+          });
       });
       return;
     }
     const value = number(cell(row, valueField)) ?? (widget.kind === "timeline" ? 0 : void 0);
-    if (value === void 0 || widget.kind === "pie" && value <= 0 || binned && (!Number.isSafeInteger(value) || value < 0 || !Number.isFinite(x2 + width) || x2 + width <= x2)) return;
+    if (value === void 0 || widget.kind === "pie" && value <= 0 || binned && (!Number.isSafeInteger(value) || value < 0 || !Number.isFinite(x2 + width) || x2 + width <= x2))
+      return;
     if (seriesField) {
       const key = cell(row, seriesField);
       let entry = groups.get(key);
@@ -287,10 +367,13 @@ function renderChart(binding) {
   if (widget.kind === "pareto") {
     points = points.filter((point) => point.value > 0).sort((a, b) => b.value - a.value);
   }
-  if (!points.length) return timeSeries ? "<p>No plottable observations. Provide an ISO date and a numeric value for each observation.</p>" : "<p>No plottable values.</p>";
+  if (!points.length)
+    return timeSeries ? "<p>No plottable observations. Provide an ISO date and a numeric value for each observation.</p>" : "<p>No plottable values.</p>";
   const visible = points.slice(0, chartLimit);
   if (widget.action && groupField) {
-    binding.chartGroups = new Map(visible.flatMap((point) => point.group ? [[point.index, point.group]] : []));
+    binding.chartGroups = new Map(
+      visible.flatMap((point) => point.group ? [[point.index, point.group]] : [])
+    );
   }
   if (widget.kind === "histogram" && !binned) return renderHistogram(widget, points);
   const lines = references(settings, rows);
@@ -308,12 +391,43 @@ function renderChart(binding) {
   };
   const button = (point) => point.group && !widget.action ? "" : ` role="button" tabindex="0" data-report-command="point" data-row="${point.index}" aria-pressed="${selected.has(point.index)}" aria-label="${escapeHtml(detail(point))}"`;
   const title = (point) => `<title>${escapeHtml(detail(point))}</title>`;
-  const legend = new Map(visible.flatMap((point, index) => point.series ? [[point.series.index, { label: point.series.label, color: colorFor(point, palette[point.series.index]) }]] : widget.kind === "pie" && colors.size ? [[index, { label: point.label, color: colorFor(point, palette[index % palette.length]) }]] : []));
-  const legendHtml = legend.size ? `<ul aria-label="Series" style="display:flex;flex-wrap:wrap;gap:.3rem 1rem;list-style:none;padding:0">${[...legend.values()].map(({ label, color }) => `<li><svg aria-hidden="true" width="12" height="12"><rect width="12" height="12" fill="${color}"/></svg> ${escapeHtml(label)}</li>`).join("")}</ul>` : "";
+  const legend = new Map(
+    visible.flatMap(
+      (point, index) => point.series ? [
+        [
+          point.series.index,
+          { label: point.series.label, color: colorFor(point, palette[point.series.index]) }
+        ]
+      ] : widget.kind === "pie" && colors.size ? [
+        [
+          index,
+          { label: point.label, color: colorFor(point, palette[index % palette.length]) }
+        ]
+      ] : []
+    )
+  );
+  const legendHtml = legend.size ? `<ul aria-label="Series" style="display:flex;flex-wrap:wrap;gap:.3rem 1rem;list-style:none;padding:0">${[
+    ...legend.values()
+  ].map(
+    ({ label, color }) => `<li><svg aria-hidden="true" width="12" height="12"><rect width="12" height="12" fill="${color}"/></svg> ${escapeHtml(label)}</li>`
+  ).join("")}</ul>` : "";
   const summary = `${legendHtml}<details><summary>Chart data</summary><ul>${visible.map((point) => `<li>${escapeHtml(detail(point))}</li>`).join("")}${lines.map((line2) => `<li>${escapeHtml(line2.label)}: ${format(line2.value)}</li>`).join("")}</ul></details>`;
   const plot = (w, h, body) => `<svg aria-label="${escapeHtml(widget.label)}" viewBox="0 0 ${w} ${h}"
     style="display:block;width:100%;height:auto;color:inherit">${body}</svg>${summary}${visible.length < points.length ? `<p>Showing ${visible.length} of ${points.length} points.</p>` : ""}`;
-  if (timeSeries) return plot(420, 176, renderTimeSeries(timeSeries, visible, button, title, lines, colorFor, presentation?.dateAxisLabel));
+  if (timeSeries)
+    return plot(
+      420,
+      176,
+      renderTimeSeries(
+        timeSeries,
+        visible,
+        button,
+        title,
+        lines,
+        colorFor,
+        presentation?.dateAxisLabel
+      )
+    );
   if (binned) return plot(390, 165, renderBinnedHistogram(visible, width, button, title, lines));
   if (widget.kind === "waterfall" || widget.kind === "pareto") {
     const waterfall = widget.kind === "waterfall";
@@ -340,9 +454,13 @@ function renderChart(binding) {
     const cumulative = waterfall ? "" : `<polyline aria-label="Cumulative share of displayed values" fill="none" stroke="#a14321" stroke-width="2.5"
       points="${steps.map((step, index) => `${25 + (index + 0.36) * width2},${y2(step.end / running)}`).join(" ")}"/>
       <text x="365" y="17" text-anchor="end" fill="currentColor" font-size="10">100%</text>`;
-    return plot(390, 161, `<line x1="24" x2="366" y1="${y2(0)}" y2="${y2(0)}" stroke="currentColor" opacity=".4"/>
+    return plot(
+      390,
+      161,
+      `<line x1="24" x2="366" y1="${y2(0)}" y2="${y2(0)}" stroke="currentColor" opacity=".4"/>
       ${bars}${cumulative}<text x="25" y="154" fill="currentColor" font-size="10">${escapeHtml(visible[0].label.slice(0, 20))}</text>
-      ${visible.length > 1 ? `<text x="365" y="154" text-anchor="end" fill="currentColor" font-size="10">${escapeHtml(visible[visible.length - 1].label.slice(0, 20))}</text>` : ""}`);
+      ${visible.length > 1 ? `<text x="365" y="154" text-anchor="end" fill="currentColor" font-size="10">${escapeHtml(visible[visible.length - 1].label.slice(0, 20))}</text>` : ""}`
+    );
   }
   if (widget.kind === "pie") {
     let angle = -Math.PI / 2;
@@ -356,7 +474,8 @@ function renderChart(binding) {
       const color = colorFor(point, palette[index % palette.length]);
       const part = title(point);
       if (sweep >= 2 * Math.PI - 1e-10) {
-        if (!inner) return `<circle cx="100" cy="88" r="78" fill="${color}"${button(point)}>${part}</circle>`;
+        if (!inner)
+          return `<circle cx="100" cy="88" r="78" fill="${color}"${button(point)}>${part}</circle>`;
         const ring = `M22,88 a78,78 0 1,0 156,0 a78,78 0 1,0 -156,0 Z M${100 - inner},88 a${inner},${inner} 0 1,0 ${inner * 2},0 a${inner},${inner} 0 1,0 ${inner * -2},0 Z`;
         return `<path d="${ring}" fill="${color}" fill-rule="evenodd"${button(point)}>${part}</path>`;
       }
@@ -390,7 +509,11 @@ function renderChart(binding) {
         <rect x="${Math.min(x2, baseline2)}" y="${y2}" width="${Math.max(Math.abs(x2 - baseline2), 1)}" height="${point.series ? 11 : 15}" fill="${colorFor(point, palette[point.series?.index ?? 0])}"/></g>`;
     }).join("");
     const height = (legend.size ? categories.size : visible.length) * block + 10;
-    return plot(398, height, `<line x1="${baseline2}" x2="${baseline2}" y1="0" y2="${height}" stroke="currentColor" opacity=".4"/>${bars}${referenceMarks(lines, "X", scaleX2, 0, height)}`);
+    return plot(
+      398,
+      height,
+      `<line x1="${baseline2}" x2="${baseline2}" y1="0" y2="${height}" stroke="currentColor" opacity=".4"/>${bars}${referenceMarks(lines, "X", scaleX2, 0, height)}`
+    );
   }
   if (widget.kind === "column") {
     const categories = /* @__PURE__ */ new Map();
@@ -407,8 +530,10 @@ function renderChart(binding) {
     const y2 = (value) => bottom - fraction(value) * (bottom - top);
     const baseline2 = y2(0);
     const seriesCount = Math.max(1, ...visible.map((point) => (point.series?.index ?? 0) + 1));
-    const axes = [.../* @__PURE__ */ new Set([minimum, 0, maximum])].map((tick) => `<line x1="${left}" x2="${chartWidth - 8}" y1="${y2(tick)}" y2="${y2(tick)}" stroke="currentColor" opacity=".18"/>
-       <text x="${left - 5}" y="${y2(tick) + 3}" text-anchor="end" fill="currentColor" font-size="10">${format(tick)}</text>`).join("");
+    const axes = [.../* @__PURE__ */ new Set([minimum, 0, maximum])].map(
+      (tick) => `<line x1="${left}" x2="${chartWidth - 8}" y1="${y2(tick)}" y2="${y2(tick)}" stroke="currentColor" opacity=".18"/>
+       <text x="${left - 5}" y="${y2(tick) + 3}" text-anchor="end" fill="currentColor" font-size="10">${format(tick)}</text>`
+    ).join("");
     const bars = [...categories].map(([label, points2], index) => {
       const start = left + slot * index;
       const band = Math.min(slot * 0.74, 112);
@@ -445,15 +570,23 @@ function renderChart(binding) {
     fill="none" stroke="${palette[0]}" stroke-width="2"/>` : "";
   const baseline = widget.kind === "timeline" ? 85 : 145 - 120 * fraction(0);
   const reference = widget.kind === "scatter" ? referenceMarks(lines, "X", scaleX, 18, 145) + referenceMarks(lines, "Y", scaleY, 28, 364) : "";
-  return plot(390, 166, `<line x1="25" x2="367" y1="${baseline}" y2="${baseline}" stroke="currentColor" opacity=".4"/>
+  return plot(
+    390,
+    166,
+    `<line x1="25" x2="367" y1="${baseline}" y2="${baseline}" stroke="currentColor" opacity=".4"/>
     ${line}${marks}${reference}<text x="28" y="159" fill="currentColor" font-size="10">${escapeHtml(widget.kind === "scatter" ? format(minX) : (visible[0]?.label ?? "").slice(0, 20))}</text>
-    <text x="364" y="159" text-anchor="end" fill="currentColor" font-size="10">${escapeHtml(widget.kind === "scatter" ? format(maxX) : (visible[visible.length - 1]?.label ?? "").slice(0, 20))}</text>`);
+    <text x="364" y="159" text-anchor="end" fill="currentColor" font-size="10">${escapeHtml(widget.kind === "scatter" ? format(maxX) : (visible[visible.length - 1]?.label ?? "").slice(0, 20))}</text>`
+  );
 }
 function timeValue(value) {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?(?:Z|[+-]\d{2}:\d{2}))?$/.test(value)) return void 0;
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?(?:Z|[+-]\d{2}:\d{2}))?$/.test(
+    value
+  ))
+    return void 0;
   const day = value.slice(0, 10);
   const midnight = new Date(day);
-  if (!Number.isFinite(midnight.getTime()) || midnight.toISOString().slice(0, 10) !== day) return void 0;
+  if (!Number.isFinite(midnight.getTime()) || midnight.toISOString().slice(0, 10) !== day)
+    return void 0;
   return Date.parse(value);
 }
 function dateDetail(timestamp) {
@@ -494,7 +627,10 @@ function renderTimeSeries(kind, points, pointAction, pointTitle, lines, colorFor
   }).join("");
   let data;
   if (kind === "time-column") {
-    const seriesCount = Math.max(0, ...points.map((point) => point.series ? point.series.index + 1 : 0));
+    const seriesCount = Math.max(
+      0,
+      ...points.map((point) => point.series ? point.series.index + 1 : 0)
+    );
     const groups = /* @__PURE__ */ new Map();
     for (const mark of plotted) {
       const group = groups.get(mark.x) ?? [];
@@ -507,13 +643,19 @@ function renderTimeSeries(kind, points, pointAction, pointTitle, lines, colorFor
       const next = ordered[index + 1]?.[0] ?? Infinity;
       const width = Math.min(26, 0.75 * Math.min(center - previous, next - center));
       const slot = width / (seriesCount || group.length);
-      return group.map(({ point, y: end }, position) => `<rect x="${center - width / 2 + slot * (point.series?.index ?? position)}" y="${Math.min(end, baseline)}" width="${slot * 0.88}"
-          height="${Math.max(1, Math.abs(end - baseline))}" fill="${colorFor(point, point.series ? palette[point.series.index] : point.value < 0 ? "#b74757" : color)}"${pointAction(point)}>${pointTitle(point)}</rect>`).join("");
+      return group.map(
+        ({ point, y: end }, position) => `<rect x="${center - width / 2 + slot * (point.series?.index ?? position)}" y="${Math.min(end, baseline)}" width="${slot * 0.88}"
+          height="${Math.max(1, Math.abs(end - baseline))}" fill="${colorFor(point, point.series ? palette[point.series.index] : point.value < 0 ? "#b74757" : color)}"${pointAction(point)}>${pointTitle(point)}</rect>`
+      ).join("");
     }).join("");
   } else {
-    const path = plotted.map((point, index) => index === 0 ? `M ${point.x} ${point.y}` : kind === "step" ? `H ${point.x} V ${point.y}` : `L ${point.x} ${point.y}`).join(" ");
+    const path = plotted.map(
+      (point, index) => index === 0 ? `M ${point.x} ${point.y}` : kind === "step" ? `H ${point.x} V ${point.y}` : `L ${point.x} ${point.y}`
+    ).join(" ");
     const area = kind === "area" ? `<path d="${path} L ${x(last)} ${baseline} L ${x(first)} ${baseline} Z" fill="${color}" fill-opacity=".2"/>` : "";
-    const markers = plotted.map(({ point, x: cx, y: cy }) => `<circle cx="${cx}" cy="${cy}" r="4" fill="${color}"${pointAction(point)}>${pointTitle(point)}</circle>`).join("");
+    const markers = plotted.map(
+      ({ point, x: cx, y: cy }) => `<circle cx="${cx}" cy="${cy}" r="4" fill="${color}"${pointAction(point)}>${pointTitle(point)}</circle>`
+    ).join("");
     data = `${area}<path d="${path}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>${markers}`;
   }
   return `${timeAxis}${valueAxis}${data}${referenceMarks(lines, "Y", y, left, right)}<text x="418" y="170" text-anchor="end" fill="currentColor" font-size="9">${escapeHtml(axisLabel ?? "UTC")}</text>`;
@@ -529,10 +671,16 @@ function renderBinnedHistogram(points, width, action, title, lines) {
   const range = maximum / scale - minimum / scale || 1;
   const x = (value) => 30 + (value / scale - minimum / scale) / range * 330;
   const low = Math.min(0, ...lines.filter((line) => line.axis === "Y").map((line) => line.value));
-  const high = Math.max(1, ...points.map((point) => point.value), ...lines.filter((line) => line.axis === "Y").map((line) => line.value));
+  const high = Math.max(
+    1,
+    ...points.map((point) => point.value),
+    ...lines.filter((line) => line.axis === "Y").map((line) => line.value)
+  );
   const heightScale = Math.max(Math.abs(low), high);
   const y = (value) => 138 - (value / heightScale - low / heightScale) / (high / heightScale - low / heightScale) * 116;
-  const bars = points.map((point) => `<rect x="${x(point.x)}" y="${y(point.value)}" width="${Math.max(1, x(point.x + width) - x(point.x) - 1)}" height="${y(0) - y(point.value)}" fill="${palette[0]}"${action(point)}>${title(point)}</rect>`).join("");
+  const bars = points.map(
+    (point) => `<rect x="${x(point.x)}" y="${y(point.value)}" width="${Math.max(1, x(point.x + width) - x(point.x) - 1)}" height="${y(0) - y(point.value)}" fill="${palette[0]}"${action(point)}>${title(point)}</rect>`
+  ).join("");
   return `<line x1="30" x2="360" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" opacity=".4"/>${bars}
     ${referenceMarks(lines, "X", x, 16, 138)}${referenceMarks(lines, "Y", y, 30, 360)}
     <text x="30" y="155" fill="currentColor" font-size="10">${format(minimum)}</text>
@@ -553,7 +701,9 @@ function renderHistogram(widget, points) {
   const peak = Math.max(...bins);
   const width = 340 / size;
   const edge = (index) => format((low + span * index / size) * scale);
-  const labels = bins.map((count, index) => `${edge(index)}${size === 1 ? "" : `\u2013${edge(index + 1)}`}: ${count} ${count === 1 ? "observation" : "observations"}`);
+  const labels = bins.map(
+    (count, index) => `${edge(index)}${size === 1 ? "" : `\u2013${edge(index + 1)}`}: ${count} ${count === 1 ? "observation" : "observations"}`
+  );
   const bars = bins.map((count, index) => {
     const height = count / peak * 110;
     return `<rect x="${25 + index * width}" y="${132 - height}" width="${width - 2}" height="${height}" rx="2" fill="${palette[0]}">
@@ -575,9 +725,12 @@ function mountReporting(container, definition, emit) {
     session.bindings.clear();
     container.innerHTML = renderNode(definition, initialContext, session, "0", 0);
     if (!key) return;
-    const next = [...container.querySelectorAll("[data-report-focus]")].find((element) => element.getAttribute("data-report-focus") === key);
+    const next = [...container.querySelectorAll("[data-report-focus]")].find(
+      (element) => element.getAttribute("data-report-focus") === key
+    );
     next?.focus();
-    if (selection !== null && next?.matches('input[type="search"]')) next.setSelectionRange(selection, selection);
+    if (selection !== null && next?.matches('input[type="search"]'))
+      next.setSelectionRange(selection, selection);
   };
   const listener = (event) => {
     const origin = event.target;
@@ -603,7 +756,13 @@ function mountReporting(container, definition, emit) {
         if (!field2) return;
         const values = [...new Set(rows.map((entry) => cell(entry, field2)))];
         state.filter = input.value === "" ? void 0 : values[Number(input.value)];
-        payload = { kind: "filter", source, field: field2, value: state.filter ?? null, active: state.filter !== void 0 };
+        payload = {
+          kind: "filter",
+          source,
+          field: field2,
+          value: state.filter ?? null,
+          active: state.filter !== void 0
+        };
         break;
       }
       case "point": {
@@ -613,11 +772,22 @@ function mountReporting(container, definition, emit) {
         target.closest("[data-report-path]")?.querySelector('[data-report-command="point"][aria-pressed="true"]')?.setAttribute("aria-pressed", "false");
         target.setAttribute("aria-pressed", "true");
         const aggregate = binding.chartGroups?.get(row.index);
-        if (widget.action) emit?.(widget.action, aggregate ? { kind: "select", source, rowIndices: [...aggregate.rowIndices], group: { field: aggregate.field, value: aggregate.value } } : { kind: "select", source, rowIndices: [row.index], row: row.values });
+        if (widget.action)
+          emit?.(
+            widget.action,
+            aggregate ? {
+              kind: "select",
+              source,
+              rowIndices: [...aggregate.rowIndices],
+              group: { field: aggregate.field, value: aggregate.value }
+            } : { kind: "select", source, rowIndices: [row.index], row: row.values }
+          );
         return;
       }
       case "activate":
-        if (row && widget.action && (isButton || !origin?.closest("button, input, select, label, a, textarea, summary, [contenteditable]"))) {
+        if (row && widget.action && (isButton || !origin?.closest(
+          "button, input, select, label, a, textarea, summary, [contenteditable]"
+        ))) {
           emit?.(widget.action, { kind: "activate", source, rowIndex: row.index, row: row.values });
         }
         return;
@@ -658,7 +828,9 @@ function mountReporting(container, definition, emit) {
         payload = { kind: "select", source, rowIndices: [...state.selected], row: row.values };
         break;
       case "select-page": {
-        const page = Array.from(target.closest("table")?.querySelectorAll('[data-report-command="select"]') ?? []);
+        const page = Array.from(
+          target.closest("table")?.querySelectorAll('[data-report-command="select"]') ?? []
+        );
         for (const checkbox of page) {
           const index = Number(checkbox.dataset.row);
           if (input.checked) state.selected.add(index);
@@ -668,7 +840,8 @@ function mountReporting(container, definition, emit) {
         break;
       }
       case "edit": {
-        if (!row || !field || !columns.some((column) => column.field === field && column.editable)) return;
+        if (!row || !field || !columns.some((column) => column.field === field && column.editable))
+          return;
         const value = input.type === "number" ? input.value === "" ? null : input.valueAsNumber : input.value;
         if (typeof value === "number" && !Number.isFinite(value)) return;
         state.edits.set(row.index, { ...row.values, [field]: value });
@@ -722,13 +895,12 @@ var disposers = /* @__PURE__ */ new WeakMap();
 function mount(element, json, callback) {
   unmount(element);
   const definition = JSON.parse(json);
-  disposers.set(element, mountReporting(
+  disposers.set(
     element,
-    definition,
-    (action, payload) => {
+    mountReporting(element, definition, (action, payload) => {
       void callback.invokeMethodAsync("DispatchReportAction", action, payload);
-    }
-  ));
+    })
+  );
 }
 function unmount(element) {
   disposers.get(element)?.();

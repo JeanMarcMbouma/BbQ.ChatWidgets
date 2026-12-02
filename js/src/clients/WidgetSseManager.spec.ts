@@ -46,8 +46,12 @@ describe('WidgetSseManager', () => {
       createEventSource: () => sources[index++] as unknown as EventSource,
     });
     const event = {
-      protocolVersion: '1.0', eventId: '1', streamId: 'stream',
-      instanceId: 'widget', revision: 1, kind: 'widget.snapshot',
+      protocolVersion: '1.0',
+      eventId: '1',
+      streamId: 'stream',
+      instanceId: 'widget',
+      revision: 1,
+      kind: 'widget.snapshot',
       payload: { type: 'button', label: 'Hello', action: 'hello' },
     };
     manager.connect('/first');
@@ -71,7 +75,9 @@ describe('WidgetSseManager', () => {
     wm.attachHandlers(container);
 
     const fakeEs = new FakeEventSource('');
-    const sse = new WidgetSseManager(wm, { createEventSource: () => (fakeEs as unknown as EventSource) });
+    const sse = new WidgetSseManager(wm, {
+      createEventSource: () => fakeEs as unknown as EventSource,
+    });
     sse.connect('/events');
 
     // Find rendered widget id
@@ -79,7 +85,10 @@ describe('WidgetSseManager', () => {
     const wid = el.getAttribute('data-widget-id')!;
 
     // Send update with new widget data
-    fakeEs.dispatchMessage({ widgetId: wid, widget: { type: 'button', label: 'New', action: 'act' } });
+    fakeEs.dispatchMessage({
+      widgetId: wid,
+      widget: { type: 'button', label: 'New', action: 'act' },
+    });
 
     const updated = document.querySelector(`[data-widget-id="${wid}"]`)!;
     expect(updated).toBeTruthy();
@@ -89,7 +98,9 @@ describe('WidgetSseManager', () => {
   it('calls registered handler when present instead of DOM update', () => {
     const wm = new WidgetManager();
     const fakeEs = new FakeEventSource('');
-    const sse = new WidgetSseManager(wm, { createEventSource: () => (fakeEs as unknown as EventSource) });
+    const sse = new WidgetSseManager(wm, {
+      createEventSource: () => fakeEs as unknown as EventSource,
+    });
     sse.connect('/events');
 
     let called = false;

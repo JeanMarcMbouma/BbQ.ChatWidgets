@@ -1,21 +1,5 @@
-# Normalize line endings and mark binary files
-* text=auto
-
-# Explicit text files (ensure LF normalization in repo)
-*.cs     text eol=lf
-*.csproj text eol=lf
-*.sln    text eol=lf
-*.props  text eol=lf
-*.targets text eol=lf
-*.ps1    text eol=lf
-*.md     text eol=lf
-*.yml    text eol=lf
-*.yaml   text eol=lf
-*.json   text eol=lf
-*.xml    text eol=lf
-*.html   text eol=lf
-*.css    text eol=lf
-*.js     text eol=lf
+# Use LF for tracked text on every platform.
+* text=auto eol=lf
 
 # Treat common binary formats as binary (don't attempt to normalize)
 *.png binary
@@ -28,14 +12,6 @@
 *.zip binary
 *.exe binary
 *.dll binary
-
-# Generated docs/static assets - keep as binary or text as appropriate
-docs/styles/* text eol=lf
-docs/js/* text eol=lf
-###############################################################################
-# Set default behavior to automatically normalize line endings.
-###############################################################################
-* text=auto
 
 ###############################################################################
 # Set default behavior for command prompt diff.

@@ -97,7 +97,7 @@ public sealed class WidgetSseService : IWidgetSseService
     {
         ArgumentNullException.ThrowIfNull(streamEvent);
         ct.ThrowIfCancellationRequested();
-        PublishFrame(streamEvent.StreamId, new Frame(streamEvent.EventId, EventName(streamEvent.Kind), JsonSerializer.Serialize(streamEvent, Serialization.Default)), retain: true);
+        PublishFrame(streamEvent.StreamId, new Frame(streamEvent.EventId, EventName(streamEvent.Kind), JsonSerializer.Serialize(streamEvent, WidgetJsonContext.Default.WidgetStreamEvent)), retain: true);
         return Task.CompletedTask;
     }
 
@@ -120,7 +120,7 @@ public sealed class WidgetSseService : IWidgetSseService
         var state = _streams.GetOrAdd(streamId, _ => new StreamState());
         string id;
         lock (state.Sync) id = (++state.Sequence).ToString(CultureInfo.InvariantCulture);
-        PublishFrame(streamId, new Frame(id, "message", JsonSerializer.Serialize(message, Serialization.Default)), retain: true);
+        PublishFrame(streamId, new Frame(id, "message", JsonSerializer.Serialize(message, Serialization.GetContract<object>())), retain: true);
     }
 
     private void PublishFrame(string streamId, Frame frame, bool retain)
@@ -156,7 +156,7 @@ public sealed class WidgetSseService : IWidgetSseService
     {
         long id;
         lock (state.Sync) id = ++state.Sequence;
-        var json = JsonSerializer.Serialize(new { protocolVersion = WidgetStreamEvent.CurrentProtocolVersion, streamId, occurredAtUtc = DateTimeOffset.UtcNow }, Serialization.Default);
+        var json = JsonSerializer.Serialize(new StreamHeartbeatPayload(WidgetStreamEvent.CurrentProtocolVersion, streamId, DateTimeOffset.UtcNow), WidgetJsonContext.Default.StreamHeartbeatPayload);
         return new Frame($"heartbeat-{id}", "stream.heartbeat", json);
     }
 
@@ -164,7 +164,7 @@ public sealed class WidgetSseService : IWidgetSseService
     {
         long revision;
         lock (state.Sync) revision = state.Sequence;
-        var json = JsonSerializer.Serialize(new { protocolVersion = WidgetStreamEvent.CurrentProtocolVersion, streamId, reason, currentRevision = revision }, Serialization.Default);
+        var json = JsonSerializer.Serialize(new StreamResyncPayload(WidgetStreamEvent.CurrentProtocolVersion, streamId, reason, revision), WidgetJsonContext.Default.StreamResyncPayload);
         return new Frame($"resync-{revision}", "stream.resync-required", json);
     }
 

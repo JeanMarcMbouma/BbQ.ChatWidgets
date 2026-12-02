@@ -1,3 +1,4 @@
+using BbQ.ChatWidgets.Sample.Shared.Workflows;
 using BbQ.ChatWidgets.Blazor;
 using BbQ.ChatWidgets.Extensions;
 using BbQ.ChatWidgets.Options;
@@ -67,6 +68,7 @@ IChatClient chatClient = new ChatClientBuilder(openaiClient)
 
 
 // Register BbQ.ChatWidgets services
+services.AddDamagedShipmentSample();
 services.AddBbQChatWidgets(bbqOptions =>
 {
     bbqOptions.RoutePrefix = "/api/chat";

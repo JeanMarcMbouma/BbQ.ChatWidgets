@@ -12,6 +12,29 @@ dotnet add package BbQ.ChatWidgets
 
 Register `AddBbQChatWidgets` with an application-provided `IChatClient`, then map `MapBbQChatEndpoints` in your ASP.NET Core host. Configure authentication, conversation storage, and the widget actions your application supports. See the [ASP.NET Core integration example](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/docs_src/INTEGRATION_PATHS.md) and the [widget catalog](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/docs_src/widgets/README.md).
 
+## Supply JSON contracts for custom widgets and actions
+
+The built-in widgets, chat turns, and widget stream events use source-generated JSON metadata. For application-defined types, declare a context and pass it to the chat service and typed action registration.
+
+```csharp
+builder.Services.AddBbQChatWidgets(options =>
+{
+    options.WidgetRegistryConfigurator = registry => registry.Register(new ApprovalWidget("Approve", "approve"));
+    options.WidgetJsonTypeInfoResolver = AppJsonContext.Default;
+});
+builder.Services.AddWidgetActionHandler<ApprovalAction, ApprovalPayload, ApprovalHandler>(
+    ServiceLifetime.Scoped, AppJsonContext.Default.ApprovalPayload);
+
+[JsonSourceGenerationOptions(
+    PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,
+    NumberHandling = JsonNumberHandling.AllowReadingFromString)]
+[JsonSerializable(typeof(ApprovalWidget))]
+[JsonSerializable(typeof(ApprovalPayload))]
+internal partial class AppJsonContext : JsonSerializerContext { }
+```
+
+Use `Serialization.CreateOptions(registry, AppJsonContext.Default)` for standalone serialization with a specific registry. When JSON reflection is disabled, supply generated contracts for types carried through `object` values as well.
+
 ## Add a decision workflow
 
 Ask the assistant to guide a user through a review. It can generate the steps during chat, and the server renders each choice as a button or a form. For business approvals, define the routes in C#, evaluate submitted payloads and persist the resulting decision in your application. [Decision workflow guide](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/docs_src/guides/DECISION_WORKFLOWS.md)

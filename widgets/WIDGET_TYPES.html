@@ -5,9 +5,9 @@
   <head>
     <meta charset="utf-8">
       <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-      <title>Widget Catalog | BbQ.ChatWidgets </title>
+      <title>Widget types | BbQ.ChatWidgets </title>
       <meta name="viewport" content="width=device-width">
-      <meta name="title" content="Widget Catalog | BbQ.ChatWidgets ">
+      <meta name="title" content="Widget types | BbQ.ChatWidgets ">
     
     
       <link rel="shortcut icon" href="../favicon.ico">
@@ -70,90 +70,61 @@
         <div class="article row grid">
           <div class="col-md-10">
             <article class="content wrap" id="_content" data-uid="">
-<h1 id="widget-catalog">Widget Catalog</h1>
+<h1 id="widget-types">Widget types</h1>
 
-<p>BbQ.ChatWidgets comes with a rich set of built-in widgets. This catalog describes each widget type, its properties, and how the LLM can use it.</p>
-<h2 id="interactive-widgets">Interactive Widgets</h2>
-<h3 id="button-button">Button (<code>button</code>)</h3>
-<p>A simple clickable button that triggers a server-side action.</p>
-<ul>
-<li><strong>Properties</strong>: <code>label</code> (text), <code>action</code> (action name), <code>payload</code> (optional JSON).</li>
-<li><strong>Example</strong>: <code>&lt;widget type=&quot;button&quot; label=&quot;Confirm Order&quot; action=&quot;confirm_order&quot; /&gt;</code></li>
-</ul>
-<h3 id="card-card">Card (<code>card</code>)</h3>
-<p>A container for displaying structured information, often including an image and a title.</p>
-<ul>
-<li><strong>Properties</strong>: <code>title</code>, <code>content</code>, <code>imageUrl</code>, <code>footer</code>.</li>
-<li><strong>Example</strong>: <code>&lt;widget type=&quot;card&quot; title=&quot;Product A&quot; content=&quot;A great product.&quot; imageUrl=&quot;https://example.com/img.png&quot; /&gt;</code></li>
-</ul>
-<h3 id="form-form">Form (<code>form</code>)</h3>
-<p>A container that groups input-like widgets together. When the form is submitted, all input values are sent as a single payload to the specified action.</p>
-<ul>
-<li><strong>Properties</strong>: <code>title</code>, <code>submitLabel</code>, <code>action</code>.</li>
-<li><strong>Example</strong>:
-<pre><code class="lang-xml">&lt;widget type=&quot;form&quot; title=&quot;Contact Us&quot; submitLabel=&quot;Send&quot; action=&quot;submit_contact&quot;&gt;
-  &lt;widget type=&quot;input&quot; label=&quot;Name&quot; name=&quot;userName&quot; /&gt;
-  &lt;widget type=&quot;textarea&quot; label=&quot;Message&quot; name=&quot;userMessage&quot; /&gt;
-&lt;/widget&gt;
+<p>Widget objects use a flat JSON contract. For example, a registered <code>confirm_order</code> action can appear on this button in the <code>widgets</code> array.</p>
+<pre><code class="lang-json">{&quot;type&quot;:&quot;button&quot;,&quot;label&quot;:&quot;Confirm order&quot;,&quot;action&quot;:&quot;confirm_order&quot;}
 </code></pre>
-</li>
-</ul>
-<h2 id="input-widgets-must-be-inside-a-form">Input Widgets (Must be inside a <code>form</code>)</h2>
-<h3 id="input-input">Input (<code>input</code>)</h3>
-<p>A single-line text input field.</p>
-<ul>
-<li><strong>Properties</strong>: <code>label</code>, <code>name</code>, <code>placeholder</code>, <code>value</code>.</li>
-</ul>
-<h3 id="textarea-textarea">TextArea (<code>textarea</code>)</h3>
-<p>A multi-line text input field for longer messages.</p>
-<ul>
-<li><strong>Properties</strong>: <code>label</code>, <code>name</code>, <code>placeholder</code>, <code>rows</code>.</li>
-</ul>
-<h3 id="dropdown-dropdown">Dropdown (<code>dropdown</code>)</h3>
-<p>A selectable list of options.</p>
-<ul>
-<li><strong>Properties</strong>: <code>label</code>, <code>name</code>, <code>options</code> (comma-separated or JSON array).</li>
-</ul>
-<h3 id="multiselect-multiselect">MultiSelect (<code>multiselect</code>)</h3>
-<p>Allows the user to select multiple options from a list.</p>
-<ul>
-<li><strong>Properties</strong>: <code>label</code>, <code>name</code>, <code>options</code>.</li>
-</ul>
-<h3 id="slider-slider">Slider (<code>slider</code>)</h3>
-<p>A numeric range selector.</p>
-<ul>
-<li><strong>Properties</strong>: <code>label</code>, <code>name</code>, <code>min</code>, <code>max</code>, <code>step</code>.</li>
-</ul>
-<h3 id="toggle-toggle">Toggle (<code>toggle</code>)</h3>
-<p>A boolean switch (on/off).</p>
-<ul>
-<li><strong>Properties</strong>: <code>label</code>, <code>name</code>.</li>
-</ul>
-<h3 id="datepicker-datepicker">DatePicker (<code>datepicker</code>)</h3>
-<p>A component for selecting a date.</p>
-<ul>
-<li><strong>Properties</strong>: <code>label</code>, <code>name</code>.</li>
-</ul>
-<h3 id="fileupload-fileupload">FileUpload (<code>fileupload</code>)</h3>
-<p>Allows the user to select and upload files.</p>
-<ul>
-<li><strong>Properties</strong>: <code>label</code>, <code>name</code>, <code>accept</code> (file types).</li>
-</ul>
-<h2 id="informational-widgets">Informational Widgets</h2>
-<h3 id="progressbar-progressbar">ProgressBar (<code>progressbar</code>)</h3>
-<p>A visual indicator of progress or completion.</p>
-<ul>
-<li><strong>Properties</strong>: <code>label</code>, <code>value</code> (0-100), <code>status</code>.</li>
-<li><strong>Example</strong>: <code>&lt;widget type=&quot;progressbar&quot; label=&quot;Uploading...&quot; value=&quot;45&quot; /&gt;</code></li>
-</ul>
-<h3 id="themeswitcher-themeswitcher">ThemeSwitcher (<code>themeswitcher</code>)</h3>
-<p>Allows the user to switch between different UI themes (e.g., Light, Dark, Corporate).</p>
-<ul>
-<li><strong>Properties</strong>: <code>label</code>.</li>
-<li><strong>Example</strong>: <code>&lt;widget type=&quot;themeswitcher&quot; label=&quot;Choose your style&quot; /&gt;</code></li>
-</ul>
-<h2 id="usage-note">Usage Note</h2>
-<p>All input-like widgets (Input, TextArea, Dropdown, MultiSelect, Slider, Toggle, DatePicker, FileUpload) <strong>must</strong> be placed inside a <code>Form</code> widget to function correctly. The <code>Form</code> widget handles the collection and submission of their values.</p>
+<table>
+<thead>
+<tr>
+<th>Widget type</th>
+<th>Fields used by the renderer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>button</code></td>
+<td><code>label</code> and <code>action</code></td>
+</tr>
+<tr>
+<td><code>card</code></td>
+<td><code>label</code>, <code>action</code>, <code>title</code>, optional <code>description</code> and <code>imageUrl</code></td>
+</tr>
+<tr>
+<td><code>form</code></td>
+<td><code>title</code>, <code>action</code>, <code>fields</code>, <code>actions</code></td>
+</tr>
+<tr>
+<td><code>progressbar</code></td>
+<td><code>label</code>, <code>action</code>, numeric <code>value</code> and <code>max</code></td>
+</tr>
+<tr>
+<td><code>image</code>, <code>imagecollection</code></td>
+<td><code>imageUrl</code> for a single image or an <code>images</code> array for a collection</td>
+</tr>
+<tr>
+<td><code>themeswitcher</code></td>
+<td><code>label</code>, <code>action</code>, <code>themes</code></td>
+</tr>
+<tr>
+<td><code>workflow</code></td>
+<td><code>action</code> set to <code>start_workflow</code>, a <code>label</code> and a <code>steps</code> array</td>
+</tr>
+</tbody>
+</table>
+<h2 id="collect-input-with-a-form">Collect input with a form</h2>
+<p>Place named field definitions in the form's <code>fields</code> array. Common field types include <code>input</code>, <code>textarea</code>, <code>dropdown</code>, <code>multiselect</code>, <code>slider</code>, <code>toggle</code>, <code>datepicker</code> and <code>fileupload</code>. Supply options as a JSON array for choice fields. Each submitted value is keyed by the field name.</p>
+<pre><code class="lang-json">{
+  &quot;type&quot;: &quot;form&quot;, &quot;title&quot;: &quot;Feedback&quot;, &quot;action&quot;: &quot;submit_feedback&quot;,
+  &quot;fields&quot;: [
+    {&quot;type&quot;:&quot;dropdown&quot;,&quot;name&quot;:&quot;rating&quot;,&quot;label&quot;:&quot;Rating&quot;,&quot;options&quot;:[&quot;good&quot;,&quot;poor&quot;],&quot;required&quot;:true},
+    {&quot;type&quot;:&quot;textarea&quot;,&quot;name&quot;:&quot;comments&quot;,&quot;label&quot;:&quot;Comments&quot;,&quot;required&quot;:false}
+  ],
+  &quot;actions&quot;: [{&quot;type&quot;:&quot;submit&quot;,&quot;label&quot;:&quot;Send feedback&quot;},{&quot;type&quot;:&quot;cancel&quot;,&quot;label&quot;:&quot;Cancel&quot;}]
+}
+</code></pre>
+<p>The default generation mode emits complete widget states through <code>emit_widgets</code>. The application registers domain action IDs such as <code>submit_feedback</code>. <a href="GALLERY.html">Widget gallery</a> · <a href="../guides/CUSTOM_ACTION_HANDLERS.html">Typed handler example</a> · <a href="../guides/DECISION_WORKFLOWS.html">Workflow graph</a></p>
 
 </article>
           </div>

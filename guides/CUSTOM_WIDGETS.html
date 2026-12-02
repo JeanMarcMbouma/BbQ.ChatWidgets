@@ -5,9 +5,9 @@
   <head>
     <meta charset="utf-8">
       <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-      <title>Custom Widgets Guide | BbQ.ChatWidgets </title>
+      <title>Add a custom widget | BbQ.ChatWidgets </title>
       <meta name="viewport" content="width=device-width">
-      <meta name="title" content="Custom Widgets Guide | BbQ.ChatWidgets ">
+      <meta name="title" content="Add a custom widget | BbQ.ChatWidgets ">
     
     
       <link rel="shortcut icon" href="../favicon.ico">
@@ -70,74 +70,39 @@
         <div class="article row grid">
           <div class="col-md-10">
             <article class="content wrap" id="_content" data-uid="">
-<h1 id="custom-widgets-guide">Custom Widgets Guide</h1>
+<h1 id="add-a-custom-widget">Add a custom widget</h1>
 
-<p>Creating custom widgets allows you to extend the chat interface with specialized UI components tailored to your application's needs. This guide covers the end-to-end process of creating and registering a custom widget.</p>
-<h2 id="1-server-side-implementation-net">1. Server-Side Implementation (.NET)</h2>
-<p>A widget on the server is a class that implements the <code>IChatWidget</code> interface (or inherits from <code>ChatWidget</code>). It defines the data structure that will be sent to the client and described to the LLM.</p>
-<h3 id="create-the-widget-class">Create the Widget Class</h3>
+<p>A custom widget extends the server contract, the client model and the renderer. Use the same discriminator in all three. The weather sample uses <code>weather</code> and exposes city and stream ID as top-level properties.</p>
 <pre><code class="lang-csharp">using BbQ.ChatWidgets.Models;
 
-public class WeatherWidget : ChatWidget
+public sealed record WeatherWidget(string Label, string Action, string City, string StreamId)
+    : ChatWidget(Label, Action)
 {
-    public string City { get; set; }
-    public double Temperature { get; set; }
-    public string Condition { get; set; }
-
-    public WeatherWidget(string city, double temp, string condition) 
-        : base(&quot;weather&quot;) // &quot;weather&quot; is the unique type identifier
-    {
-        City = city;
-        Temperature = temp;
-        Condition = condition;
-    }
+    public override string Purpose =&gt; &quot;Show weather updates for a city.&quot;;
 }
 </code></pre>
-<h3 id="register-the-widget-template">Register the Widget Template</h3>
-<p>You must register an instance of your widget as a &quot;template&quot; in the <code>WidgetRegistry</code>. This template is used to generate the tool definition for the LLM.</p>
-<pre><code class="lang-csharp">builder.Services.AddBbQChatWidgets(options =&gt;
-{
-    options.WidgetRegistryConfigurator = registry =&gt;
-    {
-        // Register a template instance
-        registry.Register(new WeatherWidget(&quot;London&quot;, 20, &quot;Sunny&quot;), &quot;weather&quot;);
-    };
-});
+<p>Register a template inside your existing <code>AddBbQChatWidgets</code> configuration.</p>
+<pre><code class="lang-csharp">options.WidgetRegistryConfigurator = registry =&gt;
+    registry.Register(new WeatherWidget(&quot;Weather&quot;, &quot;weather_update&quot;, &quot;London&quot;, &quot;weather-stream&quot;));
 </code></pre>
-<h2 id="2-client-side-implementation-javascripttypescript">2. Client-Side Implementation (JavaScript/TypeScript)</h2>
-<p>On the client, you need to tell the <code>WidgetManager</code> how to render the &quot;weather&quot; widget type.</p>
-<h3 id="create-a-renderer">Create a Renderer</h3>
-<p>A renderer is a function (or a component in frameworks like React) that takes the widget data and returns a DOM element or JSX.</p>
-<pre><code class="lang-javascript">// Vanilla JS Example
-function renderWeatherWidget(widget, container) {
-    const el = document.createElement('div');
-    el.className = 'weather-widget';
-    el.innerHTML = `
-        &lt;h3&gt;Weather in ${widget.data.city}&lt;/h3&gt;
-        &lt;p&gt;${widget.data.temperature}°C - ${widget.data.condition}&lt;/p&gt;
-    `;
-    container.appendChild(el);
-}
-</code></pre>
-<h3 id="register-the-renderer">Register the Renderer</h3>
-<pre><code class="lang-javascript">import { WidgetManager } from '@bbq-chat/widgets';
+<p>The registry derives <code>weather</code> from the record name. In strict mode the model emits the widget through <code>emit_widgets</code>. With registered-action validation enabled, register the widget's action with the host as well. <a href="CUSTOM_ACTION_HANDLERS.html">Action registration</a></p>
+<h2 id="render-it-in-a-browser">Render it in a browser</h2>
+<p>Register the corresponding TypeScript class once at client startup using <code>customWidgetRegistry.registerClass('weather', WeatherWidget)</code>. The class extends the client-side <code>ChatWidget</code> and implements <code>toObject()</code>. Then <code>ChatWidget.fromObject</code> can construct it from a response. <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/Sample/BbQ.ChatWidgets.Sample.React/ClientApp/src/widgets/WeatherWidget.ts">Client weather model</a></p>
+<p>With the DOM renderer, give the manager an SSR renderer with a per-type override. This example displays the city as text.</p>
+<pre><code class="lang-typescript">import { SsrWidgetRenderer, WidgetManager } from '@bbq-chat/widgets';
 
 const manager = new WidgetManager();
-
-// Register the renderer for the &quot;weather&quot; type
-manager.registerRenderer('weather', renderWeatherWidget);
+manager.registerRenderer(new SsrWidgetRenderer({
+  renderers: {
+    weather(widget) {
+      const city = document.createElement('p');
+      city.textContent = String(widget.city);
+      return city.outerHTML;
+    }
+  }
+}));
 </code></pre>
-<h2 id="3-llm-interaction">3. LLM Interaction</h2>
-<p>Once registered, the LLM will automatically see the <code>weather</code> widget as an available tool. It can &quot;call&quot; this tool by including a widget hint in its response:</p>
-<pre><code class="lang-xml">&lt;widget type=&quot;weather&quot; city=&quot;Paris&quot; temperature=&quot;22&quot; condition=&quot;Cloudy&quot; /&gt;
-</code></pre>
-<p>The <code>ChatWidgetService</code> will parse this hint, instantiate your <code>WeatherWidget</code> class, and include it in the <code>ChatTurn</code> sent to the client.</p>
-<h2 id="best-practices">Best Practices</h2>
-<ul>
-<li><strong>Keep Data Simple</strong>: Only send the data necessary for rendering.</li>
-<li><strong>Use Descriptive Names</strong>: Choose clear type identifiers and property names to help the LLM understand the widget's purpose.</li>
-<li><strong>Handle Actions</strong>: If your widget is interactive (e.g., has buttons), see the <a href="CUSTOM_ACTION_HANDLERS.html">Action Handlers Guide</a> to learn how to handle user input on the server.</li>
-</ul>
+<p>For native components, use the framework's renderer registry. <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/Sample/BbQ.ChatWidgets.Sample.Angular/ClientApp/src/app/pages/custom-widget-demo/custom-widget-demo.component.ts">Angular custom widget demo</a> · <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/Sample/BbQ.ChatWidgets.Sample.Blazor/Components/CustomWidgets/ClockWidgetComponent.razor">Blazor clock component</a></p>
 
 </article>
           </div>

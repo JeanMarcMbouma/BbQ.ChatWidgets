@@ -78,13 +78,11 @@
 <p><strong>Purpose</strong>: Single-click action with no input required</p>
 <p><strong>Use when</strong>: User needs to confirm, approve, retry, cancel, or trigger any immediate action</p>
 <p><strong>Example</strong>:</p>
-<pre><code class="lang-xml">&lt;widget&gt;
-{
+<pre><code class="lang-json">{
   &quot;type&quot;: &quot;button&quot;,
   &quot;label&quot;: &quot;Confirm Order&quot;,
   &quot;action&quot;: &quot;confirm_order&quot;
 }
-&lt;/widget&gt;
 </code></pre>
 <p><strong>Properties</strong>:</p>
 <ul>
@@ -96,8 +94,7 @@
 <p><strong>Purpose</strong>: Display rich content with optional image and call-to-action</p>
 <p><strong>Use when</strong>: Showcasing products, articles, recommendations, or any content with a preview</p>
 <p><strong>Example</strong>:</p>
-<pre><code class="lang-xml">&lt;widget&gt;
-{
+<pre><code class="lang-json">{
   &quot;type&quot;: &quot;card&quot;,
   &quot;title&quot;: &quot;Premium Plan&quot;,
   &quot;description&quot;: &quot;Unlimited access to all features&quot;,
@@ -105,7 +102,6 @@
   &quot;label&quot;: &quot;Upgrade Now&quot;,
   &quot;action&quot;: &quot;upgrade_plan&quot;
 }
-&lt;/widget&gt;
 </code></pre>
 <p><strong>Properties</strong>:</p>
 <ul>
@@ -121,8 +117,7 @@
 <p><strong>Purpose</strong>: Group multiple input widgets and submit them together</p>
 <p><strong>Use when</strong>: Collecting multiple pieces of information from the user</p>
 <p><strong>Example</strong>:</p>
-<pre><code class="lang-xml">&lt;widget&gt;
-{
+<pre><code class="lang-json">{
   &quot;type&quot;: &quot;form&quot;,
   &quot;title&quot;: &quot;Contact Us&quot;,
   &quot;action&quot;: &quot;submit_contact&quot;,
@@ -153,7 +148,6 @@
     {&quot;type&quot;: &quot;cancel&quot;, &quot;label&quot;: &quot;Cancel&quot;}
   ]
 }
-&lt;/widget&gt;
 </code></pre>
 <p><strong>Properties</strong>:</p>
 <ul>
@@ -168,7 +162,7 @@
 <h3 id="inputwidget">InputWidget</h3>
 <p><strong>Purpose</strong>: Single-line text input</p>
 <p><strong>Example</strong> (as form field):</p>
-<pre><code class="lang-xml">{
+<pre><code class="lang-json">{
   &quot;name&quot;: &quot;email&quot;,
   &quot;label&quot;: &quot;Email&quot;,
   &quot;type&quot;: &quot;input&quot;,
@@ -189,7 +183,7 @@
 <h3 id="textareawidget">TextAreaWidget</h3>
 <p><strong>Purpose</strong>: Multi-line text input for longer content</p>
 <p><strong>Example</strong> (as form field):</p>
-<pre><code class="lang-xml">{
+<pre><code class="lang-json">{
   &quot;name&quot;: &quot;feedback&quot;,
   &quot;label&quot;: &quot;Feedback&quot;,
   &quot;type&quot;: &quot;textarea&quot;,
@@ -211,7 +205,7 @@
 <h3 id="dropdownwidget">DropdownWidget</h3>
 <p><strong>Purpose</strong>: Select one option from a list</p>
 <p><strong>Example</strong> (as form field):</p>
-<pre><code class="lang-xml">{
+<pre><code class="lang-json">{
   &quot;name&quot;: &quot;country&quot;,
   &quot;label&quot;: &quot;Country&quot;,
   &quot;type&quot;: &quot;dropdown&quot;,
@@ -231,7 +225,7 @@
 <h3 id="multiselectwidget">MultiSelectWidget</h3>
 <p><strong>Purpose</strong>: Select multiple options from a list</p>
 <p><strong>Example</strong> (as form field):</p>
-<pre><code class="lang-xml">{
+<pre><code class="lang-json">{
   &quot;name&quot;: &quot;interests&quot;,
   &quot;label&quot;: &quot;Interests&quot;,
   &quot;type&quot;: &quot;multiselect&quot;,
@@ -251,7 +245,7 @@
 <h3 id="sliderwidget">SliderWidget</h3>
 <p><strong>Purpose</strong>: Select a numeric value within a range</p>
 <p><strong>Example</strong> (as form field):</p>
-<pre><code class="lang-xml">{
+<pre><code class="lang-json">{
   &quot;name&quot;: &quot;budget&quot;,
   &quot;label&quot;: &quot;Budget&quot;,
   &quot;type&quot;: &quot;slider&quot;,
@@ -277,7 +271,7 @@
 <h3 id="togglewidget">ToggleWidget</h3>
 <p><strong>Purpose</strong>: Boolean on/off switch</p>
 <p><strong>Example</strong> (as form field):</p>
-<pre><code class="lang-xml">{
+<pre><code class="lang-json">{
   &quot;name&quot;: &quot;notifications&quot;,
   &quot;label&quot;: &quot;Enable notifications&quot;,
   &quot;type&quot;: &quot;toggle&quot;,
@@ -295,7 +289,7 @@
 <h3 id="datepickerwidget">DatePickerWidget</h3>
 <p><strong>Purpose</strong>: Select a date from a calendar</p>
 <p><strong>Example</strong> (as form field):</p>
-<pre><code class="lang-xml">{
+<pre><code class="lang-json">{
   &quot;name&quot;: &quot;appointmentDate&quot;,
   &quot;label&quot;: &quot;Appointment Date&quot;,
   &quot;type&quot;: &quot;datepicker&quot;,
@@ -317,7 +311,7 @@
 <h3 id="fileuploadwidget">FileUploadWidget</h3>
 <p><strong>Purpose</strong>: Select and upload one or more files</p>
 <p><strong>Example</strong> (as form field):</p>
-<pre><code class="lang-xml">{
+<pre><code class="lang-json">{
   &quot;name&quot;: &quot;documents&quot;,
   &quot;label&quot;: &quot;Attach Documents&quot;,
   &quot;type&quot;: &quot;fileupload&quot;,
@@ -332,7 +326,6 @@
 <li><code>type</code> (string) - Must be &quot;fileupload&quot;</li>
 <li><code>required</code> (boolean) - Whether field is required</li>
 <li><code>accept</code> (string, optional) - Allowed file types (e.g., &quot;.pdf,.jpg,.png&quot;)</li>
-<li><code>multiple</code> (boolean, optional) - Allow multiple file selection</li>
 </ul>
 <hr>
 <h2 id="-informational-widgets">📊 Informational Widgets</h2>
@@ -340,36 +333,32 @@
 <p><strong>Purpose</strong>: Show progress or completion status</p>
 <p><strong>Use when</strong>: Displaying upload progress, task completion, or any percentage-based status</p>
 <p><strong>Example</strong>:</p>
-<pre><code class="lang-xml">&lt;widget&gt;
-{
+<pre><code class="lang-json">{
   &quot;type&quot;: &quot;progressbar&quot;,
   &quot;label&quot;: &quot;Upload Progress&quot;,
   &quot;action&quot;: &quot;upload_status&quot;,
   &quot;value&quot;: 75,
-  &quot;status&quot;: &quot;Uploading...&quot;
+  &quot;max&quot;: 100
 }
-&lt;/widget&gt;
 </code></pre>
 <p><strong>Properties</strong>:</p>
 <ul>
 <li><code>label</code> (string) - Progress bar title</li>
 <li><code>action</code> (string) - Action identifier</li>
 <li><code>value</code> (number) - Progress percentage (0-100)</li>
-<li><code>status</code> (string, optional) - Status message</li>
+<li><code>max</code> (number) - Value at completion</li>
 </ul>
 <hr>
 <h3 id="imagewidget">ImageWidget</h3>
 <p><strong>Purpose</strong>: Display a single image</p>
 <p><strong>Use when</strong>: Showing a photo, diagram, chart, or any visual content</p>
 <p><strong>Example</strong>:</p>
-<pre><code class="lang-xml">&lt;widget&gt;
-{
+<pre><code class="lang-json">{
   &quot;type&quot;: &quot;image&quot;,
   &quot;label&quot;: &quot;Product Photo&quot;,
   &quot;action&quot;: &quot;view_image&quot;,
   &quot;imageUrl&quot;: &quot;https://example.com/product.jpg&quot;
 }
-&lt;/widget&gt;
 </code></pre>
 <p><strong>Properties</strong>:</p>
 <ul>
@@ -382,8 +371,7 @@
 <p><strong>Purpose</strong>: Display multiple images in a gallery</p>
 <p><strong>Use when</strong>: Showing multiple photos, a carousel, or a collection of visual content</p>
 <p><strong>Example</strong>:</p>
-<pre><code class="lang-xml">&lt;widget&gt;
-{
+<pre><code class="lang-json">{
   &quot;type&quot;: &quot;imagecollection&quot;,
   &quot;label&quot;: &quot;Product Gallery&quot;,
   &quot;action&quot;: &quot;view_gallery&quot;,
@@ -398,7 +386,6 @@
     }
   ]
 }
-&lt;/widget&gt;
 </code></pre>
 <p><strong>Properties</strong>:</p>
 <ul>
@@ -411,14 +398,12 @@
 <p><strong>Purpose</strong>: Let users change the UI theme (Light, Dark, Corporate, etc.)</p>
 <p><strong>Use when</strong>: Providing theme customization options</p>
 <p><strong>Example</strong>:</p>
-<pre><code class="lang-xml">&lt;widget&gt;
-{
+<pre><code class="lang-json">{
   &quot;type&quot;: &quot;themeswitcher&quot;,
   &quot;label&quot;: &quot;Choose your theme&quot;,
   &quot;action&quot;: &quot;change_theme&quot;,
   &quot;themes&quot;: [&quot;light&quot;, &quot;dark&quot;, &quot;system&quot;]
 }
-&lt;/widget&gt;
 </code></pre>
 <p><strong>Properties</strong>:</p>
 <ul>

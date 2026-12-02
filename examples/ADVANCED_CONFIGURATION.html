@@ -73,6 +73,7 @@
 <h1 id="advanced-configuration-example">Advanced Configuration Example</h1>
 
 <p>This example shows how to use the various extension points in <code>BbQChatOptions</code> to customize the library's behavior, including registering custom widgets and action handlers.</p>
+<p>This configuration uses the types from the <a href="../guides/CUSTOM_WIDGETS.html">custom widget</a>, <a href="../guides/CUSTOM_ACTION_HANDLERS.html">action handler</a>, and <a href="../guides/CONFIGURATION.html">instruction provider</a> examples. Register the chat client in DI before building the host.</p>
 <h2 id="server-side-configuration">Server-Side Configuration</h2>
 <pre><code class="lang-csharp">using BbQ.ChatWidgets.Extensions;
 using BbQ.ChatWidgets.Models;
@@ -82,20 +83,17 @@ builder.Services.AddBbQChatWidgets(options =&gt;
     // 1. Change the API route prefix
     options.RoutePrefix = &quot;/api/v1/chat&quot;;
 
-    // 2. Provide the chat client
-    options.ChatClientFactory = sp =&gt; sp.GetRequiredService&lt;IChatClient&gt;();
-
     // 3. Register custom widget templates
     options.WidgetRegistryConfigurator = registry =&gt;
     {
-        registry.Register(new MyCustomWidget(&quot;Default Label&quot;), &quot;custom_type&quot;);
+        registry.Register(new WeatherWidget(&quot;Weather&quot;, &quot;weather_update&quot;, &quot;London&quot;, &quot;weather-stream&quot;));
     };
 
     // 4. Register custom action handlers
     options.WidgetActionRegistryFactory = (sp, registry, resolver) =&gt;
     {
         // Register a typed handler
-        registry.RegisterHandler&lt;MyAction, MyPayload, MyHandler&gt;(resolver);
+        registry.RegisterHandler&lt;FeedbackAction, FeedbackPayload, FeedbackHandler&gt;(resolver);
     };
 
     // 5. Customize AI instructions
@@ -103,11 +101,11 @@ builder.Services.AddBbQChatWidgets(options =&gt;
 });
 
 // Don't forget to register your handlers in DI
-builder.Services.AddScoped&lt;MyHandler&gt;();
+builder.Services.AddScoped&lt;FeedbackHandler&gt;();
 </code></pre>
 <h2 id="key-extension-points-explained">Key Extension Points Explained</h2>
 <h3 id="widgetregistryconfigurator"><code>WidgetRegistryConfigurator</code></h3>
-<p>This is where you tell the library about your custom widgets. By registering a template instance, the library can automatically generate the tool definition for the LLM, ensuring it knows how to &quot;call&quot; your widget.</p>
+<p>This is where you tell the library about your custom widgets. By registering a template instance, the library includes its schema in the model-facing widget catalogue.</p>
 <h3 id="widgetactionregistryfactory"><code>WidgetActionRegistryFactory</code></h3>
 <p>This is where you map widget actions (sent from the client) to server-side handlers. Using <code>RegisterHandler</code> ensures that the library can correctly deserialize the incoming payload and route it to the right class.</p>
 <h3 id="routeprefix"><code>RoutePrefix</code></h3>

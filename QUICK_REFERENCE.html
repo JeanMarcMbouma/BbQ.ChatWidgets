@@ -129,7 +129,7 @@
 <p>Metadata for a single UI component.</p>
 <ul>
 <li><code>Type</code>: The unique identifier for the widget type (e.g., &quot;button&quot;, &quot;form&quot;).</li>
-<li><code>Data</code>: A dictionary of properties specific to that widget type.</li>
+<li><code>Label</code> and <code>Action</code> are base properties. Type-specific properties such as <code>title</code>, <code>fields</code> and <code>imageUrl</code> appear directly on the JSON object.</li>
 </ul>
 <h2 id="built-in-widgets">Built-in Widgets</h2>
 <table>
@@ -146,7 +146,7 @@
 </tr>
 <tr>
 <td><code>card</code></td>
-<td>A container for text, images, and other widgets.</td>
+<td>A title, optional description and image, and a call to action.</td>
 </tr>
 <tr>
 <td><code>input</code></td>
@@ -193,11 +193,9 @@
 <h2 id="common-configuration">Common Configuration</h2>
 <pre><code class="lang-csharp">builder.Services.AddBbQChatWidgets(options =&gt; {
     options.RoutePrefix = &quot;/api/chat&quot;; // Change the base API path
-    options.ChatClientFactory = sp =&gt; ...; // Provide the IChatClient
-    options.WidgetRegistryConfigurator = reg =&gt; ...; // Register custom widgets
-    options.WidgetActionRegistryFactory = (sp, reg, res) =&gt; ...; // Register action handlers
 });
 </code></pre>
+<p>Supply a configured <code>IChatClient</code> through DI or <code>ChatClientFactory</code>. <a href="GETTING_STARTED.html">Backend setup</a> · <a href="guides/CUSTOM_WIDGETS.html">Custom widget registration</a> · <a href="guides/CUSTOM_ACTION_HANDLERS.html">Action registration</a></p>
 
 </article>
           </div>

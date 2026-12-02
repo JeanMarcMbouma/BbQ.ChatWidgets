@@ -78,7 +78,7 @@
 <pre><code class="lang-csharp">builder.Services.AddBbQChatWidgets(options =&gt;
 {
     options.RoutePrefix = &quot;/api/chat&quot;;
-    options.ChatClientFactory = sp =&gt; sp.GetRequiredService&lt;IChatClient&gt;();
+    // IChatClient is already registered in DI for this example.
     options.EnablePersona = true; // opt-in: enables request/thread/default persona behavior
     options.DefaultPersona = &quot;You are a concise assistant.&quot;; // optional
 });
@@ -115,12 +115,12 @@
 </tr>
 <tr>
 <td><code>WidgetRegistryConfigurator</code></td>
-<td><code>Action&lt;WidgetRegistry&gt;</code></td>
+<td><code>Action&lt;IWidgetRegistry&gt;</code></td>
 <td>A callback to register custom widget templates in the <code>WidgetRegistry</code>.</td>
 </tr>
 <tr>
 <td><code>WidgetActionRegistryFactory</code></td>
-<td><code>Action&lt;IServiceProvider, WidgetActionRegistry, IWidgetActionHandlerResolver&gt;</code></td>
+<td><code>Action&lt;IServiceProvider, IWidgetActionRegistry, IWidgetActionHandlerResolver&gt;</code></td>
 <td>A callback to register custom action handlers.</td>
 </tr>
 <tr>
@@ -147,7 +147,7 @@
 <p>The <code>IAIInstructionProvider</code> is responsible for generating the system prompt that guides the LLM. You can provide a custom implementation to change how the LLM perceives widgets or to add your own global rules.</p>
 <pre><code class="lang-csharp">public class MyCustomInstructionProvider : IAIInstructionProvider
 {
-    public string GetSystemInstructions() 
+    public string GetInstructions()
     {
         return &quot;You are a helpful assistant. You can use widgets to help the user...&quot;;
     }
@@ -157,18 +157,7 @@
 options.AIInstructionProviderFactory = sp =&gt; new MyCustomInstructionProvider();
 </code></pre>
 <h3 id="customizing-ai-tools">Customizing AI Tools</h3>
-<p>By default, the library provides a <code>get_widget_tools</code> function to the LLM. You can add your own tools by implementing <code>IAIToolsProvider</code>.</p>
-<pre><code class="lang-csharp">public class MyToolsProvider : IAIToolsProvider
-{
-    public IEnumerable&lt;AITool&gt; GetTools()
-    {
-        yield return new AIFunction(&quot;get_weather&quot;, &quot;Gets the weather&quot;, ...);
-    }
-}
-
-// Registration
-options.ToolProviderFactory = sp =&gt; new MyToolsProvider();
-</code></pre>
+<p>Use <code>IAIToolsProvider.GetAITools()</code> to supply callable application tools. <a href="CUSTOM_AI_TOOLS.html">Provider implementation and registration</a></p>
 <h3 id="custom-serialization">Custom Serialization</h3>
 <p>BbQ.ChatWidgets uses a default JSON serialization profile (camelCase). If you need to customize how widgets or actions are serialized, you can interact with the <code>Serialization</code> utility class, although this is rarely necessary for most use cases.</p>
 <h2 id="dependency-injection">Dependency Injection</h2>

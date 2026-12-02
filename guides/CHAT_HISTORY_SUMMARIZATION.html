@@ -113,7 +113,7 @@ Sent to AI:
     options.RecentTurnsToKeep = 10;
     
     // Your chat client
-    options.ChatClientFactory = sp =&gt; new OpenAIChatClient(...);
+    // The host has already registered its configured IChatClient.
 });
 </code></pre>
 <h3 id="configuration-options">Configuration Options</h3>
@@ -186,7 +186,7 @@ Sent to AI:
 services.AddSingleton&lt;IChatHistorySummarizer, CustomSummarizer&gt;();
 services.AddBbQChatWidgets(options =&gt; 
 {
-    options.ChatClientFactory = sp =&gt; new OpenAIChatClient(...);
+    // The host has already registered its configured IChatClient.
     // ... other configuration
 });
 </code></pre>

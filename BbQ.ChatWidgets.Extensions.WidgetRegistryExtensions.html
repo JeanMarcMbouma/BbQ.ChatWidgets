@@ -250,9 +250,9 @@ registry.RegisterCustom(customWidget, "custom_type");  // Uses custom type ID</c
   <h5 id="BbQ_ChatWidgets_Extensions_WidgetRegistryExtensions_RegisterMultiple_BbQ_ChatWidgets_Abstractions_IWidgetRegistry_System_Action_BbQ_ChatWidgets_Abstractions_IWidgetRegistry_____examples">Examples</h5>
   <pre><code class="lang-csharp">var registry = services.GetRequiredService&lt;IWidgetRegistry&gt;();
 registry.RegisterMultiple(
-    r =&gt; r.Register("widget1", new Widget1("Label", "action")),
-    r =&gt; r.Register("widget2", new Widget2("Label", "action")),
-    r =&gt; r.Register("widget3", new Widget3("Label", "action"))
+    r =&gt; r.Register(new Widget1("Label", "action"), "widget1"),
+    r =&gt; r.Register(new Widget2("Label", "action"), "widget2"),
+    r =&gt; r.Register(new Widget3("Label", "action"), "widget3")
 );</code></pre>
 
 

@@ -76,7 +76,7 @@
 <a href="https://www.npmjs.com/package/@bbq-chat/widgets"><img src="https://img.shields.io/npm/v/@bbq-chat/widgets.svg" alt="npm Version"></a></p>
 <p><strong>Turn AI conversations into useful actions.</strong> Give your assistant forms, choices and cards so people can book, decide and resolve problems inside the conversation.</p>
 <p>Try the <a href="guides/PRODUCTION.html#try-the-product-without-an-ai-account">local playground</a>: booking, customer support and approval flows run with the real widget library and sample responses, without an API key.</p>
-<p>Add <a href="guides/DECISION_WORKFLOWS.html">decision gates and pre-approval hints</a> to a .NET chat flow, or try the branching purchase review in the Blazor playground.</p>
+<p>Let the assistant create a branching workflow during chat, or define approval steps and payload gates in C#. Both paths use the existing button and form renderers. <a href="guides/DECISION_WORKFLOWS.html">Decision workflow guide</a></p>
 <p>Build on .NET, TypeScript, React, Angular or Blazor. Keep your application logic and AI provider; ChatWidgets supplies the interactive layer.</p>
 <p>This repository contains these packages:</p>
 <ul>
@@ -93,6 +93,7 @@
 <h2 id="-30-second-demos">🚀 30-Second Demos</h2>
 <p>Start with a button widget. The server example requires an AI provider key; the local playground works without one.</p>
 <h3 id="c--net-server">C# / .NET (Server)</h3>
+<p>Install <code>BbQ.ChatWidgets</code> and <code>Microsoft.Extensions.AI.OpenAI</code> in the web project. Set <code>OpenAI__ApiKey</code> in the host environment.</p>
 <pre><code class="lang-csharp">using Microsoft.Extensions.AI;
 using BbQ.ChatWidgets.Extensions;
 
@@ -122,53 +123,35 @@ app.MapBbQChatEndpoints();
 app.Run();
 </code></pre>
 <h3 id="javascript--typescript-client">JavaScript / TypeScript (Client)</h3>
-<pre><code class="lang-typescript">import { WidgetManager } from '@bbq-chat/widgets';
+<pre><code class="lang-typescript">import { ButtonWidget, WidgetManager } from '@bbq-chat/widgets';
+import '@bbq-chat/widgets/styles/light';
 
-// 1. Send a message
-const response = await fetch('/api/chat/message', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: 'Show me a button', threadId: 'demo-123' })
-});
-
-const turn = await response.json();
-
-// 2. Render widgets
-const manager = new WidgetManager();
-const container = document.getElementById('chat-container');
-if (container &amp;&amp; turn.widgets?.length) {
-    manager.renderInto(container, turn.widgets);
+const container = document.querySelector('#chat-container');
+if (container) {
+  const manager = new WidgetManager({
+    container,
+    actionHandler: { async handle(action) { console.log(action); } }
+  });
+  manager.renderInto(container, new ButtonWidget('Review draft', 'review_draft'));
 }
 </code></pre>
+<p>This local button logs its action. To render a server response and submit choices to the same conversation, follow the <a href="GETTING_STARTED.html#render-a-turn-and-submit-the-next-choice">complete client example</a>.</p>
 <h3 id="angular-client">Angular (Client)</h3>
-<pre><code class="lang-typescript">import { Component, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+<pre><code class="lang-typescript">import { Component } from '@angular/core';
+import { ButtonWidget } from '@bbq-chat/widgets';
 import { WidgetRendererComponent } from '@bbq-chat/widgets-angular';
-import type { ChatWidget } from '@bbq-chat/widgets-angular';
 
 @Component({
   selector: 'app-chat',
   standalone: true,
   imports: [WidgetRendererComponent],
-  template: `
-    &lt;bbq-widget-renderer
-      [widgets]=&quot;widgets()&quot;
-      (widgetAction)=&quot;handleWidgetAction($event)&quot;&gt;
-    &lt;/bbq-widget-renderer&gt;
-  `
+  template: `&lt;bbq-widget-renderer [widgets]=&quot;widgets&quot; (widgetAction)=&quot;onAction($event)&quot; /&gt;`
 })
 export class ChatComponent {
-  widgets = signal&lt;ChatWidget[]&gt;([]);
+  widgets = [new ButtonWidget('Review draft', 'review_draft')];
 
-  constructor(private http: HttpClient) {}
-
-  sendMessage(text: string) {
-    this.http.post&lt;{ widgets?: ChatWidget[] }&gt;('/api/chat/message', { message: text, threadId: 'demo-123' })
-      .subscribe(turn =&gt; this.widgets.set(turn.widgets ?? []));
-  }
-
-  handleWidgetAction(event: { actionName: string; payload: any }) {
-    console.log('Action:', event.actionName, event.payload);
+  onAction(event: { actionName: string; payload: unknown }) {
+    console.log(event.actionName, event.payload);
   }
 }
 </code></pre>

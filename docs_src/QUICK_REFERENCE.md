@@ -27,14 +27,14 @@ The standard response object for chat interactions.
 ### ChatWidget
 Metadata for a single UI component.
 - `Type`: The unique identifier for the widget type (e.g., "button", "form").
-- `Data`: A dictionary of properties specific to that widget type.
+- `Label` and `Action` are base properties. Type-specific properties such as `title`, `fields` and `imageUrl` appear directly on the JSON object.
 
 ## Built-in Widgets
 
 | Type | Description |
 | --- | --- |
 | `button` | A simple clickable button that triggers an action. |
-| `card` | A container for text, images, and other widgets. |
+| `card` | A title, optional description and image, and a call to action. |
 | `input` | A single-line text input field. |
 | `dropdown` | A selectable list of options. |
 | `slider` | A numeric range selector. |
@@ -51,8 +51,7 @@ Metadata for a single UI component.
 ```csharp
 builder.Services.AddBbQChatWidgets(options => {
     options.RoutePrefix = "/api/chat"; // Change the base API path
-    options.ChatClientFactory = sp => ...; // Provide the IChatClient
-    options.WidgetRegistryConfigurator = reg => ...; // Register custom widgets
-    options.WidgetActionRegistryFactory = (sp, reg, res) => ...; // Register action handlers
 });
 ```
+
+Supply a configured `IChatClient` through DI or `ChatClientFactory`. [Backend setup](GETTING_STARTED.md) · [Custom widget registration](guides/CUSTOM_WIDGETS.md) · [Action registration](guides/CUSTOM_ACTION_HANDLERS.md)

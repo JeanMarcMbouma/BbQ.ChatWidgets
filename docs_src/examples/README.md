@@ -1,6 +1,6 @@
 # Examples
 
-Copy/paste-ready examples live here. Each file contains a small runnable scenario.
+These walkthroughs pair API examples with their runnable sample implementations.
 
 - [Basic Setup](BASIC_SETUP.md)
 - [Advanced Configuration](ADVANCED_CONFIGURATION.md)

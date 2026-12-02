@@ -50,7 +50,7 @@ services.AddBbQChatWidgets(options =>
     options.RecentTurnsToKeep = 10;
     
     // Your chat client
-    options.ChatClientFactory = sp => new OpenAIChatClient(...);
+    // The host has already registered its configured IChatClient.
 });
 ```
 
@@ -104,7 +104,7 @@ public class CustomSummarizer : IChatHistorySummarizer
 services.AddSingleton<IChatHistorySummarizer, CustomSummarizer>();
 services.AddBbQChatWidgets(options => 
 {
-    options.ChatClientFactory = sp => new OpenAIChatClient(...);
+    // The host has already registered its configured IChatClient.
     // ... other configuration
 });
 ```

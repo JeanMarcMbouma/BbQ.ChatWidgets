@@ -175,31 +175,7 @@ npm publish
 
 ## 💻 Usage Examples
 
-### Vanilla JavaScript
-```javascript
-import { ButtonWidget, SsrWidgetRenderer, WidgetEventManager } from '@bbq-chat/widgets';
-
-const widget = new ButtonWidget('Click Me', 'submit');
-const html = new SsrWidgetRenderer().renderWidget(widget);
-document.getElementById('app').innerHTML = html;
-new WidgetEventManager().attachHandlers(document.getElementById('app'));
-```
-
-### React
-```jsx
-import { useEffect, useRef } from 'react';
-import { ButtonWidget, SsrWidgetRenderer, WidgetEventManager } from '@bbq-chat/widgets';
-
-export function Widgets() {
-  const ref = useRef();
-  useEffect(() => {
-    const widget = new ButtonWidget('Click', 'action');
-    ref.current.innerHTML = new SsrWidgetRenderer().renderWidget(widget);
-    new WidgetEventManager().attachHandlers(ref.current);
-  }, []);
-  return <div ref={ref} />;
-}
-```
+For locally constructed widgets, start with the [package quick start](README.md). For server-driven turns, follow the [browser integration example](INTEGRATION.md) or use the [native React renderer](../js-react/README.md).
 
 ## Runtime Custom Widgets (NPM)
 

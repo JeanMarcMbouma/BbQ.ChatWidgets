@@ -25,7 +25,7 @@ Sample/WebApp/
 ### Frontend (React 18 + TypeScript)
 ```
 Sample/WebApp/ClientApp/
-├── package.json                  - Uses local @bbq/chatwidgets (file:../../../js)
+├── package.json                  - Uses local @bbq-chat/widgets (file:../../../js)
 ├── vite.config.ts                - Vite build, /api proxy to backend
 ├── tsconfig.json                 - TypeScript config
 ├── tsconfig.node.json            - Build tool types
@@ -96,7 +96,7 @@ Sample/WebApp/ClientApp/
 - **Models**: References ChatTurn, ChatWidget, ChatRole from library
 
 ### Frontend
-- **Workspace Reference**: `"@bbq/chatwidgets": "file:../../../js"` in package.json
+- **Workspace Reference**: `"@bbq-chat/widgets": "file:../../../js"` in package.json
 - **Imports**: Uses library exports (SsrWidgetRenderer, ChatWidget, ChatTurn types)
 - **No npm publish needed** - local development uses workspace reference
 

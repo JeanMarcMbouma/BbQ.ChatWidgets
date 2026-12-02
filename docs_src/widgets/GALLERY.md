@@ -10,14 +10,12 @@ A visual showcase of all built-in widgets in BbQ.ChatWidgets. Each widget is des
 **Use when**: User needs to confirm, approve, retry, cancel, or trigger any immediate action
 
 **Example**:
-```xml
-<widget>
+```json
 {
   "type": "button",
   "label": "Confirm Order",
   "action": "confirm_order"
 }
-</widget>
 ```
 
 **Properties**:
@@ -32,8 +30,7 @@ A visual showcase of all built-in widgets in BbQ.ChatWidgets. Each widget is des
 **Use when**: Showcasing products, articles, recommendations, or any content with a preview
 
 **Example**:
-```xml
-<widget>
+```json
 {
   "type": "card",
   "title": "Premium Plan",
@@ -42,7 +39,6 @@ A visual showcase of all built-in widgets in BbQ.ChatWidgets. Each widget is des
   "label": "Upgrade Now",
   "action": "upgrade_plan"
 }
-</widget>
 ```
 
 **Properties**:
@@ -62,8 +58,7 @@ A visual showcase of all built-in widgets in BbQ.ChatWidgets. Each widget is des
 **Use when**: Collecting multiple pieces of information from the user
 
 **Example**:
-```xml
-<widget>
+```json
 {
   "type": "form",
   "title": "Contact Us",
@@ -95,7 +90,6 @@ A visual showcase of all built-in widgets in BbQ.ChatWidgets. Each widget is des
     {"type": "cancel", "label": "Cancel"}
   ]
 }
-</widget>
 ```
 
 **Properties**:
@@ -114,7 +108,7 @@ A visual showcase of all built-in widgets in BbQ.ChatWidgets. Each widget is des
 **Purpose**: Single-line text input
 
 **Example** (as form field):
-```xml
+```json
 {
   "name": "email",
   "label": "Email",
@@ -138,7 +132,7 @@ A visual showcase of all built-in widgets in BbQ.ChatWidgets. Each widget is des
 **Purpose**: Multi-line text input for longer content
 
 **Example** (as form field):
-```xml
+```json
 {
   "name": "feedback",
   "label": "Feedback",
@@ -163,7 +157,7 @@ A visual showcase of all built-in widgets in BbQ.ChatWidgets. Each widget is des
 **Purpose**: Select one option from a list
 
 **Example** (as form field):
-```xml
+```json
 {
   "name": "country",
   "label": "Country",
@@ -186,7 +180,7 @@ A visual showcase of all built-in widgets in BbQ.ChatWidgets. Each widget is des
 **Purpose**: Select multiple options from a list
 
 **Example** (as form field):
-```xml
+```json
 {
   "name": "interests",
   "label": "Interests",
@@ -209,7 +203,7 @@ A visual showcase of all built-in widgets in BbQ.ChatWidgets. Each widget is des
 **Purpose**: Select a numeric value within a range
 
 **Example** (as form field):
-```xml
+```json
 {
   "name": "budget",
   "label": "Budget",
@@ -238,7 +232,7 @@ A visual showcase of all built-in widgets in BbQ.ChatWidgets. Each widget is des
 **Purpose**: Boolean on/off switch
 
 **Example** (as form field):
-```xml
+```json
 {
   "name": "notifications",
   "label": "Enable notifications",
@@ -259,7 +253,7 @@ A visual showcase of all built-in widgets in BbQ.ChatWidgets. Each widget is des
 **Purpose**: Select a date from a calendar
 
 **Example** (as form field):
-```xml
+```json
 {
   "name": "appointmentDate",
   "label": "Appointment Date",
@@ -284,7 +278,7 @@ A visual showcase of all built-in widgets in BbQ.ChatWidgets. Each widget is des
 **Purpose**: Select and upload one or more files
 
 **Example** (as form field):
-```xml
+```json
 {
   "name": "documents",
   "label": "Attach Documents",
@@ -300,7 +294,6 @@ A visual showcase of all built-in widgets in BbQ.ChatWidgets. Each widget is des
 - `type` (string) - Must be "fileupload"
 - `required` (boolean) - Whether field is required
 - `accept` (string, optional) - Allowed file types (e.g., ".pdf,.jpg,.png")
-- `multiple` (boolean, optional) - Allow multiple file selection
 
 ---
 
@@ -312,23 +305,21 @@ A visual showcase of all built-in widgets in BbQ.ChatWidgets. Each widget is des
 **Use when**: Displaying upload progress, task completion, or any percentage-based status
 
 **Example**:
-```xml
-<widget>
+```json
 {
   "type": "progressbar",
   "label": "Upload Progress",
   "action": "upload_status",
   "value": 75,
-  "status": "Uploading..."
+  "max": 100
 }
-</widget>
 ```
 
 **Properties**:
 - `label` (string) - Progress bar title
 - `action` (string) - Action identifier
 - `value` (number) - Progress percentage (0-100)
-- `status` (string, optional) - Status message
+- `max` (number) - Value at completion
 
 ---
 
@@ -338,15 +329,13 @@ A visual showcase of all built-in widgets in BbQ.ChatWidgets. Each widget is des
 **Use when**: Showing a photo, diagram, chart, or any visual content
 
 **Example**:
-```xml
-<widget>
+```json
 {
   "type": "image",
   "label": "Product Photo",
   "action": "view_image",
   "imageUrl": "https://example.com/product.jpg"
 }
-</widget>
 ```
 
 **Properties**:
@@ -362,8 +351,7 @@ A visual showcase of all built-in widgets in BbQ.ChatWidgets. Each widget is des
 **Use when**: Showing multiple photos, a carousel, or a collection of visual content
 
 **Example**:
-```xml
-<widget>
+```json
 {
   "type": "imagecollection",
   "label": "Product Gallery",
@@ -379,7 +367,6 @@ A visual showcase of all built-in widgets in BbQ.ChatWidgets. Each widget is des
     }
   ]
 }
-</widget>
 ```
 
 **Properties**:
@@ -395,15 +382,13 @@ A visual showcase of all built-in widgets in BbQ.ChatWidgets. Each widget is des
 **Use when**: Providing theme customization options
 
 **Example**:
-```xml
-<widget>
+```json
 {
   "type": "themeswitcher",
   "label": "Choose your theme",
   "action": "change_theme",
   "themes": ["light", "dark", "system"]
 }
-</widget>
 ```
 
 **Properties**:

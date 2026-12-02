@@ -28,6 +28,8 @@ Start with a button widget. The server example requires an AI provider key; the 
 
 ### C# / .NET (Server)
 
+Install `BbQ.ChatWidgets` and `Microsoft.Extensions.AI.OpenAI` in the web project. Set `OpenAI__ApiKey` in the host environment.
+
 ```csharp
 using Microsoft.Extensions.AI;
 using BbQ.ChatWidgets.Extensions;
@@ -61,56 +63,39 @@ app.Run();
 ### JavaScript / TypeScript (Client)
 
 ```typescript
-import { WidgetManager } from '@bbq-chat/widgets';
+import { ButtonWidget, WidgetManager } from '@bbq-chat/widgets';
+import '@bbq-chat/widgets/styles/light';
 
-// 1. Send a message
-const response = await fetch('/api/chat/message', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: 'Show me a button', threadId: 'demo-123' })
-});
-
-const turn = await response.json();
-
-// 2. Render widgets
-const manager = new WidgetManager();
-const container = document.getElementById('chat-container');
-if (container && turn.widgets?.length) {
-    manager.renderInto(container, turn.widgets);
+const container = document.querySelector('#chat-container');
+if (container) {
+  const manager = new WidgetManager({
+    container,
+    actionHandler: { async handle(action) { console.log(action); } }
+  });
+  manager.renderInto(container, new ButtonWidget('Review draft', 'review_draft'));
 }
 ```
+
+This local button logs its action. To render a server response and submit choices to the same conversation, follow the [complete client example](docs_src/GETTING_STARTED.md#render-a-turn-and-submit-the-next-choice).
 
 ### Angular (Client)
 
 ```typescript
-import { Component, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { Component } from '@angular/core';
+import { ButtonWidget } from '@bbq-chat/widgets';
 import { WidgetRendererComponent } from '@bbq-chat/widgets-angular';
-import type { ChatWidget } from '@bbq-chat/widgets-angular';
 
 @Component({
   selector: 'app-chat',
   standalone: true,
   imports: [WidgetRendererComponent],
-  template: `
-    <bbq-widget-renderer
-      [widgets]="widgets()"
-      (widgetAction)="handleWidgetAction($event)">
-    </bbq-widget-renderer>
-  `
+  template: `<bbq-widget-renderer [widgets]="widgets" (widgetAction)="onAction($event)" />`
 })
 export class ChatComponent {
-  widgets = signal<ChatWidget[]>([]);
+  widgets = [new ButtonWidget('Review draft', 'review_draft')];
 
-  constructor(private http: HttpClient) {}
-
-  sendMessage(text: string) {
-    this.http.post<{ widgets?: ChatWidget[] }>('/api/chat/message', { message: text, threadId: 'demo-123' })
-      .subscribe(turn => this.widgets.set(turn.widgets ?? []));
-  }
-
-  handleWidgetAction(event: { actionName: string; payload: any }) {
-    console.log('Action:', event.actionName, event.payload);
+  onAction(event: { actionName: string; payload: unknown }) {
+    console.log(event.actionName, event.payload);
   }
 }
 ```

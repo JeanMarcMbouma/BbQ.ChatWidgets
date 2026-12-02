@@ -84,14 +84,21 @@ var turn = workflow.Render(workflow.InitialStep, threadId: "release-review");
 Send the turn through your usual chat response. To customise a gate, change its copy, supply a different widget, or add another route. A form can collect a reason for returning a draft. The route uses the widget's action identifier. Set `AcceptsPayload` on a route to evaluate submitted data before advancing. For example, a host that binds input to a `ChangeRequest` record can use this gate on its form route.
 
 ```csharp
+var reasonForm = new FormWidget("Return for edits", "revise", [
+    new FormField { Name = "reason", Label = "Reason", Type = "input", Required = true }
+], [new FormAction("submit", "Return draft")]);
+
 var returnRoute = new DecisionRoute(reasonForm, "editing")
 {
     AcceptsPayload = payload => payload is ChangeRequest request
         && !string.IsNullOrWhiteSpace(request.Reason)
 };
+
+// Declare this DTO in the host application.
+public sealed record ChangeRequest(string Reason);
 ```
 
-Pass the bound record, JSON element, or form dictionary your handler receives. The predicate receives that same object. If the payload is missing or the predicate returns false, the workflow returns false and keeps the current step. Unguarded routes still accept the original action-only overload.
+Use this route in place of the draft step's return button and bind the submitted `reason` field to the DTO before calling `TryAdvance`. Pass the bound record, JSON element, or form dictionary your handler receives. The predicate receives that same object. If the payload is missing or the predicate returns false, the workflow returns false and keeps the current step. Unguarded routes still accept the original action-only overload.
 
 ## Handle decisions on the server
 

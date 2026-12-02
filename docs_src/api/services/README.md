@@ -16,15 +16,14 @@ This section lists the hosted services such as `ChatWidgetService`, `DefaultThre
 
 ## Registries
 - [WidgetRegistry](../BbQ.ChatWidgets.Services.WidgetRegistry.html) - Central widget registry
-- [DefaultWidgetActionRegistry](../BbQ.ChatWidgets.Services.DefaultWidgetActionRegistry.html) - Default action registry
 - [WidgetActionRegistry](../BbQ.ChatWidgets.Services.WidgetActionRegistry.html) - Action registry implementation
 
 ## Action Handling
 - [DefaultWidgetActionHandlerResolver](../BbQ.ChatWidgets.Services.DefaultWidgetActionHandlerResolver.html) - Default action handler resolver
-- [WidgetActionHandlerExtensions](../BbQ.ChatWidgets.Services.WidgetActionHandlerExtensions.html) - Action handler extensions
+- [WidgetActionHandlerExtensions](../BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions.html) - Action handler extensions
 - [WidgetActionMetadata](../BbQ.ChatWidgets.Services.WidgetActionMetadata.html) - Action metadata definition
 
 ## Extensions
-- [WidgetRegistryExtensions](../BbQ.ChatWidgets.Services.WidgetRegistryExtensions.html) - Widget registry extension methods
+- [WidgetRegistryExtensions](../BbQ.ChatWidgets.Extensions.WidgetRegistryExtensions.html) - Widget registry extension methods
 
 For a complete list of services, see the [API Reference TOC](../toc.html).

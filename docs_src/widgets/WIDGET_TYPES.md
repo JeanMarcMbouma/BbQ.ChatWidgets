@@ -1,76 +1,34 @@
-# Widget Catalog
+# Widget types
 
-BbQ.ChatWidgets comes with a rich set of built-in widgets. This catalog describes each widget type, its properties, and how the LLM can use it.
+Widget objects use a flat JSON contract. For example, a registered `confirm_order` action can appear on this button in the `widgets` array.
 
-## Interactive Widgets
+```json
+{"type":"button","label":"Confirm order","action":"confirm_order"}
+```
 
-### Button (`button`)
-A simple clickable button that triggers a server-side action.
-- **Properties**: `label` (text), `action` (action name), `payload` (optional JSON).
-- **Example**: `<widget type="button" label="Confirm Order" action="confirm_order" />`
+| Widget type | Fields used by the renderer |
+| --- | --- |
+| `button` | `label` and `action` |
+| `card` | `label`, `action`, `title`, optional `description` and `imageUrl` |
+| `form` | `title`, `action`, `fields`, `actions` |
+| `progressbar` | `label`, `action`, numeric `value` and `max` |
+| `image`, `imagecollection` | `imageUrl` for a single image or an `images` array for a collection |
+| `themeswitcher` | `label`, `action`, `themes` |
+| `workflow` | `action` set to `start_workflow`, a `label` and a `steps` array |
 
-### Card (`card`)
-A container for displaying structured information, often including an image and a title.
-- **Properties**: `title`, `content`, `imageUrl`, `footer`.
-- **Example**: `<widget type="card" title="Product A" content="A great product." imageUrl="https://example.com/img.png" />`
+## Collect input with a form
 
-### Form (`form`)
-A container that groups input-like widgets together. When the form is submitted, all input values are sent as a single payload to the specified action.
-- **Properties**: `title`, `submitLabel`, `action`.
-- **Example**: 
-  ```xml
-  <widget type="form" title="Contact Us" submitLabel="Send" action="submit_contact">
-    <widget type="input" label="Name" name="userName" />
-    <widget type="textarea" label="Message" name="userMessage" />
-  </widget>
-  ```
+Place named field definitions in the form's `fields` array. Common field types include `input`, `textarea`, `dropdown`, `multiselect`, `slider`, `toggle`, `datepicker` and `fileupload`. Supply options as a JSON array for choice fields. Each submitted value is keyed by the field name.
 
-## Input Widgets (Must be inside a `form`)
+```json
+{
+  "type": "form", "title": "Feedback", "action": "submit_feedback",
+  "fields": [
+    {"type":"dropdown","name":"rating","label":"Rating","options":["good","poor"],"required":true},
+    {"type":"textarea","name":"comments","label":"Comments","required":false}
+  ],
+  "actions": [{"type":"submit","label":"Send feedback"},{"type":"cancel","label":"Cancel"}]
+}
+```
 
-### Input (`input`)
-A single-line text input field.
-- **Properties**: `label`, `name`, `placeholder`, `value`.
-
-### TextArea (`textarea`)
-A multi-line text input field for longer messages.
-- **Properties**: `label`, `name`, `placeholder`, `rows`.
-
-### Dropdown (`dropdown`)
-A selectable list of options.
-- **Properties**: `label`, `name`, `options` (comma-separated or JSON array).
-
-### MultiSelect (`multiselect`)
-Allows the user to select multiple options from a list.
-- **Properties**: `label`, `name`, `options`.
-
-### Slider (`slider`)
-A numeric range selector.
-- **Properties**: `label`, `name`, `min`, `max`, `step`.
-
-### Toggle (`toggle`)
-A boolean switch (on/off).
-- **Properties**: `label`, `name`.
-
-### DatePicker (`datepicker`)
-A component for selecting a date.
-- **Properties**: `label`, `name`.
-
-### FileUpload (`fileupload`)
-Allows the user to select and upload files.
-- **Properties**: `label`, `name`, `accept` (file types).
-
-## Informational Widgets
-
-### ProgressBar (`progressbar`)
-A visual indicator of progress or completion.
-- **Properties**: `label`, `value` (0-100), `status`.
-- **Example**: `<widget type="progressbar" label="Uploading..." value="45" />`
-
-### ThemeSwitcher (`themeswitcher`)
-Allows the user to switch between different UI themes (e.g., Light, Dark, Corporate).
-- **Properties**: `label`.
-- **Example**: `<widget type="themeswitcher" label="Choose your style" />`
-
-## Usage Note
-
-All input-like widgets (Input, TextArea, Dropdown, MultiSelect, Slider, Toggle, DatePicker, FileUpload) **must** be placed inside a `Form` widget to function correctly. The `Form` widget handles the collection and submission of their values.
+The default generation mode emits complete widget states through `emit_widgets`. The application registers domain action IDs such as `submit_feedback`. [Widget gallery](GALLERY.md) · [Typed handler example](../guides/CUSTOM_ACTION_HANDLERS.md) · [Workflow graph](../guides/DECISION_WORKFLOWS.md)

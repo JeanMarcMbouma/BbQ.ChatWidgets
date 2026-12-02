@@ -23,7 +23,7 @@ This file manifest has been consolidated into the project's `Sample/WebApp` fold
 ## Frontend Files
 
 ### Configuration
-- **package.json** - Dependencies, build scripts, workspace reference to @bbq/chatwidgets
+- **package.json** - Dependencies, build scripts, workspace reference to @bbq-chat/widgets
 - **tsconfig.json** - TypeScript compiler configuration
 - **tsconfig.node.json** - Build tools TypeScript configuration
 - **vite.config.ts** - Vite build tool and dev server configuration
@@ -64,7 +64,7 @@ This file manifest has been consolidated into the project's `Sample/WebApp` fold
   - Form submission
   
 - **src/components/WidgetRenderer.tsx** - Widget rendering component
-  - Uses SsrWidgetRenderer from @bbq/chatwidgets
+  - Uses SsrWidgetRenderer from @bbq-chat/widgets
   - Handles widget action delegation
   - Event delegation for button clicks
   - JSON payload parsing
@@ -143,7 +143,7 @@ This file manifest has been consolidated into the project's `Sample/WebApp` fold
    - `Program.cs` uses `AddBbQChatWidgets()` and `MapBbQChatEndpoints()`
 
 2. **Frontend → Local Library**
-   - `package.json` references `@bbq/chatwidgets` via `file:../../../js`
+   - `package.json` references `@bbq-chat/widgets` via `file:../../../js`
    - `WidgetRenderer.tsx` imports and uses `SsrWidgetRenderer`
    - Type imports from library (ChatWidget, ChatTurn, ChatRole)
 

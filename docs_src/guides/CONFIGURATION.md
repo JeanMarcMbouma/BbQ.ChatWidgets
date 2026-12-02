@@ -10,7 +10,7 @@ You configure the library when calling `AddBbQChatWidgets` in your `Program.cs`:
 builder.Services.AddBbQChatWidgets(options =>
 {
     options.RoutePrefix = "/api/chat";
-    options.ChatClientFactory = sp => sp.GetRequiredService<IChatClient>();
+    // IChatClient is already registered in DI for this example.
     options.EnablePersona = true; // opt-in: enables request/thread/default persona behavior
     options.DefaultPersona = "You are a concise assistant."; // optional
 });
@@ -24,8 +24,8 @@ builder.Services.AddBbQChatWidgets(options =>
 | `ChatClientFactory` | `Func<IServiceProvider, IChatClient>` | A factory function that returns the `IChatClient` to be used for chat completions. |
 | `EnablePersona` | `bool` | Enables persona support. Default is `false` (opt-in). |
 | `DefaultPersona` | `string?` | Baseline persona used when persona support is enabled and no request/thread persona is provided. |
-| `WidgetRegistryConfigurator` | `Action<WidgetRegistry>` | A callback to register custom widget templates in the `WidgetRegistry`. |
-| `WidgetActionRegistryFactory` | `Action<IServiceProvider, WidgetActionRegistry, IWidgetActionHandlerResolver>` | A callback to register custom action handlers. |
+| `WidgetRegistryConfigurator` | `Action<IWidgetRegistry>` | A callback to register custom widget templates in the `WidgetRegistry`. |
+| `WidgetActionRegistryFactory` | `Action<IServiceProvider, IWidgetActionRegistry, IWidgetActionHandlerResolver>` | A callback to register custom action handlers. |
 | `ToolProviderFactory` | `Func<IServiceProvider, IAIToolsProvider>` | A factory to provide a custom `IAIToolsProvider`. |
 | `AIInstructionProviderFactory` | `Func<IServiceProvider, IAIInstructionProvider>` | A factory to provide a custom `IAIInstructionProvider`. |
 | `WidgetToolsProviderFactory` | `Func<IServiceProvider, IWidgetToolsProvider>` | A factory to provide a custom `IWidgetToolsProvider`. |
@@ -43,7 +43,7 @@ The `IAIInstructionProvider` is responsible for generating the system prompt tha
 ```csharp
 public class MyCustomInstructionProvider : IAIInstructionProvider
 {
-    public string GetSystemInstructions() 
+    public string GetInstructions()
     {
         return "You are a helpful assistant. You can use widgets to help the user...";
     }
@@ -55,20 +55,7 @@ options.AIInstructionProviderFactory = sp => new MyCustomInstructionProvider();
 
 ### Customizing AI Tools
 
-By default, the library provides a `get_widget_tools` function to the LLM. You can add your own tools by implementing `IAIToolsProvider`.
-
-```csharp
-public class MyToolsProvider : IAIToolsProvider
-{
-    public IEnumerable<AITool> GetTools()
-    {
-        yield return new AIFunction("get_weather", "Gets the weather", ...);
-    }
-}
-
-// Registration
-options.ToolProviderFactory = sp => new MyToolsProvider();
-```
+Use `IAIToolsProvider.GetAITools()` to supply callable application tools. [Provider implementation and registration](CUSTOM_AI_TOOLS.md)
 
 ### Custom Serialization
 

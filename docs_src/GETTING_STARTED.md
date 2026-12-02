@@ -4,8 +4,8 @@ This guide walks you through the steps to integrate BbQ.ChatWidgets into your ap
 
 ## Prerequisites
 
-- **.NET 8 SDK** or later.
-- **Node.js 20** or later (for the frontend components).
+- **ASP.NET Core targeting .NET 8 or later**. Use the .NET 10 SDK to build the repository samples.
+- **Node.js 20.19** or later (for the frontend components).
 - An API key for an AI provider (e.g., OpenAI, Azure OpenAI) supported by `Microsoft.Extensions.AI`.
 
 ## 1. Backend Setup (.NET)
@@ -16,6 +16,7 @@ Add the BbQ.ChatWidgets NuGet package to your ASP.NET Core project:
 
 ```powershell
 dotnet add package BbQ.ChatWidgets
+dotnet add package Microsoft.Extensions.AI.OpenAI
 ```
 
 ### Register Services and Endpoints
@@ -30,8 +31,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 // 1. Configure your underlying AI service
 IChatClient openaiClient = new OpenAI.Chat.ChatClient(
-    modelId: "gpt-4o-mini", 
-    apiKey: builder.Configuration["OpenAI:ApiKey"]
+    "gpt-4o-mini",
+    builder.Configuration["OpenAI:ApiKey"] ?? throw new InvalidOperationException("Set OpenAI__ApiKey")
 ).AsIChatClient();
 
 // 2. Wrap it with function invocation support
@@ -43,6 +44,7 @@ IChatClient chatClient = new ChatClientBuilder(openaiClient)
 builder.Services.AddBbQChatWidgets(options =>
 {
     options.ChatClientFactory = _ => chatClient;
+    // This demo uses workflow choices handled by the built-in runtime.
 });
 
 var app = builder.Build();
@@ -63,43 +65,48 @@ Install the `@bbq-chat/widgets` npm package:
 npm install @bbq-chat/widgets
 ```
 
-### Basic Usage
+### Render a turn and submit the next choice
 
-In your frontend application, you can now interact with the backend endpoints. Here is a simple example using `fetch`:
+Add `<p id="reply"></p><div id="widgets"></div>` to your page. Run the following module through your frontend bundler with the backend available on the same origin. A workflow uses the built-in action runtime, so the first example works with the default registered-action setting.
 
 ```javascript
-async function sendMessage(text) {
-    const response = await fetch('/api/chat/message', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            message: text,
-            threadId: "user-session-123" // Optional: for conversation history
-        })
-    });
+import { ChatWidget, WidgetManager } from '@bbq-chat/widgets';
+import '@bbq-chat/widgets/styles/light';
 
-    const turn = await response.json();
-    console.log("AI Response:", turn.content);
-    console.log("Widgets to render:", turn.widgets);
+const container = document.querySelector('#widgets');
+const reply = document.querySelector('#reply');
+let threadId;
+
+const manager = new WidgetManager({
+  container,
+  actionHandler: {
+    async handle(action, payload) {
+      await requestTurn('action', { action, payload, threadId });
+    }
+  }
+});
+
+async function requestTurn(endpoint, body) {
+  const response = await fetch('/api/chat/' + endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  if (!response.ok) throw new Error(await response.text());
+  const turn = await response.json();
+  threadId = turn.threadId;
+  reply.textContent = turn.content;
+  const widgets = (turn.widgets ?? []).map(value => ChatWidget.fromObject(value)).filter(Boolean);
+  manager.renderInto(container, widgets);
 }
-```
 
-## 3. Rendering Widgets
-
-To render the widgets returned by the server, use the `WidgetManager` from the npm package.
-
-```javascript
-import { WidgetManager } from '@bbq-chat/widgets';
-
-// Initialize the manager
-const manager = new WidgetManager();
-
-// Render widgets into a container
-const container = document.getElementById('chat-widgets');
-turn.widgets.forEach(widget => {
-    manager.render(widget, container);
+await requestTurn('message', {
+  message: 'Create a review workflow with choices to accept a draft or return it for edits.',
+  requireWidgets: true
 });
 ```
+
+Reuse the returned `threadId` for follow-up messages. When the view is removed, call `manager.detachHandlers(container)`. For a domain action such as submitting feedback, register its handler on the server. [Action handler guide](guides/CUSTOM_ACTION_HANDLERS.md)
 
 ## Next Steps
 

@@ -1,77 +1,23 @@
-# Custom Implementation: Streaming & SSE
+# Stream chat and widget updates
 
-This example illustrates how to use the streaming endpoints and server-pushed widget updates for a highly dynamic chat experience.
+## Stream a chat reply
 
-## 1. Streaming Chat Responses
+Send the same message body used for chat to `POST /api/chat/stream/message`. Read complete SSE frames before parsing JSON. A network read can end in the middle of a UTF-8 character, a JSON value or a frame. Display intermediate content as it arrives, then render the widgets on the final turn. Structured-response mode buffers the model's JSON until validation completes. [React streaming page](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/Sample/BbQ.ChatWidgets.Sample.React/ClientApp/src/pages/StreamingChatPage.tsx)
 
-Instead of waiting for the full AI response, you can stream it using Server-Sent Events (SSE).
+## Subscribe to a widget stream
 
-### Client-Side (JavaScript)
+A widget stream uses a separate GET endpoint. In a view that already owns a `WidgetManager`, attach a stream manager to it.
 
-```javascript
-const response = await fetch('/api/chat/stream/message', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: "Tell me a long story" })
-});
+```typescript
+import { WidgetManager, WidgetSseManager } from '@bbq-chat/widgets';
 
-const reader = response.body.getReader();
-const decoder = new TextDecoder();
-
-while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-
-    const chunk = decoder.decode(value);
-    const lines = chunk.split('\n');
-
-    for (const line of lines) {
-        if (line.startsWith('data: ')) {
-            const turn = JSON.parse(line.substring(6));
-            console.log("Streamed content:", turn.content);
-            
-            if (!turn.isDelta) {
-                console.log("Final widgets:", turn.widgets);
-            }
-        }
-    }
+const container = document.querySelector('#widgets');
+if (container) {
+  const manager = new WidgetManager({ container });
+  const stream = new WidgetSseManager(manager);
+  stream.connect('/api/chat/widgets/streams/clock-stream/events');
+  // Call stream.disconnect() when the view unmounts.
 }
 ```
 
-## 2. Server-Pushed Widget Updates
-
-You can push widget updates to the client independently of the chat stream. This is useful for long-running tasks or real-time data updates (e.g., a progress bar or a live chart).
-
-### Client-Side: Subscribing to a Stream
-
-```javascript
-const streamId = "my-task-123";
-const eventSource = new EventSource(`/api/chat/widgets/streams/${streamId}/events`);
-
-eventSource.onmessage = (event) => {
-    const widget = JSON.parse(event.data);
-    console.log("Received server-pushed widget:", widget);
-    // Update the UI with the new widget state
-};
-```
-
-### Server-Side: Publishing an Update
-
-You can publish updates from anywhere in your backend using the `IWidgetSseService`.
-
-```csharp
-public class MyBackgroundService(IWidgetSseService sseService)
-{
-    public async Task UpdateProgress(string streamId, int progress)
-    {
-        var widget = new ProgressBarWidget("Processing...", progress);
-        await sseService.PublishAsync(streamId, widget);
-    }
-}
-```
-
-## Summary of Endpoints
-
-- **`POST /api/chat/stream/message`**: Initiates a streaming chat response.
-- **`GET /api/chat/widgets/streams/{id}/events`**: Subscribes to a specific widget update stream.
-- **`POST /api/chat/widgets/streams/{id}/events`**: Publishes a widget to a specific stream (can also be done via the `IWidgetSseService` in C#).
+Use `IWidgetSseService.PublishEventAsync` with a protocol event for snapshot and revision-based updates. For a custom payload stream, the clock sample calls `PublishAsync(streamId, payload, validator)` and its client handles the payload. [Clock publisher](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/Sample/BbQ.ChatWidgets.Sample.Shared/Services/ClockPublisher.cs) · [Clock client](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/Sample/BbQ.ChatWidgets.Sample.React/ClientApp/src/pages/SseClockPage.tsx)

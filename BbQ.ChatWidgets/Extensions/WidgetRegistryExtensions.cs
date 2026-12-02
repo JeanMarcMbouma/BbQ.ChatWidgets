@@ -39,9 +39,9 @@ public static class WidgetRegistryExtensions
     /// <code>
     /// var registry = services.GetRequiredService&lt;IWidgetRegistry&gt;();
     /// registry.RegisterMultiple(
-    ///     r => r.Register("widget1", new Widget1("Label", "action")),
-    ///     r => r.Register("widget2", new Widget2("Label", "action")),
-    ///     r => r.Register("widget3", new Widget3("Label", "action"))
+    ///     r => r.Register(new Widget1("Label", "action"), "widget1"),
+    ///     r => r.Register(new Widget2("Label", "action"), "widget2"),
+    ///     r => r.Register(new Widget3("Label", "action"), "widget3")
     /// );
     /// </code>
     /// </example>

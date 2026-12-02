@@ -25,7 +25,7 @@ Sample/WebApp/
 │   └── SampleActions.cs                # Greeting and Feedback actions
 ├── wwwroot/                            # React build output (auto-generated)
 └── ClientApp/                          # React frontend
-    ├── package.json                    # Dependencies (uses local @bbq/chatwidgets)
+    ├── package.json                    # Dependencies (uses local @bbq-chat/widgets)
     ├── vite.config.ts                  # Vite build config
     ├── tsconfig.json                   # TypeScript config
     ├── index.html                      # HTML entry point
@@ -182,7 +182,7 @@ Handle widget actions (e.g., button clicks).
 {
   "role": "assistant",
   "content": "Hello, Alice! Nice to meet you!",
-  "widgets": [...],
+  "widgets": [{"type":"button","label":"Say Goodbye","action":"farewell"}],
   "threadId": "unique-thread-id"
 }
 ```

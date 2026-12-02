@@ -7,7 +7,7 @@
 
 Try the [local playground](docs_src/guides/PRODUCTION.md#try-the-product-without-an-ai-account): booking, customer support and approval flows run with the real widget library and sample responses, without an API key.
 
-Add [decision gates and pre-approval hints](docs_src/guides/DECISION_WORKFLOWS.md) to a .NET chat flow, or try the branching purchase review in the Blazor playground.
+Let the assistant create a branching workflow during chat, or define approval steps and payload gates in C#. Both paths use the existing button and form renderers. [Decision workflow guide](docs_src/guides/DECISION_WORKFLOWS.md)
 
 Build on .NET, TypeScript, React, Angular or Blazor. Keep your application logic and AI provider; ChatWidgets supplies the interactive layer.
 
@@ -27,6 +27,8 @@ This repository contains these packages:
 Start with a button widget. The server example requires an AI provider key; the local playground works without one.
 
 ### C# / .NET (Server)
+
+Install `BbQ.ChatWidgets` and `Microsoft.Extensions.AI.OpenAI` in the web project. Set `OpenAI__ApiKey` in the host environment.
 
 ```csharp
 using Microsoft.Extensions.AI;
@@ -61,56 +63,39 @@ app.Run();
 ### JavaScript / TypeScript (Client)
 
 ```typescript
-import { WidgetManager } from '@bbq-chat/widgets';
+import { ButtonWidget, WidgetManager } from '@bbq-chat/widgets';
+import '@bbq-chat/widgets/styles/light';
 
-// 1. Send a message
-const response = await fetch('/api/chat/message', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: 'Show me a button', threadId: 'demo-123' })
-});
-
-const turn = await response.json();
-
-// 2. Render widgets
-const manager = new WidgetManager();
-const container = document.getElementById('chat-container');
-if (container && turn.widgets?.length) {
-    manager.renderInto(container, turn.widgets);
+const container = document.querySelector('#chat-container');
+if (container) {
+  const manager = new WidgetManager({
+    container,
+    actionHandler: { async handle(action) { console.log(action); } }
+  });
+  manager.renderInto(container, new ButtonWidget('Review draft', 'review_draft'));
 }
 ```
+
+This local button logs its action. To render a server response and submit choices to the same conversation, follow the [complete client example](docs_src/GETTING_STARTED.md#render-a-turn-and-submit-the-next-choice).
 
 ### Angular (Client)
 
 ```typescript
-import { Component, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { Component } from '@angular/core';
+import { ButtonWidget } from '@bbq-chat/widgets';
 import { WidgetRendererComponent } from '@bbq-chat/widgets-angular';
-import type { ChatWidget } from '@bbq-chat/widgets-angular';
 
 @Component({
   selector: 'app-chat',
   standalone: true,
   imports: [WidgetRendererComponent],
-  template: `
-    <bbq-widget-renderer
-      [widgets]="widgets()"
-      (widgetAction)="handleWidgetAction($event)">
-    </bbq-widget-renderer>
-  `
+  template: `<bbq-widget-renderer [widgets]="widgets" (widgetAction)="onAction($event)" />`
 })
 export class ChatComponent {
-  widgets = signal<ChatWidget[]>([]);
+  widgets = [new ButtonWidget('Review draft', 'review_draft')];
 
-  constructor(private http: HttpClient) {}
-
-  sendMessage(text: string) {
-    this.http.post<{ widgets?: ChatWidget[] }>('/api/chat/message', { message: text, threadId: 'demo-123' })
-      .subscribe(turn => this.widgets.set(turn.widgets ?? []));
-  }
-
-  handleWidgetAction(event: { actionName: string; payload: any }) {
-    console.log('Action:', event.actionName, event.payload);
+  onAction(event: { actionName: string; payload: unknown }) {
+    console.log(event.actionName, event.payload);
   }
 }
 ```

@@ -1,91 +1,45 @@
-# Custom Widgets Guide
+# Add a custom widget
 
-Creating custom widgets allows you to extend the chat interface with specialized UI components tailored to your application's needs. This guide covers the end-to-end process of creating and registering a custom widget.
-
-## 1. Server-Side Implementation (.NET)
-
-A widget on the server is a class that implements the `IChatWidget` interface (or inherits from `ChatWidget`). It defines the data structure that will be sent to the client and described to the LLM.
-
-### Create the Widget Class
+A custom widget extends the server contract, the client model and the renderer. Use the same discriminator in all three. The weather sample uses `weather` and exposes city and stream ID as top-level properties.
 
 ```csharp
 using BbQ.ChatWidgets.Models;
 
-public class WeatherWidget : ChatWidget
+public sealed record WeatherWidget(string Label, string Action, string City, string StreamId)
+    : ChatWidget(Label, Action)
 {
-    public string City { get; set; }
-    public double Temperature { get; set; }
-    public string Condition { get; set; }
-
-    public WeatherWidget(string city, double temp, string condition) 
-        : base("weather") // "weather" is the unique type identifier
-    {
-        City = city;
-        Temperature = temp;
-        Condition = condition;
-    }
+    public override string Purpose => "Show weather updates for a city.";
 }
 ```
 
-### Register the Widget Template
-
-You must register an instance of your widget as a "template" in the `WidgetRegistry`. This template is used to generate the tool definition for the LLM.
+Register a template inside your existing `AddBbQChatWidgets` configuration.
 
 ```csharp
-builder.Services.AddBbQChatWidgets(options =>
-{
-    options.WidgetRegistryConfigurator = registry =>
-    {
-        // Register a template instance
-        registry.Register(new WeatherWidget("London", 20, "Sunny"), "weather");
-    };
-});
+options.WidgetRegistryConfigurator = registry =>
+    registry.Register(new WeatherWidget("Weather", "weather_update", "London", "weather-stream"));
 ```
 
-## 2. Client-Side Implementation (JavaScript/TypeScript)
+The registry derives `weather` from the record name. In strict mode the model emits the widget through `emit_widgets`. With registered-action validation enabled, register the widget's action with the host as well. [Action registration](CUSTOM_ACTION_HANDLERS.md)
 
-On the client, you need to tell the `WidgetManager` how to render the "weather" widget type.
+## Render it in a browser
 
-### Create a Renderer
+Register the corresponding TypeScript class once at client startup using `customWidgetRegistry.registerClass('weather', WeatherWidget)`. The class extends the client-side `ChatWidget` and implements `toObject()`. Then `ChatWidget.fromObject` can construct it from a response. [Client weather model](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/Sample/BbQ.ChatWidgets.Sample.React/ClientApp/src/widgets/WeatherWidget.ts)
 
-A renderer is a function (or a component in frameworks like React) that takes the widget data and returns a DOM element or JSX.
+With the DOM renderer, give the manager an SSR renderer with a per-type override. This example displays the city as text.
 
-```javascript
-// Vanilla JS Example
-function renderWeatherWidget(widget, container) {
-    const el = document.createElement('div');
-    el.className = 'weather-widget';
-    el.innerHTML = `
-        <h3>Weather in ${widget.data.city}</h3>
-        <p>${widget.data.temperature}°C - ${widget.data.condition}</p>
-    `;
-    container.appendChild(el);
-}
-```
-
-### Register the Renderer
-
-```javascript
-import { WidgetManager } from '@bbq-chat/widgets';
+```typescript
+import { SsrWidgetRenderer, WidgetManager } from '@bbq-chat/widgets';
 
 const manager = new WidgetManager();
-
-// Register the renderer for the "weather" type
-manager.registerRenderer('weather', renderWeatherWidget);
+manager.registerRenderer(new SsrWidgetRenderer({
+  renderers: {
+    weather(widget) {
+      const city = document.createElement('p');
+      city.textContent = String(widget.city);
+      return city.outerHTML;
+    }
+  }
+}));
 ```
 
-## 3. LLM Interaction
-
-Once registered, the LLM will automatically see the `weather` widget as an available tool. It can "call" this tool by including a widget hint in its response:
-
-```xml
-<widget type="weather" city="Paris" temperature="22" condition="Cloudy" />
-```
-
-The `ChatWidgetService` will parse this hint, instantiate your `WeatherWidget` class, and include it in the `ChatTurn` sent to the client.
-
-## Best Practices
-
-- **Keep Data Simple**: Only send the data necessary for rendering.
-- **Use Descriptive Names**: Choose clear type identifiers and property names to help the LLM understand the widget's purpose.
-- **Handle Actions**: If your widget is interactive (e.g., has buttons), see the [Action Handlers Guide](CUSTOM_ACTION_HANDLERS.md) to learn how to handle user input on the server.
+For native components, use the framework's renderer registry. [Angular custom widget demo](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/Sample/BbQ.ChatWidgets.Sample.Angular/ClientApp/src/app/pages/custom-widget-demo/custom-widget-demo.component.ts) · [Blazor clock component](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/Sample/BbQ.ChatWidgets.Sample.Blazor/Components/CustomWidgets/ClockWidgetComponent.razor)

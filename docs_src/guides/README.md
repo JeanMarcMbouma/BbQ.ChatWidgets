@@ -4,6 +4,7 @@ Use this folder for how-to articles that extend BbQ.ChatWidgets. Each guide belo
 
 - [Installation](INSTALLATION.md)
 - [Configuration](CONFIGURATION.md)
+- [Decision workflows](DECISION_WORKFLOWS.md) covers model-generated branches, payload gates, and host-managed approvals.
 - [Custom Widgets](CUSTOM_WIDGETS.md)
 - [Custom AI Tools](CUSTOM_AI_TOOLS.md)
 - [Custom Actions](CUSTOM_ACTION_HANDLERS.md)

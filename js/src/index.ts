@@ -13,7 +13,7 @@ export { WidgetManager } from './renderers/WidgetManager';
 export * from './handlers';
 
 // Version
-export const VERSION = '1.2.2';
+export const VERSION = '1.3.0';
 
 // Clients
 export { WidgetSseManager } from './clients/WidgetSseManager';
@@ -25,3 +25,5 @@ export * from './reporting/paging';
 export * from './reporting/inputs';
 export * from './reporting/filters';
 export * from './reporting/presentation';
+export * from './models/WorkflowStepState';
+export * from './renderers/WorkflowWizard';

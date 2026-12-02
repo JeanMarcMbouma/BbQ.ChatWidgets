@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
@@ -23,6 +23,7 @@
   <ItemGroup>
     <ProjectReference Include="..\BbQ.ChatWidgets\BbQ.ChatWidgets.csproj" />
     <ProjectReference Include="..\BbQ.ChatWidgets.Blazor\BbQ.ChatWidgets.Blazor.csproj" />
+    <ProjectReference Include="..\Sample\BbQ.ChatWidgets.Sample.Shared\BbQ.ChatWidgets.Sample.Shared.csproj" />
   </ItemGroup>
 
   <ItemGroup>

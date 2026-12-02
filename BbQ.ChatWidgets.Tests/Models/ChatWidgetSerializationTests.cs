@@ -1,3 +1,6 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using BbQ.ChatWidgets.Services;
 using BbQ.ChatWidgets.Models;
 using Xunit;
 
@@ -8,6 +11,24 @@ namespace BbQ.ChatWidgets.Tests.Models;
 /// </summary>
 public class ChatWidgetSerializationTests
 {
+    [Fact]
+    public void GeneratedWidgetContracts_PreserveDiscriminatorAndAllowLocalCustomRegistration()
+    {
+        var registry = new WidgetRegistry();
+        registry.Register(new GeneratedCounterWidget("Counter", "count", 3), "counter");
+        var options = Serialization.CreateOptions(registry, WidgetTestJsonContext.Default);
+
+        var widget = Assert.IsType<GeneratedCounterWidget>(JsonSerializer.Deserialize<ChatWidget>(
+            """{"type":"unknown","amount":"7","label":"Counter","action":"count","type":"counter"}""", options));
+        Assert.Equal(7, widget.Count);
+
+        var button = new ButtonWidget("Go", "go");
+        registry.Register(button, "alias");
+        using var json = JsonDocument.Parse(JsonSerializer.Serialize<ChatWidget>(button, options));
+        Assert.Equal("type", json.RootElement.EnumerateObject().First().Name);
+        Assert.Equal("alias", json.RootElement.GetProperty("type").GetString());
+    }
+
     [Fact]
     public void ButtonWidget_SerializesCorrectly()
     {
@@ -479,3 +500,14 @@ public class ChatWidgetSerializationTests
         Assert.Equal(5000000000L, upload.MaxBytes);
     }
 }
+
+internal sealed record GeneratedCounterWidget(string Label, string Action, [property: JsonPropertyName("amount")] int Count)
+    : ChatWidget(Label, Action)
+{
+    public override string Purpose => "Test counter";
+}
+
+[JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,
+    NumberHandling = JsonNumberHandling.AllowReadingFromString)]
+[JsonSerializable(typeof(GeneratedCounterWidget))]
+internal partial class WidgetTestJsonContext : JsonSerializerContext;

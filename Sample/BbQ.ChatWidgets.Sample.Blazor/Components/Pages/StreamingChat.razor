@@ -1,3 +1,4 @@
+@using BbQ.ChatWidgets.Workflows
 @rendermode @(new InteractiveServerRenderMode())
 @page "/streaming-chat"
 @using BbQ.ChatWidgets.Models
@@ -25,6 +26,10 @@
     <CustomChatContainer ChatTurns="chatTurns" IsLoading="isStreaming" OnAction="HandleWidgetAction" />
 
     <div class="chat-input-section">
+        @foreach (var step in workflows.Values)
+        {
+            <WorkflowWizard @key="step.Id" Step="step" Busy="isStreaming" OnAction="HandleWidgetAction" />
+        }
         <div class="input-group">
             <label class="widget-preference"><input type="checkbox" @bind="requireWidgets" /> Include a widget</label>
             <input
@@ -200,6 +205,7 @@
     private string error = "";
     private bool isStreaming = false;
     private List<ChatTurn> chatTurns = new();
+    private readonly Dictionary<string, WorkflowStepState> workflows = new();
     private string threadId = Guid.NewGuid().ToString();
 
     protected override async Task OnInitializedAsync()
@@ -284,6 +290,13 @@
                         
                         if (delta?.Content != null)
                         {
+                            ApplyWorkflowUpdates(delta);
+                            if (delta.Workflows is { Count: > 0 } && string.IsNullOrEmpty(delta.Content) && delta.Widgets is not { Count: > 0 })
+                            {
+                                chatTurns.RemoveAt(chatTurns.Count - 1);
+                                StateHasChanged();
+                                return;
+                            }
                             accumulator = delta.Content;
                             // Update the streaming turn's content
                             var updatedTurn = new ChatTurn(
@@ -310,8 +323,19 @@
         }
     }
 
+    private void ApplyWorkflowUpdates(ChatTurn? turn)
+    {
+        if (turn is null) return;
+        if (!string.IsNullOrWhiteSpace(turn.ThreadId)) threadId = turn.ThreadId;
+        if (turn.Workflows is { } updates)
+            foreach (var step in updates)
+                workflows[step.Id] = step;
+    }
+
     private async Task HandleWidgetAction((string Action, object? Payload) args)
     {
+        if (isStreaming) return;
+
         var (action, payload) = args;
 
         if (string.IsNullOrWhiteSpace(threadId))
@@ -325,9 +349,8 @@
             error = "";
             isStreaming = true;
 
-            chatTurns.Add(new ChatTurn(
-                ChatRole.User,
-                $"**Action triggered:** `{action}`"));
+            if (!action.StartsWith("bbq.workflow/", StringComparison.Ordinal))
+                chatTurns.Add(new ChatTurn(ChatRole.User, $"Action triggered: {action}"));
             StateHasChanged();
 
             var response = await HttpClient.PostAsJsonAsync(
@@ -338,12 +361,13 @@
             {
                 var turn = await response.Content.ReadFromJsonAsync<ChatTurn>(BbQ.ChatWidgets.Models.Serialization.Default);
 
+                ApplyWorkflowUpdates(turn);
+                if (turn is { Workflows.Count: > 0 }) return;
+
                 chatTurns.Add(new ChatTurn(
                     ChatRole.Assistant,
                     turn?.Content ?? "",
                     turn?.Widgets) { WidgetGeneration = turn?.WidgetGeneration });
-
-                threadId = turn?.ThreadId ?? threadId;
             }
             else
             {

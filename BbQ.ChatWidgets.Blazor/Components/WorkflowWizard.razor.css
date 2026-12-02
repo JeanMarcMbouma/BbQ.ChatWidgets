@@ -1,0 +1,166 @@
+.workflow-wizard {
+  display: grid;
+  gap: 0.875rem;
+  min-width: 0;
+  margin-block: 0.5rem 0.875rem;
+  padding: clamp(0.875rem, 3vw, 1.25rem);
+  border: 1px solid var(--color-border-light, #dce3dd);
+  border-inline-start: 0.25rem solid var(--color-accent, #226548);
+  border-radius: 0.75rem;
+  color: var(--color-text-primary, CanvasText);
+  background: var(--color-bg-secondary, Canvas);
+}
+
+.wizard-header, .wizard-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.wizard-header {
+  justify-content: space-between;
+}
+
+.wizard-header h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.wizard-status {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--color-border-light, #dce3dd);
+  border-radius: 999px;
+  color: var(--color-text-secondary, CanvasText);
+  background: var(--color-bg-primary, Canvas);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wizard-hint {
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--color-bg-primary, Canvas);
+  color: var(--color-text-secondary, CanvasText);
+  font-size: 0.9375rem;
+}
+
+.wizard-error {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  color: var(--color-error, var(--color-text-primary, CanvasText));
+  font-weight: 600;
+}
+
+fieldset {
+  display: grid;
+  gap: 0.625rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.wizard-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--color-input-border, #a5aaa8);
+  border-radius: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.wizard-choice:has(:checked) {
+  border-color: var(--color-accent, #226548);
+  background: var(--color-bg-primary, Canvas);
+}
+
+input[type=radio] {
+  flex: none;
+  margin: 0;
+  accent-color: var(--color-accent, #226548);
+}
+
+.wizard-answer {
+  display: grid;
+  gap: 0.375rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+input[type=text] {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-input-border, #a5aaa8);
+  border-radius: 0.5rem;
+  color: inherit;
+  background: var(--color-input-bg, Canvas);
+  font: inherit;
+  font-weight: 400;
+}
+
+button {
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.875rem;
+  border: 1px solid var(--color-input-border, #a5aaa8);
+  border-radius: 0.5rem;
+  color: inherit;
+  background: var(--color-bg-secondary, Canvas);
+  font: inherit;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+button:not(:disabled):hover {
+  border-color: var(--color-accent, #226548);
+  background: var(--color-bg-primary, Canvas);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+button[type=submit] {
+  justify-self: start;
+  color: var(--color-accent-text, white);
+  background: var(--color-accent, #226548);
+  border-color: transparent;
+}
+
+button[type=submit]:not(:disabled):hover {
+  background: var(--color-accent-hover, #194e37);
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--color-accent, #226548);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .wizard-actions > button, button[type=submit] {
+    width: 100%;
+  }
+}

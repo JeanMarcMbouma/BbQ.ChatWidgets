@@ -96,7 +96,7 @@ namespace BbQ.ChatWidgets.Services
                 if (widget is not WorkflowWidget && _options.RequireRegisteredWidgetActions && _actionRegistry.GetAction(widget.Action) is null)
                     continue;
 
-                var example = JsonSerializer.SerializeToNode(widget, widget.GetType(), Serialization.Default)!.AsObject();
+                var example = JsonSerializer.SerializeToNode(widget, Serialization.Current.GetTypeInfo(widget.GetType()))!.AsObject();
                 example["type"] = typeId;
                 // Purpose contains legacy markup instructions on some widget types.
                 if (widget is not WorkflowWidget) example["purpose"] = null;

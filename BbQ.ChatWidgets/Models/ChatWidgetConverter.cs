@@ -1,143 +1,141 @@
-using System.Collections.Concurrent;
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using BbQ.ChatWidgets.Abstractions;
 
 namespace BbQ.ChatWidgets.Models;
 
 /// <summary>
-/// Custom JSON converter for ChatWidget that handles both built-in and custom widgets.
+/// Custom JSON converter for built-in and registered custom widgets.
 /// </summary>
-/// <remarks>
-/// This converter enables polymorphic deserialization of ChatWidget types, including custom ones
-/// registered in ICustomWidgetRegistry. It works alongside the standard JsonPolymorphic
-/// attributes for built-in types but provides fallback support for custom widgets.
-/// </remarks>
 public sealed class ChatWidgetConverter(IWidgetRegistry widgetRegistry) : JsonConverter<ChatWidget>
 {
-    private static readonly ConcurrentDictionary<string, JsonSerializerOptions> _serializerOptionsCache = new();
+    private static readonly ConditionalWeakTable<JsonSerializerOptions, ConcreteContracts> Contracts = new();
+    private static readonly Func<object, object?> GetDiscriminator = static value => ((ChatWidget)value).Type;
 
-    /// <summary>
     /// <inheritdoc/>
-    /// </summary>
-    /// <param name="typeToConvert"></param>
-    /// <returns></returns>
-    public override bool CanConvert(Type typeToConvert)
-    {
-        // Handle ChatWidget and all derived types
-        return typeof(ChatWidget).IsAssignableFrom(typeToConvert);
-    }
+    public override bool CanConvert(Type typeToConvert) => typeof(ChatWidget).IsAssignableFrom(typeToConvert);
 
-    /// <summary>
     /// <inheritdoc/>
-    /// </summary>
-    /// <param name="reader"></param>
-    /// <param name="typeToConvert"></param>
-    /// <param name="options"></param>
-    /// <returns></returns>
-    /// <exception cref="JsonException"></exception>
     public override ChatWidget? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType != JsonTokenType.StartObject)
             throw new JsonException("Expected JSON object.");
 
-        using var doc = JsonDocument.ParseValue(ref reader);
-        var root = doc.RootElement;
+        // Scan a copy so deserialization can consume the original reader directly.
+        // Remember the last top-level discriminator, matching JsonElement.TryGetProperty.
+        var scan = reader;
+        Utf8JsonReader discriminatorReader = default;
+        while (scan.Read() && scan.TokenType != JsonTokenType.EndObject)
+        {
+            var isDiscriminator = scan.ValueTextEquals("type"u8);
+            if (!scan.Read())
+                throw new JsonException("Incomplete widget JSON.");
+            if (isDiscriminator)
+                discriminatorReader = scan;
+            if (!scan.TrySkip())
+                throw new JsonException("Incomplete widget JSON.");
+        }
 
-        // Extract the "type" discriminator
-        if (!root.TryGetProperty("type", out var typeElement))
+        if (discriminatorReader.TokenType == JsonTokenType.None)
             throw new JsonException("Widget JSON must contain 'type' field.");
 
-        var discriminator = typeElement.GetString();
+        var discriminator = discriminatorReader.GetString();
         if (string.IsNullOrWhiteSpace(discriminator))
             throw new JsonException("Widget 'type' cannot be empty.");
 
-        // Determine the target type
         Type? targetType = widgetRegistry.GetInstance(discriminator)?.GetType();
-        // Reporting definitions are usually authored over authorized application data.
-        // Hosts can register a template explicitly if they also want to expose it as an AI tool.
+        // Reporting definitions can be used without registering an AI tool template.
         if (targetType is null && discriminator == "reporting")
             targetType = typeof(ReportingWidget);
-
-        if (targetType == null)
+        if (targetType is null)
             throw new JsonException($"Unknown widget type: '{discriminator}'.");
 
-        // Deserialize as the target type, using options without this converter to avoid infinite recursion
-        var json = root.GetRawText();
-        JsonSerializerOptions optionsToUse;
-        if (_serializerOptionsCache.TryGetValue(discriminator, out var cachedOptions))
-        {
-            optionsToUse = cachedOptions;
-        }
-        else
-        {
-            var optionsWithoutConverter = new JsonSerializerOptions(options);
-            var convertersToKeep = options.Converters
-                .Where(c => c is not ChatWidgetConverter)
-                .ToList();
-            optionsWithoutConverter.Converters.Clear();
-            foreach (var converter in convertersToKeep)
-            {
-                optionsWithoutConverter.Converters.Add(converter);
-            }
-            _serializerOptionsCache[discriminator] = optionsWithoutConverter;
-            optionsToUse = optionsWithoutConverter;
-        }
-        var widget = JsonSerializer.Deserialize(json, targetType, optionsToUse) as ChatWidget;
-
-        return widget;
+        var contract = Contracts.GetValue(options, static source => new ConcreteContracts(source)).Read.GetTypeInfo(targetType);
+        return (ChatWidget?)JsonSerializer.Deserialize(ref reader, contract);
     }
 
-    /// <summary>
     /// <inheritdoc/>
-    /// </summary>
-    /// <param name="writer"></param>
-    /// <param name="value"></param>
-    /// <param name="options"></param>
     public override void Write(Utf8JsonWriter writer, ChatWidget value, JsonSerializerOptions options)
     {
-        // Create options without this converter to avoid recursion
-        if (value == null)
+        var contracts = Contracts.GetValue(options, static source => new ConcreteContracts(source));
+        var runtimeType = value.GetType();
+
+        if (runtimeType.Assembly == typeof(ChatWidget).Assembly &&
+            options.ReferenceHandler is null && !options.IgnoreReadOnlyProperties)
         {
-            writer.WriteNullValue();
-            return;
-        }
-        JsonSerializerOptions jsonSerializerOptions;
-        if (_serializerOptionsCache.TryGetValue(value.Type, out var cachedOptions))
-        {
-            jsonSerializerOptions = cachedOptions;
-        }
-        else
-        {
-            var optionsWithoutConverter = new JsonSerializerOptions(options);
-            var convertersToKeep = options.Converters
-                .Where(c => c is not ChatWidgetConverter)
-                .ToList();
-            optionsWithoutConverter.Converters.Clear();
-            foreach (var converter in convertersToKeep)
+            var contract = contracts.Write.GetTypeInfo(runtimeType);
+            if (contract.Kind == JsonTypeInfoKind.Object &&
+                contract.Properties.Count > 0 &&
+                contract.Properties[0].Get == GetDiscriminator)
             {
-                optionsWithoutConverter.Converters.Add(converter);
+                JsonSerializer.Serialize(writer, value, contract);
+                return;
             }
-            _serializerOptionsCache[value.Type] = optionsWithoutConverter;
-            jsonSerializerOptions = optionsWithoutConverter;
         }
 
-        // Get the JSON for the derived type
-        var tempJson = JsonSerializer.Serialize(value, value.GetType(), jsonSerializerOptions);
-        using var jsonDoc = JsonDocument.Parse(tempJson);
-        var tempElement = jsonDoc.RootElement;
-
-        // Write the object with the type discriminator added
+        // Custom contracts can own the entire JSON object. Preserve their output and
+        // prepend the registry discriminator as in the original converter.
+        var element = JsonSerializer.SerializeToElement(value, contracts.Read.GetTypeInfo(runtimeType));
         writer.WriteStartObject();
         writer.WriteString("type", value.Type);
+        foreach (var property in element.EnumerateObject())
+            property.WriteTo(writer);
+        writer.WriteEndObject();
+    }
 
-        // Copy all existing properties
-        foreach (var property in tempElement.EnumerateObject())
+    private sealed class ConcreteContracts
+    {
+        private readonly Lazy<JsonSerializerOptions> write;
+
+        public ConcreteContracts(JsonSerializerOptions source)
         {
-            writer.WritePropertyName(property.Name);
-            property.Value.WriteTo(writer);
+            Read = new JsonSerializerOptions(source);
+            for (var index = Read.Converters.Count - 1; index >= 0; index--)
+            {
+                if (Read.Converters[index] is ChatWidgetConverter)
+                    Read.Converters.RemoveAt(index);
+            }
+            Read.MakeReadOnly();
+
+            write = new Lazy<JsonSerializerOptions>(() =>
+            {
+                var options = new JsonSerializerOptions(Read)
+                {
+                    TypeInfoResolver = Read.TypeInfoResolver!.WithAddedModifier(AddDiscriminator)
+                };
+                options.MakeReadOnly();
+                return options;
+            });
         }
 
-        writer.WriteEndObject();
+        public JsonSerializerOptions Read { get; }
+
+        public JsonSerializerOptions Write => write.Value;
+    }
+
+    private static void AddDiscriminator(JsonTypeInfo contract)
+    {
+        if (contract.Kind != JsonTypeInfoKind.Object ||
+            contract.Type.Assembly != typeof(ChatWidget).Assembly ||
+            !typeof(ChatWidget).IsAssignableFrom(contract.Type) ||
+            contract.Properties.Any(static property => property.Name == "type" || property.IsExtensionData))
+        {
+            return;
+        }
+
+        var discriminator = JsonMetadataServices.CreatePropertyInfo(contract.Options, new JsonPropertyInfoValues<string?>
+        {
+            DeclaringType = contract.Type,
+            Converter = JsonMetadataServices.StringConverter,
+            IsProperty = true,
+            IsPublic = true,
+            PropertyName = "type",
+            JsonPropertyName = "type"
+        });
+        discriminator.Get = GetDiscriminator;
+        discriminator.Order = int.MinValue;
+        contract.Properties.Insert(0, discriminator);
     }
 }

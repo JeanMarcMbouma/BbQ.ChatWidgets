@@ -1,6 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using BbQ.ChatWidgets.Abstractions;
+using BbQ.ChatWidgets.Models;
 
 namespace BbQ.ChatWidgets.Services;
 
@@ -9,64 +9,57 @@ namespace BbQ.ChatWidgets.Services;
 /// </summary>
 internal static class WidgetEmissionSchemaBuilder
 {
-    public static JsonElement BuildResponse(IWidgetSchemaCatalogue catalogue, bool requireWidgets = false)
+    public static JsonElement BuildResponse(JsonElement emissionSchema)
     {
-        var schema = JsonNode.Parse(Build(catalogue, allowEmpty: !requireWidgets).GetRawText())!.AsObject();
+        var schema = JsonNode.Parse(emissionSchema.GetRawText())!.AsObject();
         schema["properties"]!.AsObject().Insert(0, "content", new JsonObject { ["type"] = "string" });
-        schema["required"]!.AsArray().Add("content");
-        return JsonSerializer.SerializeToElement(schema);
+        schema["required"]!.AsArray().Add((JsonNode?)"content");
+        return JsonSerializer.SerializeToElement(schema, WidgetJsonContext.Default.JsonObject);
     }
 
-    public static JsonElement Build(IWidgetSchemaCatalogue catalogue, bool allowEmpty = false)
+    public static JsonElement Build(WidgetValidationContext context, bool allowEmpty)
     {
-        ArgumentNullException.ThrowIfNull(catalogue);
+        var registeredActions = context.RequireRegisteredActions
+            ? (context.ActionRegistry?.GetActions() ?? []).Select(action => action.Name).ToHashSet(StringComparer.Ordinal)
+            : null;
 
-        JsonNode items;
-        var definitions = catalogue.Definitions;
-        if (definitions.Count == 0)
+        var oneOf = new JsonArray();
+        foreach (var definition in context.Catalogue.Definitions)
         {
-            // A valid, deterministic schema for an empty catalogue. It permits
-            // only an empty array and therefore cannot admit an unknown widget.
-            items = JsonValue.Create(false)!;
-        }
-        else
-        {
-            var oneOf = new JsonArray();
-            foreach (var definition in definitions)
+            var branch = JsonNode.Parse(definition.Schema.GetRawText()) as JsonObject
+                ?? throw new InvalidOperationException(
+                    $"Widget schema '{definition.Type}' version '{definition.SchemaVersion}' is not an object.");
+
+            // Keep the embedded schema self-contained and emit the discriminator first
+            // so grammar providers choose a widget before its branch-specific fields.
+            branch.Remove("$schema");
+            branch.Remove("$id");
+            if (branch["properties"] is JsonObject properties)
             {
-                var branch = JsonNode.Parse(definition.Schema.GetRawText()) as JsonObject
-                    ?? throw new InvalidOperationException(
-                        $"Widget schema '{definition.Type}' version '{definition.SchemaVersion}' is not an object.");
+                if (registeredActions is not null && definition.Type != "workflow" &&
+                    properties["action"] is JsonObject action && !RestrictAction(action, registeredActions))
+                    continue;
 
-                // These keywords describe a standalone catalogue document. The
-                // embedded function schema remains self-contained without them,
-                // and provider schema subsets commonly reject nested dialect IDs.
-                branch.Remove("$schema");
-                branch.Remove("$id");
-                // Grammar-based providers commonly generate properties in schema
-                // order. Choose the union branch before its branch-specific fields;
-                // otherwise small models can commit to a form while requesting a slider.
-                if (branch["properties"] is JsonObject properties && properties.ContainsKey("type"))
+                if (properties.ContainsKey("type"))
                 {
                     var discriminator = properties["type"];
                     properties.Remove("type");
                     properties.Insert(0, "type", discriminator);
                 }
-                MakeStrict(branch);
-                oneOf.Add(branch);
             }
 
-            items = new JsonObject { ["oneOf"] = oneOf };
+            MakeStrict(branch);
+            oneOf.Add((JsonNode)branch);
         }
 
         var widgets = new JsonObject
         {
             ["type"] = "array",
             ["description"] = "Complete desired widget states. Never include instance IDs, revisions, lifecycle state, permissions, or transport patches.",
-            ["items"] = items,
-            ["minItems"] = definitions.Count == 0 || allowEmpty ? 0 : 1
+            ["items"] = oneOf.Count == 0 ? JsonValue.Create(false) : new JsonObject { ["oneOf"] = oneOf },
+            ["minItems"] = oneOf.Count == 0 || allowEmpty ? 0 : 1
         };
-        if (definitions.Count == 0)
+        if (oneOf.Count == 0)
             widgets["maxItems"] = 0;
 
         var schema = new JsonObject
@@ -78,7 +71,24 @@ internal static class WidgetEmissionSchemaBuilder
             ["required"] = new JsonArray("widgets")
         };
 
-        return JsonSerializer.SerializeToElement(schema, Models.Serialization.Default);
+        return JsonSerializer.SerializeToElement(schema, WidgetJsonContext.Default.JsonObject);
+    }
+
+    private static bool RestrictAction(JsonObject action, HashSet<string> registeredActions)
+    {
+        if (action.TryGetPropertyValue("const", out var constant))
+            return constant is JsonValue value && value.TryGetValue<string>(out var name) && registeredActions.Contains(name);
+
+        var allowed = action["enum"] is JsonArray declared
+            ? declared.OfType<JsonValue>().Where(value => value.TryGetValue<string>(out var name) && registeredActions.Contains(name))
+                .Select(value => value.GetValue<string>())
+            : registeredActions;
+        var choices = allowed.Order(StringComparer.Ordinal).Select(name => JsonValue.Create(name)).ToArray();
+        if (choices.Length == 0)
+            return false;
+
+        action["enum"] = new JsonArray(choices);
+        return true;
     }
 
     private static void MakeStrict(JsonNode? node)

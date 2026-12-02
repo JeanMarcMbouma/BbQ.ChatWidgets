@@ -54,7 +54,9 @@ export class WidgetEventManager {
    * Attach event listeners to widgets in a container
    */
   attachHandlers(container: Element): void {
-    attachReporting(container, (action, payload) => { void this.actionHandler.handle(action, payload); });
+    attachReporting(container, (action, payload) => {
+      void this.actionHandler.handle(action, payload);
+    });
     this.attachButtonHandlers(container);
     this.attachInputHandlers(container);
     this.attachTextAreaHandlers(container);

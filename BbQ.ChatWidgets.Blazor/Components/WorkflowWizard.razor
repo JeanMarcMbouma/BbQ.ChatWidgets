@@ -1,0 +1,151 @@
+@using BbQ.ChatWidgets.Workflows
+
+@if (WizardRenderer?.Invoke(CreateContext()) is { } wizard)
+{
+    @wizard
+}
+else
+{
+    @DefaultWizard
+}
+@if (inputError is { } error)
+{
+    <p class="wizard-error" role="alert">@error</p>
+}
+
+@code {
+    [Parameter, EditorRequired] public WorkflowStepState Step { get; set; } = default!;
+    [Parameter] public bool Busy { get; set; }
+    [Parameter] public EventCallback<(string Action, object? Payload)> OnAction { get; set; }
+
+    /// <summary>Replaces the default step body inside the wizard. Return no fragment to use its normal text.</summary>
+    [Parameter] public Func<WorkflowStepState, RenderFragment?>? StepRenderer { get; set; }
+
+    /// <summary>Replaces the whole wizard. Return no fragment to use the default.</summary>
+    [Parameter] public Func<WorkflowWizardRenderContext, RenderFragment?>? WizardRenderer { get; set; }
+
+    private WorkflowStepState? renderedStep;
+    private WorkflowStepChoice? Selected;
+    private string answer = "";
+    private string? inputError;
+    private bool sending;
+    private bool IsBusy => Busy || sending;
+
+    private RenderFragment DefaultWizard => @<section class="workflow-wizard" aria-label="@Step.Title">
+    <header class="wizard-header">
+        <h2>@Step.Title</h2>
+        <span class="wizard-status" role="status">@(Step.Choices.Count > 0 ? $"Step {Step.StepNumber}" : Step.StepNumber > 0 ? "Complete" : "Unavailable")</span>
+    </header>
+    @if (StepRenderer?.Invoke(Step) is { } body)
+    {
+        @body
+    }
+    else
+    {
+        <p>@Step.Content</p>
+    }
+    @if (!string.IsNullOrWhiteSpace(Step.Hint))
+    {
+        <p class="wizard-hint">@Step.Hint</p>
+    }
+    @if (Step.Error is { } error)
+    {
+        <p class="wizard-error" role="alert">@error</p>
+    }
+
+    @if (Step.Choices.Count > 0 && Step.Choices.All(choice => choice.InputLabel is null))
+    {
+        <div class="wizard-actions">
+            @foreach (var choice in Step.Choices)
+            {
+                <button type="button" disabled="@IsBusy" @onclick="() => SendChoiceAsync(choice.Action)">@choice.Label</button>
+            }
+        </div>
+    }
+    else if (Step.Choices.Count > 0)
+    {
+        <form @onsubmit="Submit" @onsubmit:preventDefault>
+            <fieldset disabled="@IsBusy">
+                @if (Step.Choices.Count > 1)
+                {
+                    <legend>Choose an option</legend>
+                    @foreach (var choice in Step.Choices)
+                    {
+                            <label class="wizard-choice">
+                            <input type="radio" name="@($"workflow-choice-{Step.Id}")" checked="@(Selected == choice)" @onchange="() => Select(choice)" />
+                            @choice.Label
+                        </label>
+                    }
+                }
+                @if (Selected?.InputLabel is { } inputLabel)
+                {
+                    <label class="wizard-answer">
+                        @inputLabel
+                        <input type="text" name="answer" required @bind="answer" @bind:event="oninput" />
+                    </label>
+                }
+                <button type="submit" disabled="@(Selected is null)">@(Selected?.Label ?? "Continue")</button>
+            </fieldset>
+        </form>
+    }
+</section>;
+
+    protected override void OnParametersSet()
+    {
+        if (ReferenceEquals(Step, renderedStep)) return;
+        renderedStep = Step;
+        Selected = Step.Choices.Count == 1 ? Step.Choices[0] : null;
+        answer = "";
+        inputError = null;
+    }
+
+    private void Select(WorkflowStepChoice choice)
+    {
+        Selected = choice;
+        answer = "";
+        inputError = null;
+    }
+
+    private Task Submit() =>
+        Selected is { } choice ? SendChoiceAsync(choice.Action, answer) : Task.CompletedTask;
+
+    private WorkflowWizardRenderContext CreateContext()
+    {
+        var step = Step;
+        return new(step, IsBusy, DefaultWizard,
+            (action, value) => ReferenceEquals(step, Step) ? SendChoiceAsync(action, value) : Task.CompletedTask);
+    }
+
+    private async Task SendChoiceAsync(string action, string? value = null)
+    {
+        if (IsBusy) return;
+
+        var choice = Step.Choices.FirstOrDefault(item => item.Action == action);
+        if (choice is null || (choice.InputLabel is not null && string.IsNullOrWhiteSpace(value)))
+        {
+            inputError = choice is null ? "Choose an option from the current step." : "Enter a value to continue.";
+            await InvokeAsync(StateHasChanged);
+            return;
+        }
+
+        inputError = null;
+        sending = true;
+        await InvokeAsync(StateHasChanged);
+        try
+        {
+            var payload = new Dictionary<string, object?>();
+            if (choice.InputLabel is not null)
+                payload["answer"] = value;
+            await OnAction.InvokeAsync((action, payload));
+        }
+        catch
+        {
+            inputError = "The action could not be sent. Try again.";
+        }
+        finally
+        {
+            sending = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+}

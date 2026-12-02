@@ -39,6 +39,15 @@
       <div class="error-message">{{ chatService.error() }}</div>
     }
 
+    <button type="button" class="send-button" (click)="startOrderCancellationReview()" [disabled]="chatService.isLoading()">
+      Order cancellation and refund review
+    </button>
+    <button type="button" class="send-button" (click)="startDamagedShipmentReview()" [disabled]="chatService.isLoading()">
+      Damaged shipment review
+    </button>
+    @for (step of chatService.workflows(); track step.id) {
+      <app-workflow-wizard [step]="step" [onAction]="handleWorkflowAction" [rendererOptions]="workflowRenderers" />
+    }
     <div class="input-area">
       <label><input type="checkbox" [checked]="requireWidgets()" (change)="requireWidgets.set($any($event.target).checked)" /> Include a widget</label>
       <input

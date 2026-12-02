@@ -1,3 +1,4 @@
+import { mergeWorkflowSteps, submitWorkflowChoice, type WorkflowStepState } from '@bbq-chat/widgets';
 import { Injectable, signal } from '@angular/core';
 import { ChatMessage } from '../models/chat.models';
 
@@ -10,6 +11,9 @@ export class StreamingChatService {
   private _isStreaming = signal<boolean>(false);
   private _error = signal<string | null>(null);
   private _threadId = signal<string | null>(null);
+
+  private _workflows = signal<WorkflowStepState[]>([]);
+  readonly workflows = this._workflows.asReadonly();
 
   readonly messages = this._messages.asReadonly();
   readonly isStreaming = this._isStreaming.asReadonly();
@@ -83,6 +87,14 @@ export class StreamingChatService {
                 receivedThreadId = true;
               }
 
+              if (parsed.workflows?.length) {
+                this._workflows.update(current => mergeWorkflowSteps(current, parsed.workflows));
+                if (!parsed.content && !parsed.widgets?.length) {
+                  this._messages.update(messages => messages.filter(message => message.id !== assistantMessageId));
+                  continue;
+                }
+              }
+
               if (typeof parsed.content === 'string' || Array.isArray(parsed.widgets)) {
                 // Note: Streaming returns delta and each delta has the current text
                 // So we use parsed.content directly, not accumulated
@@ -128,11 +140,27 @@ export class StreamingChatService {
     }
   }
 
+  async sendWorkflowChoice(action: string, payload: Record<string, string>): Promise<void> {
+    const threadId = this._threadId();
+    if (!threadId || this.activeRequest) return;
+    const request = new AbortController();
+    this.activeRequest = request;
+    try {
+      const turn = await submitWorkflowChoice(threadId, action, payload, request.signal);
+      if (this.activeRequest === request && turn.workflows?.length) {
+        this._workflows.update(current => mergeWorkflowSteps(current, turn.workflows!));
+      }
+    } finally {
+      if (this.activeRequest === request) this.activeRequest = null;
+    }
+  }
+
   clearMessages(): void {
     this.activeRequest?.abort();
     this.activeRequest = null;
     this._isStreaming.set(false);
     this._messages.set([]);
+    this._workflows.set([]);
     this._threadId.set(null);
     this._error.set(null);
   }

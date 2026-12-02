@@ -38,7 +38,7 @@ describe('WidgetManager integration', () => {
     const calls: string[] = [];
     const manager = new WidgetManager({
       lifecycle: {
-        mount: id => calls.push(`mount:${id}`),
+        mount: (id) => calls.push(`mount:${id}`),
         update: (id, element, widget) => {
           calls.push(`update:${id}`);
           if (widget instanceof ProgressBarWidget) {
@@ -46,13 +46,15 @@ describe('WidgetManager integration', () => {
             return true;
           }
         },
-        unmount: id => calls.push(`unmount:${id}`),
+        unmount: (id) => calls.push(`unmount:${id}`),
       },
     });
 
     manager.updateWidget('form-field', new InputWidget('Name', 'name'));
     manager.updateWidget('progress', new ProgressBarWidget('Upload', 'progress', 10, 100));
-    const input = document.querySelector('[data-widget-instance-id="form-field"] input') as HTMLInputElement;
+    const input = document.querySelector(
+      '[data-widget-instance-id="form-field"] input'
+    ) as HTMLInputElement;
     const progress = document.querySelector('[data-widget-instance-id="progress"]') as Element;
     input.value = 'unsent text';
     input.focus();
@@ -69,6 +71,11 @@ describe('WidgetManager integration', () => {
 
     manager.unmountWidget('progress');
     expect(document.querySelector('[data-widget-instance-id="progress"]')).toBeNull();
-    expect(calls).toEqual(['mount:form-field', 'mount:progress', 'update:progress', 'unmount:progress']);
+    expect(calls).toEqual([
+      'mount:form-field',
+      'mount:progress',
+      'update:progress',
+      'unmount:progress',
+    ]);
   });
 });

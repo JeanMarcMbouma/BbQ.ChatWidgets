@@ -25,7 +25,7 @@ namespace BbQ.ChatWidgets.Models;
 /// </remarks>
 public static class Serialization
 {
-    private static IWidgetRegistry registry = new WidgetRegistry();
+    private static JsonSerializerOptions current = CreateSharedOptions(new WidgetRegistry(), null);
 
     /// <summary>
     /// Sets the custom widget registry for custom widget deserialization support.
@@ -34,17 +34,21 @@ public static class Serialization
     /// This is set automatically when AddCustomWidgetSupport is called in dependency injection.
     /// The registry allows deserializing custom widget types defined outside the library.
     /// </remarks>
-    public static void SetCustomWidgetRegistry(IWidgetRegistry registry)
-    {
-        Serialization.registry = registry;
-    }
+    public static void SetCustomWidgetRegistry(IWidgetRegistry registry) =>
+        SetCustomWidgetRegistry(registry, null);
+
+    /// <summary>Sets the registry and optional source-generated contracts for custom widgets.</summary>
+    /// <param name="registry">The registry used to resolve widget discriminators.</param>
+    /// <param name="customResolver">A resolver supplying contracts for application-defined types.</param>
+    public static void SetCustomWidgetRegistry(IWidgetRegistry registry, IJsonTypeInfoResolver? customResolver) =>
+        Volatile.Write(ref current, CreateSharedOptions(registry, customResolver));
 
     /// <summary>
     /// Gets the default JSON serializer options used by BbQ ChatWidgets.
     /// </summary>
     /// <remarks>
-    /// This option instance should be used for all JSON serialization/deserialization
-    /// within the library to ensure consistency. It uses:
+    /// Each call returns a mutable options instance with consistent settings
+    /// for callers. It uses:
     /// - camelCase for property names (e.g., "message" instead of "Message")
     /// - Non-indented output for efficiency
     /// - Support for polymorphic type serialization
@@ -56,23 +60,40 @@ public static class Serialization
     /// used in action handlers. This improves interoperability with JavaScript clients and external APIs
     /// that may send numbers as strings, but makes numeric validation more permissive throughout.
     /// </remarks>
-    public static JsonSerializerOptions Default
+    public static JsonSerializerOptions Default => new(Current);
+
+    internal static JsonSerializerOptions Current => Volatile.Read(ref current);
+
+    internal static JsonTypeInfo<T> GetContract<T>() => (JsonTypeInfo<T>)Current.GetTypeInfo(typeof(T));
+
+    /// <summary>Creates configurable JSON options for the given widget registry.</summary>
+    /// <param name="registry">The registry used to resolve widget discriminators.</param>
+    /// <param name="customResolver">A resolver supplying contracts for application-defined types.</param>
+    /// <returns>A mutable options instance.</returns>
+    public static JsonSerializerOptions CreateOptions(IWidgetRegistry registry, IJsonTypeInfoResolver? customResolver = null)
     {
-        get
+        ArgumentNullException.ThrowIfNull(registry);
+
+        IJsonTypeInfoResolver resolver = WidgetJsonContext.Default;
+        if (customResolver is not null)
+            resolver = JsonTypeInfoResolver.Combine(customResolver, resolver);
+        if (JsonSerializer.IsReflectionEnabledByDefault)
+            resolver = JsonTypeInfoResolver.Combine(resolver, new DefaultJsonTypeInfoResolver());
+
+        var options = new JsonSerializerOptions
         {
-            // Create new options each time to ensure current registry is used
-            var options = new JsonSerializerOptions
-            {
-                PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-                WriteIndented = false,
-                TypeInfoResolver = new DefaultJsonTypeInfoResolver(),
-                NumberHandling = JsonNumberHandling.AllowReadingFromString
-            };
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+            NumberHandling = JsonNumberHandling.AllowReadingFromString,
+            TypeInfoResolver = resolver
+        };
+        options.Converters.Add(new ChatWidgetConverter(registry));
+        return options;
+    }
 
-            // Add custom converter for ChatWidget that handles both built-in and custom widgets
-            options.Converters.Add(new ChatWidgetConverter(registry));
-
-            return options;
-        }
+    private static JsonSerializerOptions CreateSharedOptions(IWidgetRegistry registry, IJsonTypeInfoResolver? customResolver)
+    {
+        var options = CreateOptions(registry, customResolver);
+        options.MakeReadOnly();
+        return options;
     }
 }

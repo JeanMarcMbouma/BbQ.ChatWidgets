@@ -55,7 +55,7 @@ public sealed class WidgetStreamEventFactory
             return new(WidgetTransitionOutcome.NoChange, null, current);
 
         var next = new WidgetRevisionedState(current.InstanceId, checked(current.Revision + 1), nextCompleteState);
-        var payload = JsonSerializer.SerializeToElement(operations, Serialization.Default);
+        var payload = JsonSerializer.SerializeToElement(operations, WidgetJsonContext.Default.IReadOnlyListWidgetJsonPatchOperation);
         var patchEvent = Create(
             streamId,
             current.InstanceId,
@@ -91,7 +91,7 @@ public sealed class WidgetStreamEventFactory
             current.Revision,
             checked(current.Revision + 1),
             WidgetStreamEventKind.Remove,
-            JsonSerializer.SerializeToElement(new { }),
+            WidgetJsonContext.EmptyObject,
             eventId,
             occurredAtUtc);
         return new(WidgetTransitionOutcome.Applied, removeEvent, null);
@@ -104,12 +104,9 @@ public sealed class WidgetStreamEventFactory
         string? eventId,
         DateTimeOffset? occurredAtUtc)
     {
-        var payload = JsonSerializer.SerializeToElement(new
-        {
-            reason = "revision_mismatch",
-            expectedRevision = current.Revision,
-            receivedBaseRevision
-        });
+        var payload = JsonSerializer.SerializeToElement(
+            new WidgetRevisionMismatchPayload("revision_mismatch", current.Revision, receivedBaseRevision),
+            WidgetJsonContext.Default.WidgetRevisionMismatchPayload);
         var resyncEvent = Create(
             streamId,
             current.InstanceId,

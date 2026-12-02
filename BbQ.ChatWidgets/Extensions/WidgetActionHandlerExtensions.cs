@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Text.Json.Serialization.Metadata;
 using BbQ.ChatWidgets.Abstractions;
 using BbQ.ChatWidgets.Options;
 using BbQ.ChatWidgets.Services;
@@ -37,18 +39,19 @@ public static partial class WidgetActionHandlerExtensions
         public void RegisterHandler<TAction, TPayload, THandler>(
             IWidgetActionHandlerResolver resolver)
             where TAction : IWidgetAction<TPayload>, new()
+            where THandler : IActionWidgetActionHandler<TAction, TPayload> =>
+            registry.RegisterHandler<TAction, TPayload, THandler>(resolver, null);
+
+        /// <summary>Registers a typed handler with an optional generated JSON payload contract.</summary>
+        public void RegisterHandler<TAction, TPayload, THandler>(
+            IWidgetActionHandlerResolver resolver,
+            JsonTypeInfo<TPayload>? payloadContract)
+            where TAction : IWidgetAction<TPayload>, new()
             where THandler : IActionWidgetActionHandler<TAction, TPayload>
         {
-            var action = new TAction();
-            var metadata = new WidgetActionMetadata(
-                action.Name,
-                action.Description,
-                action.PayloadSchema,
-                typeof(TPayload)
-            );
-
+            var metadata = WidgetActionMetadata.Create<TAction, TPayload>(payloadContract);
             registry.RegisterAction(metadata);
-            resolver.RegisterHandler(action.Name, typeof(THandler));
+            resolver.RegisterHandler(metadata.Name, typeof(THandler));
         }
     }
 
@@ -77,22 +80,25 @@ public static partial class WidgetActionHandlerExtensions
         /// <returns>
         /// The same <see cref="IServiceCollection"/> instance, enabling fluent configuration.
         /// </returns>
-        public IServiceCollection AddWidgetActionHandler<TAction, TPayload, THandler>(ServiceLifetime lifetime = ServiceLifetime.Scoped)
+        public IServiceCollection AddWidgetActionHandler<TAction, TPayload, [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] THandler>(
+            ServiceLifetime lifetime = ServiceLifetime.Scoped)
+            where TAction : IWidgetAction<TPayload>, new()
+            where THandler : IActionWidgetActionHandler<TAction, TPayload> =>
+            services.AddWidgetActionHandler<TAction, TPayload, THandler>(lifetime, null);
+
+        /// <summary>Registers a typed handler with its generated JSON payload contract.</summary>
+        public IServiceCollection AddWidgetActionHandler<TAction, TPayload, [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] THandler>(
+            ServiceLifetime lifetime,
+            JsonTypeInfo<TPayload>? payloadContract)
             where TAction : IWidgetAction<TPayload>, new()
             where THandler : IActionWidgetActionHandler<TAction, TPayload>
         {
             services.Add(new ServiceDescriptor(typeof(THandler), typeof(THandler), lifetime));
             services.Configure<ActionHandlerOptions>(options => options.Handlers.Add((s, registry) =>
             {
-                var action = new TAction();
-                var metadata = new WidgetActionMetadata(
-                    action.Name,
-                    action.Description,
-                    action.PayloadSchema,
-                    typeof(TPayload)
-                );
+                var metadata = WidgetActionMetadata.Create<TAction, TPayload>(payloadContract);
                 registry.RegisterAction(metadata);
-                return new ActionRegistrationMetadata(action.Name, typeof(THandler));
+                return new ActionRegistrationMetadata(metadata.Name, typeof(THandler));
             }
             ));
             return services;

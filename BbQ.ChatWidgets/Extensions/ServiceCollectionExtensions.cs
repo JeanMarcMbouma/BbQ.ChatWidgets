@@ -122,7 +122,7 @@ public static class ServiceCollectionExtensions
 
             // Apply explicit configurator (kept for backward compatibility)
             options.WidgetRegistryConfigurator?.Invoke(registry);
-            Serialization.SetCustomWidgetRegistry(registry);
+            Serialization.SetCustomWidgetRegistry(registry, options.WidgetJsonTypeInfoResolver);
             return registry;
         });
 
@@ -262,12 +262,12 @@ public static class ServiceCollectionExtensions
             catch (JsonException) when (!context.Response.HasStarted)
             {
                 context.Response.StatusCode = StatusCodes.Status400BadRequest;
-                await WriteJsonResponse(context, new { error = "Request body must contain valid JSON." });
+                await WriteJsonResponse(context, new ChatEndpointError("Request body must contain valid JSON."));
             }
             catch (BadHttpRequestException ex) when (!context.Response.HasStarted)
             {
                 context.Response.StatusCode = ex.StatusCode;
-                await WriteJsonResponse(context, new { error = ex.Message });
+                await WriteJsonResponse(context, new ChatEndpointError(ex.Message));
             }
         });
 
@@ -283,8 +283,8 @@ public static class ServiceCollectionExtensions
 
             // Reset stream position for multiple deserializations
             var metadata = await DeserializeRequest<Dictionary<string, object>>(context) ?? [];
-            var serialization = JsonSerializer.Serialize(metadata, Serialization.Default);
-            var payload = JsonSerializer.Deserialize<UserMessageDto>(serialization, Serialization.Default)
+            var serialization = JsonSerializer.Serialize(metadata, Serialization.Current);
+            var payload = JsonSerializer.Deserialize<UserMessageDto>(serialization, Serialization.Current)
                 ?? throw new InvalidOperationException("Failed to deserialize request payload.");
 
             payload = NormalizeAndValidateUserMessageDto(payload, options);
@@ -368,7 +368,7 @@ public static class ServiceCollectionExtensions
 
             await foreach (var turn in service.StreamResponseAsync(dto.Message, dto.ThreadId, dto.Persona, ct, dto.RequireWidgets))
             {
-                var json = JsonSerializer.Serialize(turn, turn.GetType(), Serialization.Default);
+                var json = JsonSerializer.Serialize(turn, Serialization.Current.GetTypeInfo(turn.GetType()));
                 await context.Response.WriteAsync($"data: {json}\n\n");
                 await context.Response.Body.FlushAsync(ct);
             }
@@ -424,14 +424,16 @@ public static class ServiceCollectionExtensions
     /// </remarks>
     private static async Task HandleActionRequest(HttpContext context)
     {
-        var dto = await DeserializeRequest<WidgetActionDto>(context);
+        var dto = await DeserializeRequest<WidgetActionRequest>(context);
+        if (dto.Payload.ValueKind is not (JsonValueKind.Object or JsonValueKind.Null or JsonValueKind.Undefined))
+            throw new JsonException("Action payload must be a JSON object.");
         var ct = context.RequestAborted;
 
         if (string.IsNullOrWhiteSpace(dto.Action))
             throw new BadHttpRequestException("Action cannot be empty.", StatusCodes.Status400BadRequest);
 
         var service = context.RequestServices.GetRequiredService<ChatWidgetService>();
-        var turn = await service.HandleActionAsync(dto.Action, dto.Payload ?? [], dto.ThreadId, context.RequestServices, ct);
+        var turn = await service.HandleJsonActionAsync(dto.Action, dto.Payload, dto.ThreadId, context.RequestServices, ct);
         await WriteJsonResponse(context, turn);
     }
 
@@ -481,7 +483,7 @@ public static class ServiceCollectionExtensions
         var transcription = await speechClient.GetTextAsync(audioStream, cancellationToken: context.RequestAborted);
 #pragma warning restore MEAI001
 
-        await WriteJsonResponse(context, new { transcript = transcription.Text });
+        await WriteJsonResponse(context, new ChatVoiceTranscript(transcription.Text));
     }
 
     private static async Task HandleWidgetStreamSubscribe(HttpContext context, string prefix)
@@ -526,8 +528,8 @@ public static class ServiceCollectionExtensions
         }
 
         // Accept arbitrary JSON message and forward
-        var obj = JsonSerializer.Deserialize<object>(body, Serialization.Default);
-        await svc.PublishAsync(streamId, obj ?? new { }, validation);
+        var obj = JsonSerializer.Deserialize(body, Serialization.GetContract<object>());
+        await svc.PublishAsync(streamId, obj ?? WidgetJsonContext.EmptyObject, validation);
 
         context.Response.StatusCode = 202;
         await context.Response.WriteAsync("Published");
@@ -545,7 +547,7 @@ public static class ServiceCollectionExtensions
     private static async Task<T> DeserializeRequest<T>(HttpContext context)
     {
         var body = await ReadRequestBodyAsync(context);
-        return JsonSerializer.Deserialize<T>(body, Serialization.Default)
+        return JsonSerializer.Deserialize(body, Serialization.GetContract<T>())
             ?? throw new BadHttpRequestException("Request body cannot be null.", StatusCodes.Status400BadRequest);
     }
 
@@ -604,7 +606,7 @@ public static class ServiceCollectionExtensions
     private static async Task WriteJsonResponse(HttpContext context, object data)
     {
         context.Response.ContentType = "application/json";
-        var json = JsonSerializer.Serialize(data, Serialization.Default);
+        var json = JsonSerializer.Serialize(data, Serialization.GetContract<object>());
         await context.Response.WriteAsync(json);
     }
 }

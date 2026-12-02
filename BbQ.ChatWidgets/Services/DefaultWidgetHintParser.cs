@@ -94,7 +94,7 @@ public sealed class DefaultWidgetHintParser : IWidgetHintParser, IWidgetHintSani
 
         try
         {
-            widget = JsonSerializer.Deserialize<ChatWidget>(jsonContent, Serialization.Default);
+            widget = JsonSerializer.Deserialize(jsonContent, Serialization.GetContract<ChatWidget>());
             return widget != null;
         }
         catch (JsonException)

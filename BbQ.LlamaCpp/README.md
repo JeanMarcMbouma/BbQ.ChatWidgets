@@ -38,6 +38,8 @@ Artifacts are selected by runtime identifier/backend and must have a pinned vers
 
 See `Sample/BbQ.ChatWidgets.Sample.LlamaCpp` in the repository. Run it with `dotnet run --project Sample/BbQ.ChatWidgets.Sample.LlamaCpp -- path/to/deployment-manifest.json`. The sample provisions and starts the server, then requires a successful Schema First `emit_widgets` tool call before reporting success. The recommended CPU profile is Qwen2.5-1.5B-Instruct Q4_K_M (about 1.1 GB on disk and typically 1.5–2.5 GB free RAM). Ordinary CI does not reference or exercise llama.cpp; local verification is intentionally opt-in.
 
+To try an interactive workflow against the local server, use the [order cancellation and refund review sample](../docs_src/guides/DECISION_WORKFLOWS.md#try-order-cancellation-and-refund-review).
+
 ## Live demo integration checks
 
 The React and Angular demo servers accept `OpenAI:Endpoint` for an OpenAI-compatible local server. Include `/v1` in the endpoint. With llama-server running on loopback, configure these environment variables in PowerShell:

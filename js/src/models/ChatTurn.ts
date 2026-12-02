@@ -43,6 +43,11 @@ export interface ChatTurn {
    * The conversation thread ID this turn belongs to
    */
   threadId?: string;
+
+  /** Server-owned wizard steps to update outside the message history. */
+  workflows?: WorkflowStepState[] | null;
 }
 
 import { ChatWidget } from './ChatWidget';
+
+import type { WorkflowStepState } from './WorkflowStepState';

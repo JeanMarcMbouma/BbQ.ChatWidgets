@@ -4,14 +4,38 @@ All notable changes to BbQ.ChatWidgets will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and package versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.2.2] - Unreleased
+## [Unreleased]
+
+## [1.3.0] - 2026-12-02
+
+### Added
+
+- Decision workflows can be authored by the host or generated during chat. The server validates each graph, owns step state, and evaluates submitted inputs before advancing through conditional routes and approval gates.
+- Render workflow progress in a wizard in regular and streaming chat. Custom renderers can replace a single step or the whole wizard in JavaScript and Blazor. Both use the same choice submission and validation path as the built-in wizard.
+- React, Angular, and Blazor samples demonstrate an order cancellation and refund review and a host-authored damaged shipment review with replacement, credit, partial refund, and supervisor approval paths. The [workflow guide](docs_src/guides/DECISION_WORKFLOWS.md) covers local llama.cpp and hosted model configuration.
+- Built-in widget and chat contracts use source-generated JSON metadata. Hosts can supply their own metadata for custom widgets and typed action payloads to reduce allocations and support Native AOT serialization paths.
+
+### Changed
+
+- Model-generated workflows now surface as step snapshots in `ChatTurn.workflows`. Custom chat clients can render a single wizard outside the transcript and replace each snapshot by its stable ID as the workflow advances.
+- Confirmation choices share one set of controls, and the wizard only asks for input required by the selected choice.
+- The Blazor sample loads the wizard's scoped styles, including the refund breakdown and completion receipt.
+- The damaged shipment demo uses a typed action handler on the standard chat action endpoint for launch and every wizard choice.
+- The Angular and React packages require `@bbq-chat/widgets` 1.3.0 or later within the 1.x release line. Update the core package with either framework integration.
+- .NET builds treat warnings as errors, and the JavaScript source follows the repository's Prettier formatting.
+
+### Fixed
+
+- Workflow generation gives local and hosted models a stricter graph schema and targeted repair feedback. `start_workflow` is reserved for workflow definitions, and normal widgets are constrained to registered actions.
+
+## [1.2.2] - 2026-11-23
 
 - Save portable display modes, card placements, tile IDs and card variants. Existing definitions continue to use their automatic grid.
 - Author and preview layouts in Angular, including paged grids and optional registered tile renderers. React and Blazor can open and switch modes in saved layouts.
 - Plot categorical columns with shared axes and bind chart colors to series or category identity.
 - The reporting sample demonstrates two modes, reusable KPI and trend tiles, a local chart switch, and a paged grid.
 
-## [1.2.1] - Unreleased
+## [1.2.1] - 2026-11-23
 
 ### Added
 
@@ -26,11 +50,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Each NuGet package includes a package-specific README for ASP.NET Core, Blazor, or the local llama.cpp integration.
 - The Angular and React packages require `@bbq-chat/widgets` 1.2.1 or later within the 1.x release line.
 
-### Release preparation
-
-- The NuGet and npm packages are aligned at 1.2.1. The existing workflows use `v1.2.1` for NuGet and `npm-v1.2.1` for npm.
-
-## [1.2.0] - Unreleased
+## [1.2.0] - 2026-11-21
 
 ### Added
 
@@ -47,12 +67,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - The Angular and React packages require `@bbq-chat/widgets` 1.2.0 or later within the 1.x release line. Update the core package with either framework integration.
 - Updated JavaScript build and test dependencies and bounded CI artifact retention.
 
-### Release preparation
-
-- Align all NuGet and npm packages at 1.2.0. After the .NET and npm validation workflows pass on the merged commit, tag that commit with `v1.2.0` for NuGet and `npm-v1.2.0` for npm.
 - See the [reporting integration guide](docs_src/widgets/REPORTING.md) for setup and custom action examples.
 
-## [1.1.2] - Unreleased
+## [1.1.2] - 2026-10-14
 
 ### Changed
 
@@ -60,6 +77,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Keep playground colors, inputs, buttons, and spacing consistent across saved light, dark, and corporate themes.
 - Expose widget generation outcomes and the widget requirement option in live Blazor examples; consume streaming responses as they arrive.
 - Support configurable OpenAI-compatible endpoints and local structured responses in the Blazor sample.
+- This release updated the NuGet packages. The npm packages remained at 1.1.1.
 
 ### Fixed
 
@@ -67,12 +85,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Associate input labels with unique control IDs and render chat text safely.
 - Load shared landing styles in development and published output, and initialize theme interop after interactive rendering.
 
-### Release preparation
-
-- Align `BbQ.ChatWidgets`, `BbQ.ChatWidgets.Blazor`, and `BbQ.LlamaCpp` at 1.1.2 for the existing NuGet release workflow. npm packages remain at 1.1.1.
-- After merge and successful checks, the `v1.1.2` tag triggers the existing .NET publishing workflow. This preparation does not publish packages.
-
-## [1.1.0] - Unreleased
+## [1.1.0] - 2026-10-12
 
 ### Added
 
@@ -107,10 +120,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Make installed npm tarball verification portable to Windows.
 - Build the optional llama.cpp integration explicitly before packaging it in the NuGet release workflow.
 
-### Release preparation
+### Validation
 
-- Align NuGet packages (`BbQ.ChatWidgets`, `BbQ.ChatWidgets.Blazor`, `BbQ.LlamaCpp`) and npm packages (`@bbq-chat/widgets`, `@bbq-chat/widgets-angular`) at 1.1.0.
-- Local live-model validation passed all five checks through both demo APIs using Qwen2.5-1.5B-Instruct Q4_K_M and llama.cpp b11429. This is an integration smoke test, not a model quality benchmark.
+- Local live-model integration validation passed all five checks through both demo APIs using Qwen2.5-1.5B-Instruct Q4_K_M and llama.cpp b11429.
 - Demo builds retain bundle-size warnings; JavaScript lint retains non-blocking warnings.
 
 ## [1.0.0] - 2024-01-01
@@ -172,4 +184,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **npm**: `@bbq-chat/widgets` 1.0.0
 - **npm**: `@bbq-chat/widgets-angular` 1.0.0
 
+[Unreleased]: https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/compare/v1.2.2...v1.3.0
+[1.2.2]: https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/compare/v1.2.1...v1.2.2
+[1.2.1]: https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/compare/v1.2.0...v1.2.1
+[1.2.0]: https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/compare/v1.1.2...v1.2.0
+[1.1.2]: https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/compare/v1.1.1...v1.1.2
+[1.1.0]: https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/compare/v1.0.4...v1.1.0
 [1.0.0]: https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/releases/tag/v1.0.0

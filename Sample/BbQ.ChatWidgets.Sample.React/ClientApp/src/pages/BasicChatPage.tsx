@@ -1,8 +1,16 @@
+import { mergeWorkflowSteps, type WorkflowStepState } from '@bbq-chat/widgets';
+import { damagedShipmentRenderers } from './damagedShipmentRenderers';
+import { WorkflowWizard } from '../components/WorkflowWizard';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { ChatMessage } from '../types';
 import { WidgetRenderer } from '../components/WidgetRenderer';
 import { WidgetGenerationNotice } from '../components/WidgetGenerationNotice';
 import '../styles/BasicChat.css';
+
+const damagedShipmentAction = 'review_damaged_shipment';
+
+const orderCancellationPrompt =
+  'Show this fictional order review as one workflow widget. Use the following demo graph exactly, including the null input labels on both opening buttons and all four steps. {"type":"workflow","steps":[{"content":"Order DEMO-1042 has not shipped and qualifies for a £48.00 refund.","choices":[{"label":"Keep order","next":1,"inputLabel":null},{"label":"Review refund","next":2,"inputLabel":null}],"hint":null},{"content":"Order kept. The demo review is complete.","choices":[],"hint":null},{"content":"Review the £48.00 refund and enter a cancellation reason.","choices":[{"label":"Confirm demo cancellation","next":3,"inputLabel":"Cancellation reason"}],"hint":null},{"content":"Demo cancellation and refund reviewed.","choices":[],"hint":null}],"label":"Order cancellation and refund review","action":"start_workflow"}';
 
 interface BasicChatPageProps {
   onBack: () => void;
@@ -10,6 +18,7 @@ interface BasicChatPageProps {
 
 export function BasicChatPage({ onBack }: BasicChatPageProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [workflows, setWorkflows] = useState<WorkflowStepState[]>([]);
   const [input, setInput] = useState('');
   const [persona, setPersona] = useState('');
   const [requireWidgets, setRequireWidgets] = useState(true);
@@ -26,32 +35,16 @@ export function BasicChatPage({ onBack }: BasicChatPageProps) {
     scrollToBottom();
   }, [messages, scrollToBottom]);
 
-  const handleSendMessage = async (text: string) => {
-    if (!text.trim()) return;
-
-    // Add user message
-    const userMessage: ChatMessage = {
-      id: Date.now().toString(),
-      role: 'user',
-      content: text,
-      timestamp: new Date()
-    };
-
-    setMessages(prev => [...prev, userMessage]);
-    setInput('');
+  async function requestTurn(endpoint: string, body: Record<string, unknown>) {
+    const isAction = endpoint.endsWith('/action');
     setIsLoading(true);
     setError(null);
 
     try {
-      const response = await fetch('/api/chat/message', {
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: text,
-          requireWidgets,
-          threadId: threadId,
-          persona: persona.trim() ? persona : null
-        })
+        body: JSON.stringify(body)
       });
 
       if (!response.ok) {
@@ -59,29 +52,64 @@ export function BasicChatPage({ onBack }: BasicChatPageProps) {
       }
 
       const data = await response.json();
-
-      // Create new thread if first message
-      if (!threadId && data.threadId) {
+      if (data.threadId) {
         setThreadId(data.threadId);
       }
 
+      if (data.workflows?.length) {
+        setWorkflows(current => mergeWorkflowSteps(current, data.workflows));
+        if (isAction || (!data.content && !data.widgets?.length)) return;
+      }
+
       const assistantMessage: ChatMessage = {
-        id: (Date.now() + 1).toString(),
+        id: crypto.randomUUID(),
         role: 'assistant',
         content: data.content,
         widgets: data.widgets,
         widgetGeneration: data.widgetGeneration,
         timestamp: new Date()
       };
-
       setMessages(prev => [...prev, assistantMessage]);
     } catch (err) {
-      const errorMsg = err instanceof Error ? err.message : 'Unknown error';
-      setError(`Failed to get response: ${errorMsg}`);
+      const message = err instanceof Error ? err.message : 'Unknown error';
+      setError(`Failed to ${isAction ? 'send action' : 'get response'}: ${message}`);
     } finally {
       setIsLoading(false);
     }
-  };
+  }
+
+  function handleSendMessage(text: string, includeWidget = requireWidgets, displayText = text) {
+    if (!text.trim() || isLoading) return;
+
+    const userMessage: ChatMessage = {
+      id: crypto.randomUUID(),
+      role: 'user',
+      content: displayText,
+      timestamp: new Date()
+    };
+    setMessages(prev => [...prev, userMessage]);
+    setInput('');
+    return requestTurn('/api/chat/message', {
+      message: text,
+      requireWidgets: includeWidget,
+      threadId,
+      persona: persona.trim() || null
+    });
+  }
+
+  function handleWidgetAction(action: string, payload: unknown) {
+    const isSample = action.startsWith('sample.damage/');
+    if (isSample || action.startsWith('bbq.workflow/')) {
+      if (threadId && !isLoading) {
+        const choicePayload = typeof payload === 'object' && payload !== null ? payload : {};
+        return requestTurn('/api/chat/action', isSample
+          ? { action: damagedShipmentAction, payload: { ...choicePayload, choice: action }, threadId }
+          : { action, payload, threadId });
+      }
+      return;
+    }
+    console.log(`Widget action: ${action}`, payload);
+  }
 
   return (
     <div className="page basic-chat-page">
@@ -110,9 +138,7 @@ export function BasicChatPage({ onBack }: BasicChatPageProps) {
                 {msg.widgets && msg.widgets.length > 0 && (
                   <WidgetRenderer 
                     widgets={msg.widgets}
-                    onWidgetAction={(actionName, payload) => {
-                      console.log(`Widget action: ${actionName}`, payload);
-                    }}
+                    onWidgetAction={handleWidgetAction}
                   />
                 )}
               </div>
@@ -130,6 +156,17 @@ export function BasicChatPage({ onBack }: BasicChatPageProps) {
 
         {error && <div className="error-message">{error}</div>}
 
+        <button type="button" className="send-button" disabled={isLoading}
+          onClick={() => handleSendMessage(orderCancellationPrompt, true, 'Review cancellation and refund for order DEMO-1042.')}>
+          Order cancellation and refund review
+        </button>
+        <button type="button" className="send-button" disabled={isLoading}
+          onClick={() => requestTurn('/api/chat/action', { action: damagedShipmentAction, payload: {}, threadId })}>
+          Damaged shipment review
+        </button>
+        {workflows.map(step => (
+          <WorkflowWizard key={step.id} step={step} onAction={handleWidgetAction} rendererOptions={damagedShipmentRenderers} />
+        ))}
         <div className="input-area">
           <label><input type="checkbox" checked={requireWidgets} onChange={event => setRequireWidgets(event.target.checked)} /> Include a widget</label>
           <input

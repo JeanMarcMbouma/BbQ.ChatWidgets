@@ -42,7 +42,8 @@ export abstract class ChatWidget {
    * Deserialize a widget from plain object
    */
   static fromObject(value: unknown): ChatWidget | null {
-    if (!value || typeof value !== 'object' || !('type' in value) || typeof value.type !== 'string') return null;
+    if (!value || typeof value !== 'object' || !('type' in value) || typeof value.type !== 'string')
+      return null;
     const obj = value as Record<string, WidgetPayload>;
 
     // Try runtime-registered custom widgets first
@@ -51,7 +52,9 @@ export abstract class ChatWidget {
 
     switch (obj.type) {
       case 'reporting':
-        return reportingKinds.includes(obj.kind) ? new ReportingWidget(obj.label, obj.action, obj.kind, obj) : null;
+        return reportingKinds.includes(obj.kind)
+          ? new ReportingWidget(obj.label, obj.action, obj.kind, obj)
+          : null;
       case 'button':
         return new ButtonWidget(obj.label, obj.action);
       case 'card':
@@ -529,15 +532,43 @@ export class ReportingWidget extends ChatWidget implements ReportingDefinition {
   readonly pageSize?: number;
   readonly error?: string;
 
-  constructor(label: string, action: string, readonly kind: ReportingKind,
-    options: Omit<ReportingDefinition, 'type' | 'kind' | 'label' | 'action'> = {}) {
+  constructor(
+    label: string,
+    action: string,
+    readonly kind: ReportingKind,
+    options: Omit<ReportingDefinition, 'type' | 'kind' | 'label' | 'action'> = {}
+  ) {
     super('reporting', label, action);
     const { settings, sources, rows, children, filterField, pageSize, error } = options;
     Object.assign(this, { settings, sources, rows, children, filterField, pageSize, error });
   }
 
   toObject(): ReportingDefinition {
-    const { type, label, action, kind, settings, sources, rows, children, filterField, pageSize, error } = this;
-    return { type, label, action, kind, settings, sources, rows, children, filterField, pageSize, error };
+    const {
+      type,
+      label,
+      action,
+      kind,
+      settings,
+      sources,
+      rows,
+      children,
+      filterField,
+      pageSize,
+      error,
+    } = this;
+    return {
+      type,
+      label,
+      action,
+      kind,
+      settings,
+      sources,
+      rows,
+      children,
+      filterField,
+      pageSize,
+      error,
+    };
   }
 }

@@ -224,6 +224,9 @@ public sealed class BbQChatOptions
     /// </remarks>
     public Action<IWidgetRegistry>? WidgetRegistryConfigurator { get; set; }
 
+    /// <summary>Supplies source-generated JSON contracts for application-defined widgets and values.</summary>
+    public System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver? WidgetJsonTypeInfoResolver { get; set; }
+
     /// <summary>
     /// Configures the widget action registry for the chat options.
     /// </summary>

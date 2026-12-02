@@ -163,7 +163,7 @@ describe('WidgetEventManager', () => {
 
       // Should not call handler when form is invalid
       expect(actionCalled).toBe(false);
-      
+
       // Should show validation message
       const validationMsg = container.querySelector('.bbq-form-validation-message') as HTMLElement;
       expect(validationMsg?.style.display).not.toBe('none');
@@ -256,7 +256,9 @@ describe('WidgetEventManager', () => {
       manager.attachHandlers(container);
 
       // Fill in only the required field
-      const requiredInput = container.querySelector('input[name="required_field"]') as HTMLInputElement;
+      const requiredInput = container.querySelector(
+        'input[name="required_field"]'
+      ) as HTMLInputElement;
       requiredInput.value = 'value';
       requiredInput.dispatchEvent(new Event('change', { bubbles: true }));
 

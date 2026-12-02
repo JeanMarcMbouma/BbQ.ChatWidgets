@@ -3,8 +3,10 @@ export interface ReportingSeries {
   label: string;
 }
 
-export type ReportingReferenceLine = { axis: 'X' | 'Y'; label: string } &
-  ({ value: number; field?: never } | { field: string; value?: never });
+export type ReportingReferenceLine = { axis: 'X' | 'Y'; label: string } & (
+  | { value: number; field?: never }
+  | { field: string; value?: never }
+);
 
 export interface ReportingColor {
   key: string;

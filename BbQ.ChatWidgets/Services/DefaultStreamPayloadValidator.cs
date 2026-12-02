@@ -76,7 +76,7 @@ public sealed class DefaultStreamPayloadValidator : IStreamPayloadValidator
         // Validate payload serialization and size
         try
         {
-            var json = JsonSerializer.Serialize(message, Serialization.Default);
+            var json = JsonSerializer.Serialize(message, Serialization.GetContract<object>());
             var payloadSize = System.Text.Encoding.UTF8.GetByteCount(json);
 
             if (payloadSize > rules.MaxPayloadSizeBytes)

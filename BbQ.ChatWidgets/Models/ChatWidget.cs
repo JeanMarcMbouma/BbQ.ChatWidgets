@@ -689,8 +689,8 @@ public class FormField
                         JsonValueKind.True => true,
                         JsonValueKind.False => false,
                         JsonValueKind.Null => null,
-                        JsonValueKind.Array => JsonSerializer.Deserialize<object[]>(element.GetRawText(), Serialization.Default),
-                        JsonValueKind.Object => JsonSerializer.Deserialize<Dictionary<string, object?>>(element.GetRawText(), Serialization.Default),
+                        JsonValueKind.Array => element.Deserialize(Serialization.GetContract<object[]>()),
+                        JsonValueKind.Object => element.Deserialize(Serialization.GetContract<Dictionary<string, object?>>()),
                         _ => element.GetRawText()
                     };
                     jsonObject[kvp.Key] = value;
@@ -714,7 +714,7 @@ public class FormField
                 jsonObject["maxLength"] = extractedMaxLength ?? 500; // Default to 500 for textarea fields
             }
 
-            var json = JsonSerializer.Serialize(jsonObject, Serialization.Default);
+            var json = JsonSerializer.Serialize(jsonObject, Serialization.GetContract<Dictionary<string, object?>>());
             return ChatWidget.FromJson(json);
         }
         catch (Exception ex)
@@ -823,7 +823,7 @@ public static class ChatWidgetExtensions
         /// </returns>
         public string ToJson()
         {
-            return JsonSerializer.Serialize(widget, Serialization.Default);
+            return JsonSerializer.Serialize(widget, Serialization.GetContract<ChatWidget>());
         }
 
         /// <summary>
@@ -861,7 +861,7 @@ public static class ChatWidgetExtensions
         /// </returns>
         public static ChatWidget? FromJson(string json)
         {
-            return JsonSerializer.Deserialize<ChatWidget?>(json, Serialization.Default);
+            return JsonSerializer.Deserialize(json, Serialization.GetContract<ChatWidget>());
         }
 
         /// <summary>
@@ -877,7 +877,7 @@ public static class ChatWidgetExtensions
         /// </returns>
         public static IReadOnlyList<ChatWidget>? ListFromJson(string json)
         {
-            return JsonSerializer.Deserialize<IReadOnlyList<ChatWidget>?>(json, Serialization.Default);
+            return JsonSerializer.Deserialize(json, Serialization.GetContract<IReadOnlyList<ChatWidget>>());
         }
     }
 
@@ -895,7 +895,7 @@ public static class ChatWidgetExtensions
         /// </returns>
         public string ToJson()
         {
-            return JsonSerializer.Serialize(widgets, Serialization.Default);
+            return JsonSerializer.Serialize(widgets, Serialization.GetContract<IReadOnlyList<ChatWidget>>());
         }
     }
 }

@@ -10,7 +10,7 @@ namespace BbQ.ChatWidgets.Tests.Integration;
 /// <summary>
 /// Integration tests for custom widget support setup and usage.
 /// </summary>
-[Collection("WidgetIntegration")]
+[Collection("Custom widget serialization")]
 public class CustomWidgetDIIntegrationTests
 {
 
@@ -224,3 +224,7 @@ public sealed record TestDIFeedbackWidget(
 {
     public override string Purpose => "Collect user feedback with rating";
 }
+
+// These tests replace the process-wide registry used by Serialization.
+[CollectionDefinition("Custom widget serialization", DisableParallelization = true)]
+public sealed class CustomWidgetSerializationCollection { }

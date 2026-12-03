@@ -11,7 +11,7 @@ Auto-generated metadata gives you typed documentation for every namespace, class
 
 ## API Reference by Namespace
 
-The generated reference also includes these namespaces:
+The [generated namespace index](toc.html) includes these namespaces:
 
 - [BbQ.ChatWidgets.Abstractions](xref:BbQ.ChatWidgets.Abstractions) - Core interfaces
 - [BbQ.ChatWidgets.Agents](xref:BbQ.ChatWidgets.Agents) - Agent system components
@@ -21,3 +21,5 @@ The generated reference also includes these namespaces:
 - [BbQ.ChatWidgets.Models](xref:BbQ.ChatWidgets.Models) - Data models and widgets
 - [BbQ.ChatWidgets.Renderers](xref:BbQ.ChatWidgets.Renderers) - Server-side rendering
 - [BbQ.ChatWidgets.Services](xref:BbQ.ChatWidgets.Services) - Service implementations
+- [BbQ.ChatWidgets.Workflows](xref:BbQ.ChatWidgets.Workflows) - Decision steps, payload gates, and workflow snapshots
+- [BbQ.ChatWidgets.Reporting](xref:BbQ.ChatWidgets.Reporting) - Report definitions, data sources, and workspace contracts

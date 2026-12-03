@@ -5,40 +5,40 @@ Explore the widget, message, and thread models that flow through the service bou
 ## Widget Models
 
 ### Core Widgets
-- [ChatWidget](../BbQ.ChatWidgets.Models.ChatWidget.html) - Base class for all widgets
-- [ButtonWidget](../BbQ.ChatWidgets.Models.ButtonWidget.html) - Clickable button widget
-- [CardWidget](../BbQ.ChatWidgets.Models.CardWidget.html) - Card display widget
-- [ImageWidget](../BbQ.ChatWidgets.Models.ImageWidget.html) - Image display widget
-- [ImageCollectionWidget](../BbQ.ChatWidgets.Models.ImageCollectionWidget.html) - Collection of images
-- [ProgressBarWidget](../BbQ.ChatWidgets.Models.ProgressBarWidget.html) - Progress indicator widget
-- [ThemeSwitcherWidget](../BbQ.ChatWidgets.Models.ThemeSwitcherWidget.html) - Theme switcher control
+- [ChatWidget](xref:BbQ.ChatWidgets.Models.ChatWidget) - Base class for all widgets
+- [ButtonWidget](xref:BbQ.ChatWidgets.Models.ButtonWidget) - Clickable button widget
+- [CardWidget](xref:BbQ.ChatWidgets.Models.CardWidget) - Card display widget
+- [ImageWidget](xref:BbQ.ChatWidgets.Models.ImageWidget) - Image display widget
+- [ImageCollectionWidget](xref:BbQ.ChatWidgets.Models.ImageCollectionWidget) - Collection of images
+- [ProgressBarWidget](xref:BbQ.ChatWidgets.Models.ProgressBarWidget) - Progress indicator widget
+- [ThemeSwitcherWidget](xref:BbQ.ChatWidgets.Models.ThemeSwitcherWidget) - Theme switcher control
 
 ### Form Widgets
-- [FormWidget](../BbQ.ChatWidgets.Models.FormWidget.html) - Container for form fields
-- [FormField](../BbQ.ChatWidgets.Models.FormField.html) - Individual form field
-- [FormAction](../BbQ.ChatWidgets.Models.FormAction.html) - Form action definition
-- [InputWidget](../BbQ.ChatWidgets.Models.InputWidget.html) - Text input field
-- [TextAreaWidget](../BbQ.ChatWidgets.Models.TextAreaWidget.html) - Multi-line text input
-- [DropdownWidget](../BbQ.ChatWidgets.Models.DropdownWidget.html) - Dropdown select widget
-- [MultiSelectWidget](../BbQ.ChatWidgets.Models.MultiSelectWidget.html) - Multi-select dropdown
-- [SliderWidget](../BbQ.ChatWidgets.Models.SliderWidget.html) - Numeric slider widget
-- [ToggleWidget](../BbQ.ChatWidgets.Models.ToggleWidget.html) - Toggle/switch widget
-- [FileUploadWidget](../BbQ.ChatWidgets.Models.FileUploadWidget.html) - File upload widget
-- [DatePickerWidget](../BbQ.ChatWidgets.Models.DatePickerWidget.html) - Date picker widget
+- [FormWidget](xref:BbQ.ChatWidgets.Models.FormWidget) - Container for form fields
+- [FormField](xref:BbQ.ChatWidgets.Models.FormField) - Individual form field
+- [FormAction](xref:BbQ.ChatWidgets.Models.FormAction) - Form action definition
+- [InputWidget](xref:BbQ.ChatWidgets.Models.InputWidget) - Text input field
+- [TextAreaWidget](xref:BbQ.ChatWidgets.Models.TextAreaWidget) - Multi-line text input
+- [DropdownWidget](xref:BbQ.ChatWidgets.Models.DropdownWidget) - Dropdown select widget
+- [MultiSelectWidget](xref:BbQ.ChatWidgets.Models.MultiSelectWidget) - Multi-select dropdown
+- [SliderWidget](xref:BbQ.ChatWidgets.Models.SliderWidget) - Numeric slider widget
+- [ToggleWidget](xref:BbQ.ChatWidgets.Models.ToggleWidget) - Toggle/switch widget
+- [FileUploadWidget](xref:BbQ.ChatWidgets.Models.FileUploadWidget) - File upload widget
+- [DatePickerWidget](xref:BbQ.ChatWidgets.Models.DatePickerWidget) - Date picker widget
 
 ## Chat Models
-- [ChatTurn](../BbQ.ChatWidgets.Models.ChatTurn.html) - Represents a conversation turn
-- [StreamChatTurn](../BbQ.ChatWidgets.Models.StreamChatTurn.html) - Streaming conversation turn
-- [ChatMessages](../BbQ.ChatWidgets.Models.ChatMessages.html) - Message collection utilities
+- [ChatTurn](xref:BbQ.ChatWidgets.Models.ChatTurn) - Represents a conversation turn
+- [StreamChatTurn](xref:BbQ.ChatWidgets.Models.StreamChatTurn) - Streaming conversation turn
+- [ChatMessages](xref:BbQ.ChatWidgets.Models.ChatMessages) - Message collection utilities
 
 ## Supporting Models
-- [ImageItem](../BbQ.ChatWidgets.Models.ImageItem.html) - Image item for collections
-- [WidgetTool](../BbQ.ChatWidgets.Models.WidgetTool.html) - AI tool definition for widgets
+- [ImageItem](xref:BbQ.ChatWidgets.Models.ImageItem) - Image item for collections
+- [WidgetTool](xref:BbQ.ChatWidgets.Models.WidgetTool) - AI tool definition for widgets
 
 ## Utilities
-- [ChatWidgetConverter](../BbQ.ChatWidgets.Models.ChatWidgetConverter.html) - JSON converter for widgets
-- [ChatWidgetExtensions](../BbQ.ChatWidgets.Models.ChatWidgetExtensions.html) - Extension methods for widgets
-- [ChatMessageExtensions](../BbQ.ChatWidgets.Models.ChatMessageExtensions.html) - Extension methods for messages
-- [Serialization](../BbQ.ChatWidgets.Models.Serialization.html) - Serialization utilities
+- [ChatWidgetConverter](xref:BbQ.ChatWidgets.Models.ChatWidgetConverter) - JSON converter for widgets
+- [ChatWidgetExtensions](xref:BbQ.ChatWidgets.Models.ChatWidgetExtensions) - Extension methods for widgets
+- [ChatMessageExtensions](xref:BbQ.ChatWidgets.Models.ChatMessageExtensions) - Extension methods for messages
+- [Serialization](xref:BbQ.ChatWidgets.Models.Serialization) - Serialization utilities
 
 For a complete list of models, see the [API Reference TOC](../toc.html).

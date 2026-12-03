@@ -410,3 +410,6 @@ js-angular/*.tgz
 
 playwright-report/
 *.tgz
+
+# Generated GitHub Pages output
+/_site/

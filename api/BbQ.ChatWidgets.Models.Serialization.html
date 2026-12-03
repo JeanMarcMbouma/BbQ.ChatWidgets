@@ -10,11 +10,11 @@
       <meta name="title" content="Class Serialization | BbQ.ChatWidgets ">
     
     <meta name="description" content="Provides centralized JSON serialization configuration for BbQ ChatWidgets.">
-      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="shortcut icon" href="../assets/chatwidgets-mark.svg">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
       <link rel="stylesheet" href="../styles/main.css">
-      <meta property="docfx:navrel" content="">
+      <meta property="docfx:navrel" content="../toc.html">
       <meta property="docfx:tocrel" content="toc.html">
     
     <meta property="docfx:rel" content="../">
@@ -33,9 +33,9 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
+              <a class="navbar-brand chatwidgets-brand" href="../index.html">
+                <img src="../assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -132,6 +132,7 @@ It ensures consistent JSON formatting for:</p>
 <ul>
 <li>PropertyNamingPolicy: camelCase (standard for APIs and JavaScript)</li>
 <li>WriteIndented: false (compact JSON for network efficiency)</li>
+<li>NumberHandling: AllowReadingFromString (enables number deserialization from JSON string values)</li>
 <li>Support for custom widget types via ICustomWidgetRegistry</li>
 </ul>
 </div>
@@ -139,7 +140,7 @@ It ensures consistent JSON formatting for:</p>
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Models/Serialization.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Models/Serialization.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Models_Serialization_Default_" data-uid="BbQ.ChatWidgets.Models.Serialization.Default*"></a>
   <h4 id="BbQ_ChatWidgets_Models_Serialization_Default" data-uid="BbQ.ChatWidgets.Models.Serialization.Default">Default</h4>
@@ -166,20 +167,78 @@ It ensures consistent JSON formatting for:</p>
     </tbody>
   </table>
   <h5 id="BbQ_ChatWidgets_Models_Serialization_Default_remarks">Remarks</h5>
-  <div class="markdown level1 remarks"><p>This option instance should be used for all JSON serialization/deserialization
-within the library to ensure consistency. It uses:</p>
+  <div class="markdown level1 remarks"><p>Each call returns a mutable options instance with consistent settings
+for callers. It uses:</p>
 <ul>
 <li>camelCase for property names (e.g., &quot;message&quot; instead of &quot;Message&quot;)</li>
 <li>Non-indented output for efficiency</li>
 <li>Support for polymorphic type serialization</li>
 <li>Support for custom widget types (if registry is set)</li>
+<li>Number from string deserialization (allows reading numbers from JSON string values)</li>
 </ul>
+<p>Note: The AllowReadingFromString setting applies to all numeric properties across the library,
+including ChatWidget properties, DTOs (UserMessageDto, WidgetActionDto), and custom payload types
+used in action handlers. This improves interoperability with JavaScript clients and external APIs
+that may send numbers as strings, but makes numeric validation more permissive throughout.</p>
 </div>
   <h3 id="methods">Methods
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Models/Serialization.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Models/Serialization.cs">View Source</a>
+  </span>
+  <a id="BbQ_ChatWidgets_Models_Serialization_CreateOptions_" data-uid="BbQ.ChatWidgets.Models.Serialization.CreateOptions*"></a>
+  <h4 id="BbQ_ChatWidgets_Models_Serialization_CreateOptions_BbQ_ChatWidgets_Abstractions_IWidgetRegistry_System_Text_Json_Serialization_Metadata_IJsonTypeInfoResolver_" data-uid="BbQ.ChatWidgets.Models.Serialization.CreateOptions(BbQ.ChatWidgets.Abstractions.IWidgetRegistry,System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver)">CreateOptions(IWidgetRegistry, IJsonTypeInfoResolver?)</h4>
+  <div class="markdown level1 summary"><p>Creates configurable JSON options for the given widget registry.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static JsonSerializerOptions CreateOptions(IWidgetRegistry registry, IJsonTypeInfoResolver? customResolver = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="BbQ.ChatWidgets.Abstractions.IWidgetRegistry.html">IWidgetRegistry</a></td>
+        <td><span class="parametername">registry</span></td>
+        <td><p>The registry used to resolve widget discriminators.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.ijsontypeinforesolver">IJsonTypeInfoResolver</a></td>
+        <td><span class="parametername">customResolver</span></td>
+        <td><p>A resolver supplying contracts for application-defined types.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonserializeroptions">JsonSerializerOptions</a></td>
+        <td><p>A mutable options instance.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Models/Serialization.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Models_Serialization_SetCustomWidgetRegistry_" data-uid="BbQ.ChatWidgets.Models.Serialization.SetCustomWidgetRegistry*"></a>
   <h4 id="BbQ_ChatWidgets_Models_Serialization_SetCustomWidgetRegistry_BbQ_ChatWidgets_Abstractions_IWidgetRegistry_" data-uid="BbQ.ChatWidgets.Models.Serialization.SetCustomWidgetRegistry(BbQ.ChatWidgets.Abstractions.IWidgetRegistry)">SetCustomWidgetRegistry(IWidgetRegistry)</h4>
@@ -212,6 +271,43 @@ within the library to ensure consistency. It uses:</p>
 The registry allows deserializing custom widget types defined outside the library.</p>
 </div>
 
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Models/Serialization.cs">View Source</a>
+  </span>
+  <a id="BbQ_ChatWidgets_Models_Serialization_SetCustomWidgetRegistry_" data-uid="BbQ.ChatWidgets.Models.Serialization.SetCustomWidgetRegistry*"></a>
+  <h4 id="BbQ_ChatWidgets_Models_Serialization_SetCustomWidgetRegistry_BbQ_ChatWidgets_Abstractions_IWidgetRegistry_System_Text_Json_Serialization_Metadata_IJsonTypeInfoResolver_" data-uid="BbQ.ChatWidgets.Models.Serialization.SetCustomWidgetRegistry(BbQ.ChatWidgets.Abstractions.IWidgetRegistry,System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver)">SetCustomWidgetRegistry(IWidgetRegistry, IJsonTypeInfoResolver?)</h4>
+  <div class="markdown level1 summary"><p>Sets the registry and optional source-generated contracts for custom widgets.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SetCustomWidgetRegistry(IWidgetRegistry registry, IJsonTypeInfoResolver? customResolver)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="BbQ.ChatWidgets.Abstractions.IWidgetRegistry.html">IWidgetRegistry</a></td>
+        <td><span class="parametername">registry</span></td>
+        <td><p>The registry used to resolve widget discriminators.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.ijsontypeinforesolver">IJsonTypeInfoResolver</a></td>
+        <td><span class="parametername">customResolver</span></td>
+        <td><p>A resolver supplying contracts for application-defined types.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
 </article>
           </div>
 
@@ -220,7 +316,7 @@ The registry allows deserializing custom widget types defined outside the librar
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Models/Serialization.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Models/Serialization.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

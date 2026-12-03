@@ -10,7 +10,7 @@
       <meta name="title" content="Class WidgetActionHandlerExtensions | BbQ.ChatWidgets ">
     
     <meta name="description" content="Extension methods for registering typed action handlers.">
-      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="shortcut icon" href="../assets/chatwidgets-mark.svg">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
       <link rel="stylesheet" href="../styles/main.css">
@@ -33,9 +33,9 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
+              <a class="navbar-brand chatwidgets-brand" href="../index.html">
+                <img src="../assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -123,7 +123,168 @@
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/copilot/fix-docfx-toc-issues/BbQ.ChatWidgets/Extensions/WidgetActionHandlerExtensions.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Extensions/WidgetActionHandlerExtensions.cs">View Source</a>
+  </span>
+  <a id="BbQ_ChatWidgets_Extensions_WidgetActionHandlerExtensions_AddWidgetActionHandler_" data-uid="BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions.AddWidgetActionHandler*"></a>
+  <h4 id="BbQ_ChatWidgets_Extensions_WidgetActionHandlerExtensions_AddWidgetActionHandler__3_Microsoft_Extensions_DependencyInjection_IServiceCollection_Microsoft_Extensions_DependencyInjection_ServiceLifetime_" data-uid="BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions.AddWidgetActionHandler``3(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.DependencyInjection.ServiceLifetime)">AddWidgetActionHandler&lt;TAction, TPayload, THandler&gt;(IServiceCollection, ServiceLifetime)</h4>
+  <div class="markdown level1 summary"><p>Registers a widget action handler and its associated action metadata
+into the service collection and the <span class="xref">BbQ.ChatWidgets.Options.ActionHandlerOptions</span> registry.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IServiceCollection AddWidgetActionHandler&lt;TAction, TPayload, THandler&gt;(this IServiceCollection services, ServiceLifetime lifetime = ServiceLifetime.Scoped) where TAction : IWidgetAction&lt;TPayload&gt;, new() where THandler : IActionWidgetActionHandler&lt;TAction, TPayload&gt;</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></td>
+        <td><span class="parametername">services</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.servicelifetime">ServiceLifetime</a></td>
+        <td><span class="parametername">lifetime</span></td>
+        <td><p>The service lifetime to use when registering <code class="typeparamref">THandler</code>.
+Defaults to <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.servicelifetime#microsoft-extensions-dependencyinjection-servicelifetime-scoped">Scoped</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></td>
+        <td><p>The same <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> instance, enabling fluent configuration.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">TAction</span></td>
+        <td><p>The concrete action type implementing <a class="xref" href="BbQ.ChatWidgets.Abstractions.IWidgetAction-1.html">IWidgetAction&lt;T&gt;</a>.
+A new instance is created to extract name, description, and payload schema.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="parametername">TPayload</span></td>
+        <td><p>The payload type associated with the action. This type is recorded in the
+generated <a class="xref" href="BbQ.ChatWidgets.Services.WidgetActionMetadata.html">WidgetActionMetadata</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="parametername">THandler</span></td>
+        <td><p>The handler type implementing <a class="xref" href="BbQ.ChatWidgets.Abstractions.IActionWidgetActionHandler-2.html">IActionWidgetActionHandler&lt;TWidgetAction, T&gt;</a>.
+This type is registered in DI and linked to the action during metadata registration.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Extensions/WidgetActionHandlerExtensions.cs">View Source</a>
+  </span>
+  <a id="BbQ_ChatWidgets_Extensions_WidgetActionHandlerExtensions_AddWidgetActionHandler_" data-uid="BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions.AddWidgetActionHandler*"></a>
+  <h4 id="BbQ_ChatWidgets_Extensions_WidgetActionHandlerExtensions_AddWidgetActionHandler__3_Microsoft_Extensions_DependencyInjection_IServiceCollection_Microsoft_Extensions_DependencyInjection_ServiceLifetime_System_Text_Json_Serialization_Metadata_JsonTypeInfo___1__" data-uid="BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions.AddWidgetActionHandler``3(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.DependencyInjection.ServiceLifetime,System.Text.Json.Serialization.Metadata.JsonTypeInfo{``1})">AddWidgetActionHandler&lt;TAction, TPayload, THandler&gt;(IServiceCollection, ServiceLifetime, JsonTypeInfo&lt;TPayload&gt;?)</h4>
+  <div class="markdown level1 summary"><p>Registers a typed handler with its generated JSON payload contract.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IServiceCollection AddWidgetActionHandler&lt;TAction, TPayload, THandler&gt;(this IServiceCollection services, ServiceLifetime lifetime, JsonTypeInfo&lt;TPayload&gt;? payloadContract) where TAction : IWidgetAction&lt;TPayload&gt;, new() where THandler : IActionWidgetActionHandler&lt;TAction, TPayload&gt;</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></td>
+        <td><span class="parametername">services</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.servicelifetime">ServiceLifetime</a></td>
+        <td><span class="parametername">lifetime</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;TPayload&gt;</td>
+        <td><span class="parametername">payloadContract</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">TAction</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="parametername">TPayload</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="parametername">THandler</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Extensions/WidgetActionHandlerExtensions.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Extensions_WidgetActionHandlerExtensions_RegisterHandler_" data-uid="BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions.RegisterHandler*"></a>
   <h4 id="BbQ_ChatWidgets_Extensions_WidgetActionHandlerExtensions_RegisterHandler__3_BbQ_ChatWidgets_Abstractions_IWidgetActionRegistry_BbQ_ChatWidgets_Abstractions_IWidgetActionHandlerResolver_" data-uid="BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions.RegisterHandler``3(BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry,BbQ.ChatWidgets.Abstractions.IWidgetActionHandlerResolver)">RegisterHandler&lt;TAction, TPayload, THandler&gt;(IWidgetActionRegistry, IWidgetActionHandlerResolver)</h4>
@@ -132,7 +293,7 @@
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void RegisterHandler&lt;TAction, TPayload, THandler&gt;(this IWidgetActionRegistry registry, IWidgetActionHandlerResolver resolver) where TAction : notnull, IWidgetAction&lt;TPayload&gt;, new() where TPayload : notnull where THandler : notnull, IActionWidgetActionHandler&lt;TAction, TPayload&gt;</code></pre>
+    <pre><code class="lang-csharp hljs">public static void RegisterHandler&lt;TAction, TPayload, THandler&gt;(this IWidgetActionRegistry registry, IWidgetActionHandlerResolver resolver) where TAction : IWidgetAction&lt;TPayload&gt;, new() where THandler : IActionWidgetActionHandler&lt;TAction, TPayload&gt;</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -198,6 +359,69 @@ It:</p>
 );</code></pre>
 </div>
 
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Extensions/WidgetActionHandlerExtensions.cs">View Source</a>
+  </span>
+  <a id="BbQ_ChatWidgets_Extensions_WidgetActionHandlerExtensions_RegisterHandler_" data-uid="BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions.RegisterHandler*"></a>
+  <h4 id="BbQ_ChatWidgets_Extensions_WidgetActionHandlerExtensions_RegisterHandler__3_BbQ_ChatWidgets_Abstractions_IWidgetActionRegistry_BbQ_ChatWidgets_Abstractions_IWidgetActionHandlerResolver_System_Text_Json_Serialization_Metadata_JsonTypeInfo___1__" data-uid="BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions.RegisterHandler``3(BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry,BbQ.ChatWidgets.Abstractions.IWidgetActionHandlerResolver,System.Text.Json.Serialization.Metadata.JsonTypeInfo{``1})">RegisterHandler&lt;TAction, TPayload, THandler&gt;(IWidgetActionRegistry, IWidgetActionHandlerResolver, JsonTypeInfo&lt;TPayload&gt;?)</h4>
+  <div class="markdown level1 summary"><p>Registers a typed handler with an optional generated JSON payload contract.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void RegisterHandler&lt;TAction, TPayload, THandler&gt;(this IWidgetActionRegistry registry, IWidgetActionHandlerResolver resolver, JsonTypeInfo&lt;TPayload&gt;? payloadContract) where TAction : IWidgetAction&lt;TPayload&gt;, new() where THandler : IActionWidgetActionHandler&lt;TAction, TPayload&gt;</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry.html">IWidgetActionRegistry</a></td>
+        <td><span class="parametername">registry</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="BbQ.ChatWidgets.Abstractions.IWidgetActionHandlerResolver.html">IWidgetActionHandlerResolver</a></td>
+        <td><span class="parametername">resolver</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;TPayload&gt;</td>
+        <td><span class="parametername">payloadContract</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">TAction</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="parametername">TPayload</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="parametername">THandler</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
 </article>
           </div>
 
@@ -206,7 +430,7 @@ It:</p>
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/copilot/fix-docfx-toc-issues/BbQ.ChatWidgets/Extensions/WidgetActionHandlerExtensions.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Extensions/WidgetActionHandlerExtensions.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

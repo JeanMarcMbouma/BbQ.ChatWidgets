@@ -10,11 +10,11 @@
       <meta name="title" content="Namespace BbQ.ChatWidgets.Models | BbQ.ChatWidgets ">
     
     
-      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="shortcut icon" href="../assets/chatwidgets-mark.svg">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
       <link rel="stylesheet" href="../styles/main.css">
-      <meta property="docfx:navrel" content="">
+      <meta property="docfx:navrel" content="../toc.html">
       <meta property="docfx:tocrel" content="toc.html">
     
     <meta property="docfx:rel" content="../">
@@ -33,9 +33,9 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
+              <a class="navbar-brand chatwidgets-brand" href="../index.html">
+                <img src="../assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -97,6 +97,9 @@ Classes
       <h4><a class="xref" href="BbQ.ChatWidgets.Models.ChatMessages.html">ChatMessages</a></h4>
       <section><p>Represents a complete chat message history for a conversation.</p>
 </section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.ChatSummary.html">ChatSummary</a></h4>
+      <section><p>Represents a summary of a range of chat conversation turns.</p>
+</section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Models.ChatTurn.html">ChatTurn</a></h4>
       <section><p>Represents a single turn in a chat conversation.</p>
 </section>
@@ -104,7 +107,7 @@ Classes
       <section><p>Base class for all interactive chat widgets.</p>
 </section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Models.ChatWidgetConverter.html">ChatWidgetConverter</a></h4>
-      <section><p>Custom JSON converter for ChatWidget that handles both built-in and custom widgets.</p>
+      <section><p>Custom JSON converter for built-in and registered custom widgets.</p>
 </section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Models.ChatWidgetExtensions.html">ChatWidgetExtensions</a></h4>
       <section><p>Extension methods for <a class="xref" href="BbQ.ChatWidgets.Models.ChatWidget.html">ChatWidget</a> instances.</p>
@@ -119,11 +122,25 @@ Classes
       <section><p>A file upload widget for selecting and uploading files.</p>
 </section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Models.FormAction.html">FormAction</a></h4>
-      <section></section>
+      <section><p>Represents an action that can be performed on a form, such as submitting or canceling.</p>
+</section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Models.FormField.html">FormField</a></h4>
-      <section></section>
+      <section><p>Represents a field definition for a form, including metadata such as name, label, type, and validation requirements.
+This class supports JSON extension data to allow any registered widget to be deserialized as a form field.</p>
+</section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Models.FormWidget.html">FormWidget</a></h4>
-      <section></section>
+      <section><p>Represents a composite form widget used to collect structured input from users, including multiple fields and
+associated actions such as submit and cancel.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.ImageCollectionWidget.html">ImageCollectionWidget</a></h4>
+      <section><p>Displays a collection of images (gallery).</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.ImageItem.html">ImageItem</a></h4>
+      <section><p>An image item for use inside an <a class="xref" href="BbQ.ChatWidgets.Models.ImageCollectionWidget.html">ImageCollectionWidget</a>.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.ImageWidget.html">ImageWidget</a></h4>
+      <section><p>Displays a single image.</p>
+</section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Models.InputWidget.html">InputWidget</a></h4>
       <section><p>An input widget for collecting short text from the user.</p>
 </section>
@@ -133,6 +150,30 @@ Classes
       <h4><a class="xref" href="BbQ.ChatWidgets.Models.ProgressBarWidget.html">ProgressBarWidget</a></h4>
       <section><p>A progress bar widget for displaying progress of a task.</p>
 </section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.ReportingColor.html">ReportingColor</a></h4>
+      <section><p>A color keyed by series field or category value.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.ReportingColumn.html">ReportingColumn</a></h4>
+      <section><p>A named reporting field with optional grid editing.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.ReportingPresentation.html">ReportingPresentation</a></h4>
+      <section><p>Optional data bindings and settings for the library's reporting renderer.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.ReportingReferenceLine.html">ReportingReferenceLine</a></h4>
+      <section><p>A labeled reference line at a fixed coordinate or a constant numeric field in the result.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.ReportingSeries.html">ReportingSeries</a></h4>
+      <section><p>An authored numeric series and its legend label.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.ReportingSettings.html">ReportingSettings</a></h4>
+      <section><p>Settings inherited by child reporting widgets unless overridden.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.ReportingWidget.html">ReportingWidget</a></h4>
+      <section><p>Authors a reporting tile or a dashboard of nested reporting widgets.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.ReportingWidgetPlacement.html">ReportingWidgetPlacement</a></h4>
+      <section><p>Placement indices resolved against the snapshot's child widgets.</p>
+</section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Models.Serialization.html">Serialization</a></h4>
       <section><p>Provides centralized JSON serialization configuration for BbQ ChatWidgets.</p>
 </section>
@@ -140,7 +181,8 @@ Classes
       <section><p>A slider widget for selecting a numeric value from a range.</p>
 </section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Models.StreamChatTurn.html">StreamChatTurn</a></h4>
-      <section></section>
+      <section><p>Represents a single turn in a chat conversation with an additional delta flag.</p>
+</section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Models.TextAreaWidget.html">TextAreaWidget</a></h4>
       <section><p>A textarea widget for multi-line text input.</p>
 </section>
@@ -150,8 +192,74 @@ Classes
       <h4><a class="xref" href="BbQ.ChatWidgets.Models.ToggleWidget.html">ToggleWidget</a></h4>
       <section><p>A toggle widget for boolean (yes/no, on/off) selection.</p>
 </section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.WidgetDefinition.html">WidgetDefinition</a></h4>
+      <section><p>Describes one version of a registered widget contract.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.WidgetEmissionResult.html">WidgetEmissionResult</a></h4>
+      <section><p>Result returned to a model after a widget emission tool call is accepted.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.WidgetGenerationOutcome.html">WidgetGenerationOutcome</a></h4>
+      <section><p>Actual widget outcome: emitted, none, rejected, or not_called.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.WidgetJsonPatchOperation.html">WidgetJsonPatchOperation</a></h4>
+      <section><p>One server-generated RFC 6902 JSON Patch operation.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.WidgetRevisionedState.html">WidgetRevisionedState</a></h4>
+      <section><p>Validated complete widget state paired with its server-owned revision.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.WidgetStreamEvent.html">WidgetStreamEvent</a></h4>
+      <section><p>A transport-neutral, revision-aware widget stream event.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.WidgetStreamEventKindJsonConverter.html">WidgetStreamEventKindJsonConverter</a></h4>
+      <section><p>Serializes event kinds to the stable dotted protocol names.</p>
+</section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Models.WidgetTool.html">WidgetTool</a></h4>
       <section><p>Wraps a <a class="xref" href="BbQ.ChatWidgets.Models.ChatWidget.html">ChatWidget</a> as an <span class="xref">Microsoft.Extensions.AI.AITool</span> for use by language models.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.WidgetTransitionResult.html">WidgetTransitionResult</a></h4>
+      <section><p>Result of reconciling validated complete widget state against a current revision.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.WidgetValidationCodes.html">WidgetValidationCodes</a></h4>
+      <section><p>Stable diagnostic identifiers emitted by the default validation pipeline.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.WidgetValidationContext.html">WidgetValidationContext</a></h4>
+      <section><p>Context shared across validation stages.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.WidgetValidationDiagnostic.html">WidgetValidationDiagnostic</a></h4>
+      <section><p>Stable validation diagnostic suitable for logs and model repair feedback.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.WidgetValidationResult.html">WidgetValidationResult</a></h4>
+      <section><p>Result of validating one complete widget candidate.</p>
+</section>
+    <h3 id="interfaces">
+Interfaces
+</h3>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.IWidgetActionCompatibilityValidator.html">IWidgetActionCompatibilityValidator</a></h4>
+      <section><p>Extensible rule for checking whether a widget's interaction payload is compatible with a registered action.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.IWidgetSemanticValidator.html">IWidgetSemanticValidator</a></h4>
+      <section><p>Extensible semantic rule for relationships that JSON Schema cannot express conveniently.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.IWidgetValidator.html">IWidgetValidator</a></h4>
+      <section><p>Contract for validating a complete, model-authored widget candidate before deserialization.</p>
+</section>
+    <h3 id="enums">
+Enums
+</h3>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.ReportingAxis.html">ReportingAxis</a></h4>
+      <section><p>The quantitative axis of a chart reference line.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.WidgetDiagnosticSeverity.html">WidgetDiagnosticSeverity</a></h4>
+      <section><p>Severity assigned to a widget validation diagnostic.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.WidgetStreamEventKind.html">WidgetStreamEventKind</a></h4>
+      <section><p>Versioned event kinds used by the transport-neutral widget stream protocol.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.WidgetTransitionOutcome.html">WidgetTransitionOutcome</a></h4>
+      <section><p>Describes the result of reconciling a requested state transition.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Models.WidgetValidationStage.html">WidgetValidationStage</a></h4>
+      <section><p>Identifies the validation layer that produced a diagnostic.</p>
 </section>
 
 

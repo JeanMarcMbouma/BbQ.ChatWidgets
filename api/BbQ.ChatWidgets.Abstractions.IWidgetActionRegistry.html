@@ -10,11 +10,11 @@
       <meta name="title" content="Interface IWidgetActionRegistry | BbQ.ChatWidgets ">
     
     <meta name="description" content="Registry for managing widget actions and their handlers.">
-      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="shortcut icon" href="../assets/chatwidgets-mark.svg">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
       <link rel="stylesheet" href="../styles/main.css">
-      <meta property="docfx:navrel" content="">
+      <meta property="docfx:navrel" content="../toc.html">
       <meta property="docfx:tocrel" content="toc.html">
     
     <meta property="docfx:rel" content="../">
@@ -33,9 +33,9 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
+              <a class="navbar-brand chatwidgets-brand" href="../index.html">
+                <img src="../assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -98,7 +98,7 @@ methods to retrieve action metadata for LLM awareness and handler resolution.</p
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Abstractions/IWidgetActionRegistry.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Abstractions/IWidgetActionRegistry.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Abstractions_IWidgetActionRegistry_GetAction_" data-uid="BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry.GetAction*"></a>
   <h4 id="BbQ_ChatWidgets_Abstractions_IWidgetActionRegistry_GetAction_System_String_" data-uid="BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry.GetAction(System.String)">GetAction(string)</h4>
@@ -145,7 +145,7 @@ methods to retrieve action metadata for LLM awareness and handler resolution.</p
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Abstractions/IWidgetActionRegistry.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Abstractions/IWidgetActionRegistry.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Abstractions_IWidgetActionRegistry_GetActions_" data-uid="BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry.GetActions*"></a>
   <h4 id="BbQ_ChatWidgets_Abstractions_IWidgetActionRegistry_GetActions" data-uid="BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry.GetActions">GetActions()</h4>
@@ -174,7 +174,7 @@ methods to retrieve action metadata for LLM awareness and handler resolution.</p
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Abstractions/IWidgetActionRegistry.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Abstractions/IWidgetActionRegistry.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Abstractions_IWidgetActionRegistry_RegisterAction_" data-uid="BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry.RegisterAction*"></a>
   <h4 id="BbQ_ChatWidgets_Abstractions_IWidgetActionRegistry_RegisterAction_BbQ_ChatWidgets_Abstractions_IWidgetActionMetadata_" data-uid="BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry.RegisterAction(BbQ.ChatWidgets.Abstractions.IWidgetActionMetadata)">RegisterAction(IWidgetActionMetadata)</h4>
@@ -205,7 +205,10 @@ methods to retrieve action metadata for LLM awareness and handler resolution.</p
   </table>
   <h3 id="extensionmethods">Extension Methods</h3>
   <div>
-      <a class="xref" href="BbQ.ChatWidgets.Services.WidgetActionHandlerExtensions.html#BbQ_ChatWidgets_Services_WidgetActionHandlerExtensions_RegisterHandler__3_BbQ_ChatWidgets_Abstractions_IWidgetActionRegistry_BbQ_ChatWidgets_Abstractions_IWidgetActionHandlerResolver___0_">WidgetActionHandlerExtensions.RegisterHandler&lt;TAction, TPayload, THandler&gt;(IWidgetActionRegistry, IWidgetActionHandlerResolver, TAction)</a>
+      <a class="xref" href="BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions.html#BbQ_ChatWidgets_Extensions_WidgetActionHandlerExtensions_RegisterHandler__3_BbQ_ChatWidgets_Abstractions_IWidgetActionRegistry_BbQ_ChatWidgets_Abstractions_IWidgetActionHandlerResolver_">WidgetActionHandlerExtensions.RegisterHandler&lt;TAction, TPayload, THandler&gt;(IWidgetActionRegistry, IWidgetActionHandlerResolver)</a>
+  </div>
+  <div>
+      <a class="xref" href="BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions.html#BbQ_ChatWidgets_Extensions_WidgetActionHandlerExtensions_RegisterHandler__3_BbQ_ChatWidgets_Abstractions_IWidgetActionRegistry_BbQ_ChatWidgets_Abstractions_IWidgetActionHandlerResolver_System_Text_Json_Serialization_Metadata_JsonTypeInfo___1__">WidgetActionHandlerExtensions.RegisterHandler&lt;TAction, TPayload, THandler&gt;(IWidgetActionRegistry, IWidgetActionHandlerResolver, JsonTypeInfo&lt;TPayload&gt;?)</a>
   </div>
 
 </article>
@@ -216,7 +219,7 @@ methods to retrieve action metadata for LLM awareness and handler resolution.</p
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Abstractions/IWidgetActionRegistry.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Abstractions/IWidgetActionRegistry.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

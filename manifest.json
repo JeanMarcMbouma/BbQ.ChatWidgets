@@ -35,7 +35,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.IAIInstructionProvider.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.IAIInstructionProvider.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.IAIInstructionProvider.html"
         }
       },
       "version": "",
@@ -49,7 +49,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.IAIToolsProvider.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.IAIToolsProvider.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.IAIToolsProvider.html"
         }
       },
       "version": "",
@@ -63,7 +63,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.IActionWidgetActionHandler-2.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.IActionWidgetActionHandler-2.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.IActionWidgetActionHandler-2.html"
         }
       },
       "version": "",
@@ -77,7 +77,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.IChatHistorySummarizer.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.IChatHistorySummarizer.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.IChatHistorySummarizer.html"
         }
       },
       "version": "",
@@ -91,7 +91,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.IRecyclableWidget.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.IRecyclableWidget.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.IRecyclableWidget.html"
         }
       },
       "version": "",
@@ -105,7 +105,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.IStreamPayloadValidator.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.IStreamPayloadValidator.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.IStreamPayloadValidator.html"
         }
       },
       "version": "",
@@ -119,7 +119,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.IThreadPersonaStore.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.IThreadPersonaStore.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.IThreadPersonaStore.html"
         }
       },
       "version": "",
@@ -133,7 +133,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.IThreadService.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.IThreadService.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.IThreadService.html"
         }
       },
       "version": "",
@@ -147,7 +147,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetAction-1.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.IWidgetAction-1.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetAction-1.html"
         }
       },
       "version": "",
@@ -161,7 +161,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetActionHandlerResolver.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.IWidgetActionHandlerResolver.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetActionHandlerResolver.html"
         }
       },
       "version": "",
@@ -175,7 +175,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetActionMetadata.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.IWidgetActionMetadata.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetActionMetadata.html"
         }
       },
       "version": "",
@@ -189,7 +189,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry.html"
         }
       },
       "version": "",
@@ -203,7 +203,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetHintParser.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.IWidgetHintParser.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetHintParser.html"
         }
       },
       "version": "",
@@ -217,7 +217,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetHintSanitizer.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.IWidgetHintSanitizer.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetHintSanitizer.html"
         }
       },
       "version": "",
@@ -231,7 +231,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetLocalizer.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.IWidgetLocalizer.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetLocalizer.html"
         }
       },
       "version": "",
@@ -245,7 +245,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetRegistry.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.IWidgetRegistry.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetRegistry.html"
         }
       },
       "version": "",
@@ -259,7 +259,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetSchemaCatalogue.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.IWidgetSchemaCatalogue.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetSchemaCatalogue.html"
         }
       },
       "version": "",
@@ -273,7 +273,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetSseService.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.IWidgetSseService.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetSseService.html"
         }
       },
       "version": "",
@@ -287,7 +287,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetToolsProvider.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.IWidgetToolsProvider.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.IWidgetToolsProvider.html"
         }
       },
       "version": "",
@@ -301,7 +301,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.PayloadValidationException.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.PayloadValidationException.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.PayloadValidationException.html"
         }
       },
       "version": "",
@@ -315,7 +315,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.PayloadValidationReason.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.PayloadValidationReason.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.PayloadValidationReason.html"
         }
       },
       "version": "",
@@ -329,7 +329,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.PublishRateLimitExceededException.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.PublishRateLimitExceededException.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.PublishRateLimitExceededException.html"
         }
       },
       "version": "",
@@ -343,7 +343,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.StreamValidationRules.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.StreamValidationRules.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.StreamValidationRules.html"
         }
       },
       "version": "",
@@ -357,7 +357,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Abstractions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Abstractions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Abstractions.html"
         }
       },
       "version": "",
@@ -371,7 +371,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.Abstractions.AgentDelegate.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.Abstractions.AgentDelegate.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.Abstractions.AgentDelegate.html"
         }
       },
       "version": "",
@@ -385,7 +385,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.Abstractions.IAgent.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.Abstractions.IAgent.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.Abstractions.IAgent.html"
         }
       },
       "version": "",
@@ -399,7 +399,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.Abstractions.IAgentEventDispatcher.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.Abstractions.IAgentEventDispatcher.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.Abstractions.IAgentEventDispatcher.html"
         }
       },
       "version": "",
@@ -413,7 +413,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.Abstractions.IAgentEventHandler.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.Abstractions.IAgentEventHandler.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.Abstractions.IAgentEventHandler.html"
         }
       },
       "version": "",
@@ -427,7 +427,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.Abstractions.IAgentMiddleware.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.Abstractions.IAgentMiddleware.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.Abstractions.IAgentMiddleware.html"
         }
       },
       "version": "",
@@ -441,7 +441,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.Abstractions.IAgentRegistry.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.Abstractions.IAgentRegistry.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.Abstractions.IAgentRegistry.html"
         }
       },
       "version": "",
@@ -455,7 +455,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.Abstractions.IClassifier-1.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.Abstractions.IClassifier-1.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.Abstractions.IClassifier-1.html"
         }
       },
       "version": "",
@@ -469,7 +469,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.Abstractions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.Abstractions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.Abstractions.html"
         }
       },
       "version": "",
@@ -483,7 +483,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.AgentChatResponse.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.AgentChatResponse.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.AgentChatResponse.html"
         }
       },
       "version": "",
@@ -497,7 +497,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.AgentConversationContext.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.AgentConversationContext.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.AgentConversationContext.html"
         }
       },
       "version": "",
@@ -511,7 +511,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.AgentConversationOptions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.AgentConversationOptions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.AgentConversationOptions.html"
         }
       },
       "version": "",
@@ -525,7 +525,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.AgentConversationTurn.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.AgentConversationTurn.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.AgentConversationTurn.html"
         }
       },
       "version": "",
@@ -539,7 +539,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.AgentEvent.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.AgentEvent.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.AgentEvent.html"
         }
       },
       "version": "",
@@ -553,7 +553,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.AgentEventType.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.AgentEventType.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.AgentEventType.html"
         }
       },
       "version": "",
@@ -567,7 +567,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.AgentPipelineBuilder.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.AgentPipelineBuilder.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.AgentPipelineBuilder.html"
         }
       },
       "version": "",
@@ -581,7 +581,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.AgentPipelineTrace.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.AgentPipelineTrace.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.AgentPipelineTrace.html"
         }
       },
       "version": "",
@@ -595,7 +595,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.AgentPipelineTurn.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.AgentPipelineTurn.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.AgentPipelineTurn.html"
         }
       },
       "version": "",
@@ -609,7 +609,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.AgentRegistry.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.AgentRegistry.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.AgentRegistry.html"
         }
       },
       "version": "",
@@ -623,7 +623,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.AgentRegistryOptions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.AgentRegistryOptions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.AgentRegistryOptions.html"
         }
       },
       "version": "",
@@ -637,7 +637,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.AgentServiceCollectionExtensions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.AgentServiceCollectionExtensions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.AgentServiceCollectionExtensions.html"
         }
       },
       "version": "",
@@ -651,7 +651,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.ChatRequest.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.ChatRequest.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.ChatRequest.html"
         }
       },
       "version": "",
@@ -665,7 +665,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.DefaultAgentEventDispatcher.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.DefaultAgentEventDispatcher.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.DefaultAgentEventDispatcher.html"
         }
       },
       "version": "",
@@ -679,7 +679,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.Extensions.AgentPipelineExtensions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.Extensions.AgentPipelineExtensions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.Extensions.AgentPipelineExtensions.html"
         }
       },
       "version": "",
@@ -693,7 +693,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.Extensions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.Extensions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.Extensions.html"
         }
       },
       "version": "",
@@ -707,7 +707,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.IHasMetadata.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.IHasMetadata.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.IHasMetadata.html"
         }
       },
       "version": "",
@@ -721,7 +721,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.html"
         }
       },
       "version": "",
@@ -735,7 +735,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.Middleware.TriageMiddleware.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.Middleware.TriageMiddleware.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.Middleware.TriageMiddleware.html"
         }
       },
       "version": "",
@@ -749,7 +749,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.Middleware.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.Middleware.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.Middleware.html"
         }
       },
       "version": "",
@@ -763,7 +763,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.MultiTurnAgentOrchestrator.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.MultiTurnAgentOrchestrator.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.MultiTurnAgentOrchestrator.html"
         }
       },
       "version": "",
@@ -777,7 +777,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.MultiTurnAgentOrchestratorOptions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.MultiTurnAgentOrchestratorOptions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.MultiTurnAgentOrchestratorOptions.html"
         }
       },
       "version": "",
@@ -791,7 +791,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.TriageAgent-1.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.TriageAgent-1.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.TriageAgent-1.html"
         }
       },
       "version": "",
@@ -805,7 +805,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Agents.html"
+          "relative_path": "api/BbQ.ChatWidgets.Agents.html"
         }
       },
       "version": "",
@@ -819,7 +819,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Endpoints.UserMessageDto.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Endpoints.UserMessageDto.html"
+          "relative_path": "api/BbQ.ChatWidgets.Endpoints.UserMessageDto.html"
         }
       },
       "version": "",
@@ -833,7 +833,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Endpoints.WidgetActionDto.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Endpoints.WidgetActionDto.html"
+          "relative_path": "api/BbQ.ChatWidgets.Endpoints.WidgetActionDto.html"
         }
       },
       "version": "",
@@ -847,7 +847,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Endpoints.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Endpoints.html"
+          "relative_path": "api/BbQ.ChatWidgets.Endpoints.html"
         }
       },
       "version": "",
@@ -861,7 +861,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Exceptions.ThreadNotFoundException.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Exceptions.ThreadNotFoundException.html"
+          "relative_path": "api/BbQ.ChatWidgets.Exceptions.ThreadNotFoundException.html"
         }
       },
       "version": "",
@@ -875,7 +875,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Exceptions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Exceptions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Exceptions.html"
         }
       },
       "version": "",
@@ -889,7 +889,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Extensions.ServiceCollectionExtensions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Extensions.ServiceCollectionExtensions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Extensions.ServiceCollectionExtensions.html"
         }
       },
       "version": "",
@@ -903,7 +903,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions.html"
         }
       },
       "version": "",
@@ -917,7 +917,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Extensions.WidgetRegistryExtensions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Extensions.WidgetRegistryExtensions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Extensions.WidgetRegistryExtensions.html"
         }
       },
       "version": "",
@@ -931,7 +931,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Extensions.WidgetServiceCollectionExtensions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Extensions.WidgetServiceCollectionExtensions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Extensions.WidgetServiceCollectionExtensions.html"
         }
       },
       "version": "",
@@ -945,7 +945,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Extensions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Extensions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Extensions.html"
         }
       },
       "version": "",
@@ -959,7 +959,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ButtonWidget.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ButtonWidget.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ButtonWidget.html"
         }
       },
       "version": "",
@@ -973,7 +973,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.CardWidget.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.CardWidget.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.CardWidget.html"
         }
       },
       "version": "",
@@ -987,7 +987,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ChatMessageExtensions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ChatMessageExtensions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ChatMessageExtensions.html"
         }
       },
       "version": "",
@@ -1001,7 +1001,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ChatMessages.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ChatMessages.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ChatMessages.html"
         }
       },
       "version": "",
@@ -1015,7 +1015,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ChatSummary.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ChatSummary.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ChatSummary.html"
         }
       },
       "version": "",
@@ -1029,7 +1029,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ChatTurn.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ChatTurn.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ChatTurn.html"
         }
       },
       "version": "",
@@ -1043,7 +1043,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ChatWidget.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ChatWidget.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ChatWidget.html"
         }
       },
       "version": "",
@@ -1057,7 +1057,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ChatWidgetConverter.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ChatWidgetConverter.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ChatWidgetConverter.html"
         }
       },
       "version": "",
@@ -1071,7 +1071,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ChatWidgetExtensions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ChatWidgetExtensions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ChatWidgetExtensions.html"
         }
       },
       "version": "",
@@ -1085,7 +1085,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.DatePickerWidget.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.DatePickerWidget.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.DatePickerWidget.html"
         }
       },
       "version": "",
@@ -1099,7 +1099,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.DropdownWidget.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.DropdownWidget.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.DropdownWidget.html"
         }
       },
       "version": "",
@@ -1113,7 +1113,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.FileUploadWidget.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.FileUploadWidget.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.FileUploadWidget.html"
         }
       },
       "version": "",
@@ -1127,7 +1127,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.FormAction.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.FormAction.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.FormAction.html"
         }
       },
       "version": "",
@@ -1141,7 +1141,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.FormField.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.FormField.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.FormField.html"
         }
       },
       "version": "",
@@ -1155,7 +1155,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.FormWidget.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.FormWidget.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.FormWidget.html"
         }
       },
       "version": "",
@@ -1169,7 +1169,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.IWidgetActionCompatibilityValidator.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.IWidgetActionCompatibilityValidator.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.IWidgetActionCompatibilityValidator.html"
         }
       },
       "version": "",
@@ -1183,7 +1183,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.IWidgetSemanticValidator.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.IWidgetSemanticValidator.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.IWidgetSemanticValidator.html"
         }
       },
       "version": "",
@@ -1197,7 +1197,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.IWidgetValidator.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.IWidgetValidator.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.IWidgetValidator.html"
         }
       },
       "version": "",
@@ -1211,7 +1211,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ImageCollectionWidget.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ImageCollectionWidget.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ImageCollectionWidget.html"
         }
       },
       "version": "",
@@ -1225,7 +1225,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ImageItem.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ImageItem.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ImageItem.html"
         }
       },
       "version": "",
@@ -1239,7 +1239,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ImageWidget.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ImageWidget.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ImageWidget.html"
         }
       },
       "version": "",
@@ -1253,7 +1253,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.InputWidget.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.InputWidget.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.InputWidget.html"
         }
       },
       "version": "",
@@ -1267,7 +1267,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.MultiSelectWidget.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.MultiSelectWidget.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.MultiSelectWidget.html"
         }
       },
       "version": "",
@@ -1281,7 +1281,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ProgressBarWidget.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ProgressBarWidget.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ProgressBarWidget.html"
         }
       },
       "version": "",
@@ -1295,7 +1295,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ReportingAxis.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ReportingAxis.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ReportingAxis.html"
         }
       },
       "version": "",
@@ -1309,7 +1309,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ReportingColor.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ReportingColor.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ReportingColor.html"
         }
       },
       "version": "",
@@ -1323,7 +1323,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ReportingColumn.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ReportingColumn.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ReportingColumn.html"
         }
       },
       "version": "",
@@ -1337,7 +1337,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ReportingPresentation.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ReportingPresentation.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ReportingPresentation.html"
         }
       },
       "version": "",
@@ -1351,7 +1351,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ReportingReferenceLine.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ReportingReferenceLine.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ReportingReferenceLine.html"
         }
       },
       "version": "",
@@ -1365,7 +1365,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ReportingSeries.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ReportingSeries.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ReportingSeries.html"
         }
       },
       "version": "",
@@ -1379,7 +1379,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ReportingSettings.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ReportingSettings.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ReportingSettings.html"
         }
       },
       "version": "",
@@ -1393,7 +1393,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ReportingWidget.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ReportingWidget.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ReportingWidget.html"
         }
       },
       "version": "",
@@ -1407,7 +1407,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ReportingWidgetPlacement.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ReportingWidgetPlacement.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ReportingWidgetPlacement.html"
         }
       },
       "version": "",
@@ -1421,7 +1421,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.Serialization.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.Serialization.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.Serialization.html"
         }
       },
       "version": "",
@@ -1435,7 +1435,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.SliderWidget.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.SliderWidget.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.SliderWidget.html"
         }
       },
       "version": "",
@@ -1449,7 +1449,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.StreamChatTurn.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.StreamChatTurn.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.StreamChatTurn.html"
         }
       },
       "version": "",
@@ -1463,7 +1463,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.TextAreaWidget.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.TextAreaWidget.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.TextAreaWidget.html"
         }
       },
       "version": "",
@@ -1477,7 +1477,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ThemeSwitcherWidget.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ThemeSwitcherWidget.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ThemeSwitcherWidget.html"
         }
       },
       "version": "",
@@ -1491,7 +1491,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.ToggleWidget.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.ToggleWidget.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.ToggleWidget.html"
         }
       },
       "version": "",
@@ -1505,7 +1505,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.WidgetDefinition.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.WidgetDefinition.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.WidgetDefinition.html"
         }
       },
       "version": "",
@@ -1519,7 +1519,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.WidgetDiagnosticSeverity.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.WidgetDiagnosticSeverity.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.WidgetDiagnosticSeverity.html"
         }
       },
       "version": "",
@@ -1533,7 +1533,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.WidgetEmissionResult.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.WidgetEmissionResult.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.WidgetEmissionResult.html"
         }
       },
       "version": "",
@@ -1547,7 +1547,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.WidgetGenerationOutcome.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.WidgetGenerationOutcome.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.WidgetGenerationOutcome.html"
         }
       },
       "version": "",
@@ -1561,7 +1561,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.WidgetJsonPatchOperation.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.WidgetJsonPatchOperation.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.WidgetJsonPatchOperation.html"
         }
       },
       "version": "",
@@ -1575,7 +1575,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.WidgetRevisionedState.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.WidgetRevisionedState.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.WidgetRevisionedState.html"
         }
       },
       "version": "",
@@ -1589,7 +1589,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.WidgetStreamEvent.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.WidgetStreamEvent.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.WidgetStreamEvent.html"
         }
       },
       "version": "",
@@ -1603,7 +1603,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.WidgetStreamEventKind.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.WidgetStreamEventKind.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.WidgetStreamEventKind.html"
         }
       },
       "version": "",
@@ -1617,7 +1617,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.WidgetStreamEventKindJsonConverter.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.WidgetStreamEventKindJsonConverter.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.WidgetStreamEventKindJsonConverter.html"
         }
       },
       "version": "",
@@ -1631,7 +1631,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.WidgetTool.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.WidgetTool.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.WidgetTool.html"
         }
       },
       "version": "",
@@ -1645,7 +1645,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.WidgetTransitionOutcome.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.WidgetTransitionOutcome.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.WidgetTransitionOutcome.html"
         }
       },
       "version": "",
@@ -1659,7 +1659,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.WidgetTransitionResult.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.WidgetTransitionResult.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.WidgetTransitionResult.html"
         }
       },
       "version": "",
@@ -1673,7 +1673,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.WidgetValidationCodes.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.WidgetValidationCodes.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.WidgetValidationCodes.html"
         }
       },
       "version": "",
@@ -1687,7 +1687,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.WidgetValidationContext.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.WidgetValidationContext.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.WidgetValidationContext.html"
         }
       },
       "version": "",
@@ -1701,7 +1701,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.WidgetValidationDiagnostic.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.WidgetValidationDiagnostic.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.WidgetValidationDiagnostic.html"
         }
       },
       "version": "",
@@ -1715,7 +1715,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.WidgetValidationResult.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.WidgetValidationResult.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.WidgetValidationResult.html"
         }
       },
       "version": "",
@@ -1729,7 +1729,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.WidgetValidationStage.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.WidgetValidationStage.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.WidgetValidationStage.html"
         }
       },
       "version": "",
@@ -1743,7 +1743,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Models.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Models.html"
+          "relative_path": "api/BbQ.ChatWidgets.Models.html"
         }
       },
       "version": "",
@@ -1757,7 +1757,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Options.WidgetGenerationMode.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Options.WidgetGenerationMode.html"
+          "relative_path": "api/BbQ.ChatWidgets.Options.WidgetGenerationMode.html"
         }
       },
       "version": "",
@@ -1771,7 +1771,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Options.WidgetRegistryOptions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Options.WidgetRegistryOptions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Options.WidgetRegistryOptions.html"
         }
       },
       "version": "",
@@ -1785,7 +1785,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Options.WidgetSnapshotPolicy.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Options.WidgetSnapshotPolicy.html"
+          "relative_path": "api/BbQ.ChatWidgets.Options.WidgetSnapshotPolicy.html"
         }
       },
       "version": "",
@@ -1799,7 +1799,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Options.WidgetSseOptions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Options.WidgetSseOptions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Options.WidgetSseOptions.html"
         }
       },
       "version": "",
@@ -1813,7 +1813,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Options.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Options.html"
+          "relative_path": "api/BbQ.ChatWidgets.Options.html"
         }
       },
       "version": "",
@@ -1827,7 +1827,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Renderers.ReportingHtml.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Renderers.ReportingHtml.html"
+          "relative_path": "api/BbQ.ChatWidgets.Renderers.ReportingHtml.html"
         }
       },
       "version": "",
@@ -1841,7 +1841,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Renderers.SsrWidgetRenderer.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Renderers.SsrWidgetRenderer.html"
+          "relative_path": "api/BbQ.ChatWidgets.Renderers.SsrWidgetRenderer.html"
         }
       },
       "version": "",
@@ -1855,7 +1855,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Renderers.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Renderers.html"
+          "relative_path": "api/BbQ.ChatWidgets.Renderers.html"
         }
       },
       "version": "",
@@ -1869,7 +1869,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.IReportingGridSource.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.IReportingGridSource.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.IReportingGridSource.html"
         }
       },
       "version": "",
@@ -1883,7 +1883,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.IReportingInputSource.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.IReportingInputSource.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.IReportingInputSource.html"
         }
       },
       "version": "",
@@ -1897,7 +1897,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.IReportingInputValidationSource.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.IReportingInputValidationSource.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.IReportingInputValidationSource.html"
         }
       },
       "version": "",
@@ -1911,7 +1911,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.IReportingSource.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.IReportingSource.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.IReportingSource.html"
         }
       },
       "version": "",
@@ -1925,7 +1925,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.IReportingStore.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.IReportingStore.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.IReportingStore.html"
         }
       },
       "version": "",
@@ -1939,7 +1939,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportCalendar.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportCalendar.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportCalendar.html"
         }
       },
       "version": "",
@@ -1953,7 +1953,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportColumn.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportColumn.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportColumn.html"
         }
       },
       "version": "",
@@ -1967,7 +1967,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportDataset.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportDataset.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportDataset.html"
         }
       },
       "version": "",
@@ -1981,7 +1981,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportDefinition.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportDefinition.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportDefinition.html"
         }
       },
       "version": "",
@@ -1995,7 +1995,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportField.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportField.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportField.html"
         }
       },
       "version": "",
@@ -2009,7 +2009,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportFilter.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportFilter.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportFilter.html"
         }
       },
       "version": "",
@@ -2023,7 +2023,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportGridCapabilities.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportGridCapabilities.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportGridCapabilities.html"
         }
       },
       "version": "",
@@ -2037,7 +2037,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportGridFilter.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportGridFilter.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportGridFilter.html"
         }
       },
       "version": "",
@@ -2051,7 +2051,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportGridPage.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportGridPage.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportGridPage.html"
         }
       },
       "version": "",
@@ -2065,7 +2065,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportGridPageRequest.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportGridPageRequest.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportGridPageRequest.html"
         }
       },
       "version": "",
@@ -2079,7 +2079,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportGridRow.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportGridRow.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportGridRow.html"
         }
       },
       "version": "",
@@ -2093,7 +2093,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportInput.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportInput.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportInput.html"
         }
       },
       "version": "",
@@ -2107,7 +2107,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportInputBinding.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportInputBinding.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportInputBinding.html"
         }
       },
       "version": "",
@@ -2121,7 +2121,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportInputOption.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportInputOption.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportInputOption.html"
         }
       },
       "version": "",
@@ -2135,7 +2135,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportInputOptionsRequest.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportInputOptionsRequest.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportInputOptionsRequest.html"
         }
       },
       "version": "",
@@ -2149,7 +2149,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportInputRole.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportInputRole.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportInputRole.html"
         }
       },
       "version": "",
@@ -2163,7 +2163,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportInputSelection.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportInputSelection.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportInputSelection.html"
         }
       },
       "version": "",
@@ -2177,7 +2177,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportInputType.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportInputType.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportInputType.html"
         }
       },
       "version": "",
@@ -2191,7 +2191,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportInputValue.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportInputValue.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportInputValue.html"
         }
       },
       "version": "",
@@ -2205,7 +2205,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportInputValueConverter.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportInputValueConverter.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportInputValueConverter.html"
         }
       },
       "version": "",
@@ -2219,7 +2219,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportLayout.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportLayout.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportLayout.html"
         }
       },
       "version": "",
@@ -2233,7 +2233,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportMode.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportMode.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportMode.html"
         }
       },
       "version": "",
@@ -2247,7 +2247,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportPlacement.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportPlacement.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportPlacement.html"
         }
       },
       "version": "",
@@ -2261,7 +2261,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportQuery.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportQuery.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportQuery.html"
         }
       },
       "version": "",
@@ -2275,7 +2275,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportRow.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportRow.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportRow.html"
         }
       },
       "version": "",
@@ -2289,7 +2289,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportScope.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportScope.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportScope.html"
         }
       },
       "version": "",
@@ -2303,7 +2303,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportTile.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportTile.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportTile.html"
         }
       },
       "version": "",
@@ -2317,7 +2317,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportVariant.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportVariant.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportVariant.html"
         }
       },
       "version": "",
@@ -2331,7 +2331,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportingEndpoints.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportingEndpoints.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportingEndpoints.html"
         }
       },
       "version": "",
@@ -2345,7 +2345,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportingFilterCatalog.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportingFilterCatalog.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportingFilterCatalog.html"
         }
       },
       "version": "",
@@ -2359,7 +2359,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportingLayouts.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportingLayouts.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportingLayouts.html"
         }
       },
       "version": "",
@@ -2373,7 +2373,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ReportingServiceCollectionExtensions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ReportingServiceCollectionExtensions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ReportingServiceCollectionExtensions.html"
         }
       },
       "version": "",
@@ -2387,7 +2387,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ResolvedReportLayout.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ResolvedReportLayout.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ResolvedReportLayout.html"
         }
       },
       "version": "",
@@ -2401,7 +2401,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.ResolvedReportPlacement.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.ResolvedReportPlacement.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.ResolvedReportPlacement.html"
         }
       },
       "version": "",
@@ -2415,7 +2415,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.SavedReport.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.SavedReport.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.SavedReport.html"
         }
       },
       "version": "",
@@ -2429,7 +2429,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Reporting.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Reporting.html"
+          "relative_path": "api/BbQ.ChatWidgets.Reporting.html"
         }
       },
       "version": "",
@@ -2443,7 +2443,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.BuiltInWidgetSemanticValidator.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.BuiltInWidgetSemanticValidator.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.BuiltInWidgetSemanticValidator.html"
         }
       },
       "version": "",
@@ -2457,7 +2457,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.ChatWidgetService.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.ChatWidgetService.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.ChatWidgetService.html"
         }
       },
       "version": "",
@@ -2471,7 +2471,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.DefaultAIToolsProvider.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.DefaultAIToolsProvider.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.DefaultAIToolsProvider.html"
         }
       },
       "version": "",
@@ -2485,7 +2485,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.DefaultChatHistorySummarizer.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.DefaultChatHistorySummarizer.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.DefaultChatHistorySummarizer.html"
         }
       },
       "version": "",
@@ -2499,7 +2499,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.DefaultStreamPayloadValidator.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.DefaultStreamPayloadValidator.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.DefaultStreamPayloadValidator.html"
         }
       },
       "version": "",
@@ -2513,7 +2513,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.DefaultThreadPersonaStore.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.DefaultThreadPersonaStore.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.DefaultThreadPersonaStore.html"
         }
       },
       "version": "",
@@ -2527,7 +2527,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.DefaultThreadService.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.DefaultThreadService.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.DefaultThreadService.html"
         }
       },
       "version": "",
@@ -2541,7 +2541,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.DefaultWidgetActionHandlerResolver.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.DefaultWidgetActionHandlerResolver.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.DefaultWidgetActionHandlerResolver.html"
         }
       },
       "version": "",
@@ -2555,7 +2555,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.DefaultWidgetHintParser.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.DefaultWidgetHintParser.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.DefaultWidgetHintParser.html"
         }
       },
       "version": "",
@@ -2569,7 +2569,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.DefaultWidgetToolsProvider.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.DefaultWidgetToolsProvider.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.DefaultWidgetToolsProvider.html"
         }
       },
       "version": "",
@@ -2583,7 +2583,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.DefaultWidgetValidator.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.DefaultWidgetValidator.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.DefaultWidgetValidator.html"
         }
       },
       "version": "",
@@ -2597,7 +2597,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.EmitWidgetsAIFunction.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.EmitWidgetsAIFunction.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.EmitWidgetsAIFunction.html"
         }
       },
       "version": "",
@@ -2611,7 +2611,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.WidgetActionMetadata.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.WidgetActionMetadata.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.WidgetActionMetadata.html"
         }
       },
       "version": "",
@@ -2625,7 +2625,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.WidgetActionRegistry.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.WidgetActionRegistry.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.WidgetActionRegistry.html"
         }
       },
       "version": "",
@@ -2639,7 +2639,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.WidgetJsonPatch.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.WidgetJsonPatch.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.WidgetJsonPatch.html"
         }
       },
       "version": "",
@@ -2653,7 +2653,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.WidgetRegistry.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.WidgetRegistry.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.WidgetRegistry.html"
         }
       },
       "version": "",
@@ -2667,7 +2667,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.WidgetSchemaCatalogue.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.WidgetSchemaCatalogue.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.WidgetSchemaCatalogue.html"
         }
       },
       "version": "",
@@ -2681,7 +2681,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.WidgetSseService.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.WidgetSseService.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.WidgetSseService.html"
         }
       },
       "version": "",
@@ -2695,7 +2695,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.WidgetStreamEventFactory.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.WidgetStreamEventFactory.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.WidgetStreamEventFactory.html"
         }
       },
       "version": "",
@@ -2709,7 +2709,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Services.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Services.html"
+          "relative_path": "api/BbQ.ChatWidgets.Services.html"
         }
       },
       "version": "",
@@ -2723,7 +2723,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Workflows.DecisionRoute.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Workflows.DecisionRoute.html"
+          "relative_path": "api/BbQ.ChatWidgets.Workflows.DecisionRoute.html"
         }
       },
       "version": "",
@@ -2737,7 +2737,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Workflows.DecisionStep.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Workflows.DecisionStep.html"
+          "relative_path": "api/BbQ.ChatWidgets.Workflows.DecisionStep.html"
         }
       },
       "version": "",
@@ -2751,7 +2751,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Workflows.DecisionWorkflow.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Workflows.DecisionWorkflow.html"
+          "relative_path": "api/BbQ.ChatWidgets.Workflows.DecisionWorkflow.html"
         }
       },
       "version": "",
@@ -2765,7 +2765,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.html"
+          "relative_path": "api/BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions.html"
         }
       },
       "version": "",
@@ -2779,7 +2779,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowChoice.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Workflows.WorkflowChoice.html"
+          "relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowChoice.html"
         }
       },
       "version": "",
@@ -2793,7 +2793,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowNode.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Workflows.WorkflowNode.html"
+          "relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowNode.html"
         }
       },
       "version": "",
@@ -2807,7 +2807,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowStepChoice.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Workflows.WorkflowStepChoice.html"
+          "relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowStepChoice.html"
         }
       },
       "version": "",
@@ -2821,7 +2821,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowStepState.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Workflows.WorkflowStepState.html"
+          "relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowStepState.html"
         }
       },
       "version": "",
@@ -2835,7 +2835,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowWidget.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Workflows.WorkflowWidget.html"
+          "relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowWidget.html"
         }
       },
       "version": "",
@@ -2849,7 +2849,7 @@
       "source_relative_path": "api/BbQ.ChatWidgets.Workflows.yml",
       "output": {
         ".html": {
-          "relative_path": "BbQ.ChatWidgets.Workflows.html"
+          "relative_path": "api/BbQ.ChatWidgets.Workflows.html"
         }
       },
       "version": "",
@@ -2857,6 +2857,19 @@
       "IsMRef": true,
       "Title": "BbQ.ChatWidgets.Workflows",
       "Summary": null
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".json": {
+          "relative_path": "api/toc.json"
+        },
+        ".html": {
+          "relative_path": "api/toc.html"
+        }
+      },
+      "version": ""
     },
     {
       "type": "Conceptual",
@@ -3302,11 +3315,11 @@
       "type": "Toc",
       "source_relative_path": "docs_src/toc.yml",
       "output": {
-        ".html": {
-          "relative_path": "toc.html"
-        },
         ".json": {
           "relative_path": "toc.json"
+        },
+        ".html": {
+          "relative_path": "toc.html"
         }
       },
       "version": ""

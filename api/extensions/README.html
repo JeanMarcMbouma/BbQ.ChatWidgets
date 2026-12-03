@@ -15,7 +15,7 @@
       <link rel="stylesheet" href="../../styles/docfx.css">
       <link rel="stylesheet" href="../../styles/main.css">
       <meta property="docfx:navrel" content="../../toc.html">
-      <meta property="docfx:tocrel" content="../../toc.html">
+      <meta property="docfx:tocrel" content="../toc.html">
     
     <meta property="docfx:rel" content="../../">
     
@@ -67,7 +67,14 @@
         </div>
       </div>
       <div role="main" class="container body-content hide-when-search">
-        <div class="article row grid">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
           <div class="col-md-10">
             <article class="content wrap" id="_content" data-uid="">
 <h1 id="api-extensions">API Extensions</h1>
@@ -75,9 +82,9 @@
 <p>The extension methods in this library help bootstrap the services and wire up serialization rules for the widget registry.</p>
 <h2 id="extension-classes">Extension Classes</h2>
 <ul>
-<li><a href="../BbQ.ChatWidgets.Extensions.ServiceCollectionExtensions.html">ServiceCollectionExtensions</a> - Service registration and configuration extensions</li>
-<li><a href="../BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions.html">WidgetActionHandlerExtensions</a> - Extensions for widget action handlers</li>
-<li><a href="../BbQ.ChatWidgets.Extensions.WidgetRegistryExtensions.html">WidgetRegistryExtensions</a> - Extensions for widget registry operations</li>
+<li><a class="xref" href="../BbQ.ChatWidgets.Extensions.ServiceCollectionExtensions.html">ServiceCollectionExtensions</a> - Service registration and configuration extensions</li>
+<li><a class="xref" href="../BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions.html">WidgetActionHandlerExtensions</a> - Extensions for widget action handlers</li>
+<li><a class="xref" href="../BbQ.ChatWidgets.Extensions.WidgetRegistryExtensions.html">WidgetRegistryExtensions</a> - Extensions for widget registry operations</li>
 </ul>
 <p>For a complete list of extension methods, see the <a href="../toc.html">API Reference TOC</a>.</p>
 

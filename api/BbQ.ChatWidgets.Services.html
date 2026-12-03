@@ -10,11 +10,11 @@
       <meta name="title" content="Namespace BbQ.ChatWidgets.Services | BbQ.ChatWidgets ">
     
     
-      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="shortcut icon" href="../assets/chatwidgets-mark.svg">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
       <link rel="stylesheet" href="../styles/main.css">
-      <meta property="docfx:navrel" content="">
+      <meta property="docfx:navrel" content="../toc.html">
       <meta property="docfx:tocrel" content="toc.html">
     
     <meta property="docfx:rel" content="../">
@@ -33,9 +33,9 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
+              <a class="navbar-brand chatwidgets-brand" href="../index.html">
+                <img src="../assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -85,6 +85,9 @@
     <h3 id="classes">
 Classes
 </h3>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Services.BuiltInWidgetSemanticValidator.html">BuiltInWidgetSemanticValidator</a></h4>
+      <section><p>Validates cross-property invariants for built-in widgets.</p>
+</section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Services.ChatWidgetService.html">ChatWidgetService</a></h4>
       <section><p>Orchestrates chat widget interactions by managing message processing, widget tool availability,
 and conversation threading.</p>
@@ -92,14 +95,21 @@ and conversation threading.</p>
       <h4><a class="xref" href="BbQ.ChatWidgets.Services.DefaultAIToolsProvider.html">DefaultAIToolsProvider</a></h4>
       <section><p>Provides default AI tools for the chat widget system.</p>
 </section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Services.DefaultChatHistorySummarizer.html">DefaultChatHistorySummarizer</a></h4>
+      <section><p>Default implementation of <a class="xref" href="BbQ.ChatWidgets.Abstractions.IChatHistorySummarizer.html">IChatHistorySummarizer</a> using an AI chat client.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Services.DefaultStreamPayloadValidator.html">DefaultStreamPayloadValidator</a></h4>
+      <section><p>Default implementation of <a class="xref" href="BbQ.ChatWidgets.Abstractions.IStreamPayloadValidator.html">IStreamPayloadValidator</a> that enforces payload size
+and publish rate limits to prevent Denial-of-Service attacks.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Services.DefaultThreadPersonaStore.html">DefaultThreadPersonaStore</a></h4>
+      <section><p>In-memory implementation of <a class="xref" href="BbQ.ChatWidgets.Abstractions.IThreadPersonaStore.html">IThreadPersonaStore</a>.</p>
+</section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Services.DefaultThreadService.html">DefaultThreadService</a></h4>
       <section><p>In-memory implementation of <a class="xref" href="BbQ.ChatWidgets.Abstractions.IThreadService.html">IThreadService</a>.</p>
 </section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Services.DefaultWidgetActionHandlerResolver.html">DefaultWidgetActionHandlerResolver</a></h4>
       <section><p>Default implementation of <a class="xref" href="BbQ.ChatWidgets.Abstractions.IWidgetActionHandlerResolver.html">IWidgetActionHandlerResolver</a>.</p>
-</section>
-      <h4><a class="xref" href="BbQ.ChatWidgets.Services.DefaultWidgetActionRegistry.html">DefaultWidgetActionRegistry</a></h4>
-      <section><p>Default in-memory implementation of <a class="xref" href="BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry.html">IWidgetActionRegistry</a>.</p>
 </section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Services.DefaultWidgetHintParser.html">DefaultWidgetHintParser</a></h4>
       <section><p>Default implementation of <a class="xref" href="BbQ.ChatWidgets.Abstractions.IWidgetHintParser.html">IWidgetHintParser</a> that extracts widget definitions
@@ -109,22 +119,33 @@ from AI model output using XML-style markers.</p>
       <section><p>Default implementation of <a class="xref" href="BbQ.ChatWidgets.Abstractions.IWidgetToolsProvider.html">IWidgetToolsProvider</a> that provides AI tools
 for all available widget instances registered in the widget registry.</p>
 </section>
-      <h4><a class="xref" href="BbQ.ChatWidgets.Services.WidgetActionHandlerExtensions.html">WidgetActionHandlerExtensions</a></h4>
-      <section><p>Extension methods for registering typed action handlers.</p>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Services.DefaultWidgetValidator.html">DefaultWidgetValidator</a></h4>
+      <section><p>Default layered validator for model-authored widget candidates.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Services.EmitWidgetsAIFunction.html">EmitWidgetsAIFunction</a></h4>
+      <section><p>Invocable model tool that accepts complete widget states constrained by the
+canonical widget schema catalogue.</p>
 </section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Services.WidgetActionMetadata.html">WidgetActionMetadata</a></h4>
       <section><p>Default implementation of <a class="xref" href="BbQ.ChatWidgets.Abstractions.IWidgetActionMetadata.html">IWidgetActionMetadata</a>.</p>
 </section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Services.WidgetActionRegistry.html">WidgetActionRegistry</a></h4>
+      <section><p>Default in-memory implementation of <a class="xref" href="BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry.html">IWidgetActionRegistry</a>.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Services.WidgetJsonPatch.html">WidgetJsonPatch</a></h4>
+      <section><p>Creates deterministic RFC 6902 patches from validated complete widget states.</p>
+</section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Services.WidgetRegistry.html">WidgetRegistry</a></h4>
       <section><p>Central registry for widget instances.</p>
 </section>
-      <h4><a class="xref" href="BbQ.ChatWidgets.Services.WidgetRegistryExtensions.html">WidgetRegistryExtensions</a></h4>
-      <section><p>Extension methods for convenient widget registration.</p>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Services.WidgetSchemaCatalogue.html">WidgetSchemaCatalogue</a></h4>
+      <section><p>Immutable catalogue of canonical widget schemas.</p>
 </section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Services.WidgetSseService.html">WidgetSseService</a></h4>
-      <section><p>Service that manages Server-Sent Events (SSE) subscriptions and publishing
-for named widget streams. Each connected client receives JSON payloads as
-SSE <code>data:</code> messages.</p>
+      <section><p>Bounded, replayable SSE transport for widget protocol events.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Services.WidgetStreamEventFactory.html">WidgetStreamEventFactory</a></h4>
+      <section><p>Produces server-owned stream events from validated complete widget states.</p>
 </section>
 
 

@@ -10,11 +10,11 @@
       <meta name="title" content="Class InterAgentCommunicationContext | BbQ.ChatWidgets ">
     
     <meta name="description" content="Context for facilitating communication between agents in the pipeline.">
-      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="shortcut icon" href="../assets/chatwidgets-mark.svg">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
       <link rel="stylesheet" href="../styles/main.css">
-      <meta property="docfx:navrel" content="">
+      <meta property="docfx:navrel" content="../toc.html">
       <meta property="docfx:tocrel" content="toc.html">
     
     <meta property="docfx:rel" content="../">
@@ -33,9 +33,9 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
+              <a class="navbar-brand chatwidgets-brand" href="../index.html">
+                <img src="../assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -125,7 +125,7 @@ results, routing decisions, and previous agent outputs.</p>
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext__ctor_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.#ctor*"></a>
   <h4 id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext__ctor" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.#ctor">InterAgentCommunicationContext()</h4>
@@ -139,7 +139,7 @@ results, routing decisions, and previous agent outputs.</p>
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_GetClassification_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.GetClassification*"></a>
   <h4 id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_GetClassification__1_BbQ_ChatWidgets_Agents_ChatRequest_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.GetClassification``1(BbQ.ChatWidgets.Agents.ChatRequest)">GetClassification&lt;TCategory&gt;(ChatRequest)</h4>
@@ -202,7 +202,54 @@ results, routing decisions, and previous agent outputs.</p>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
+  </span>
+  <a id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_GetPersona_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.GetPersona*"></a>
+  <h4 id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_GetPersona_BbQ_ChatWidgets_Agents_ChatRequest_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.GetPersona(BbQ.ChatWidgets.Agents.ChatRequest)">GetPersona(ChatRequest)</h4>
+  <div class="markdown level1 summary"><p>Gets the persona override from the request metadata.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string? GetPersona(ChatRequest request)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="BbQ.ChatWidgets.Agents.ChatRequest.html">ChatRequest</a></td>
+        <td><span class="parametername">request</span></td>
+        <td><p>The chat request.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><p>The persona override, or null if not set.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_GetPreviousResult_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.GetPreviousResult*"></a>
   <h4 id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_GetPreviousResult_BbQ_ChatWidgets_Agents_ChatRequest_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.GetPreviousResult(BbQ.ChatWidgets.Agents.ChatRequest)">GetPreviousResult(ChatRequest)</h4>
@@ -249,7 +296,7 @@ results, routing decisions, and previous agent outputs.</p>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_GetRoutedAgent_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.GetRoutedAgent*"></a>
   <h4 id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_GetRoutedAgent_BbQ_ChatWidgets_Agents_ChatRequest_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.GetRoutedAgent(BbQ.ChatWidgets.Agents.ChatRequest)">GetRoutedAgent(ChatRequest)</h4>
@@ -296,7 +343,7 @@ results, routing decisions, and previous agent outputs.</p>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_GetUserMessage_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.GetUserMessage*"></a>
   <h4 id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_GetUserMessage_BbQ_ChatWidgets_Agents_ChatRequest_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.GetUserMessage(BbQ.ChatWidgets.Agents.ChatRequest)">GetUserMessage(ChatRequest)</h4>
@@ -343,7 +390,7 @@ results, routing decisions, and previous agent outputs.</p>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_SetClassification_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.SetClassification*"></a>
   <h4 id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_SetClassification__1_BbQ_ChatWidgets_Agents_ChatRequest___0_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.SetClassification``1(BbQ.ChatWidgets.Agents.ChatRequest,``0)">SetClassification&lt;TCategory&gt;(ChatRequest, TCategory)</h4>
@@ -396,7 +443,44 @@ results, routing decisions, and previous agent outputs.</p>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
+  </span>
+  <a id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_SetPersona_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.SetPersona*"></a>
+  <h4 id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_SetPersona_BbQ_ChatWidgets_Agents_ChatRequest_System_String_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.SetPersona(BbQ.ChatWidgets.Agents.ChatRequest,System.String)">SetPersona(ChatRequest, string)</h4>
+  <div class="markdown level1 summary"><p>Sets the persona override in the request metadata.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SetPersona(ChatRequest request, string persona)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="BbQ.ChatWidgets.Agents.ChatRequest.html">ChatRequest</a></td>
+        <td><span class="parametername">request</span></td>
+        <td><p>The chat request.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">persona</span></td>
+        <td><p>The persona text. Use empty string to clear persona.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_SetPreviousResult_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.SetPreviousResult*"></a>
   <h4 id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_SetPreviousResult_BbQ_ChatWidgets_Agents_ChatRequest_System_Object_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.SetPreviousResult(BbQ.ChatWidgets.Agents.ChatRequest,System.Object)">SetPreviousResult(ChatRequest, object)</h4>
@@ -433,7 +517,7 @@ results, routing decisions, and previous agent outputs.</p>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_SetRoutedAgent_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.SetRoutedAgent*"></a>
   <h4 id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_SetRoutedAgent_BbQ_ChatWidgets_Agents_ChatRequest_System_String_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.SetRoutedAgent(BbQ.ChatWidgets.Agents.ChatRequest,System.String)">SetRoutedAgent(ChatRequest, string)</h4>
@@ -470,7 +554,7 @@ results, routing decisions, and previous agent outputs.</p>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_SetUserMessage_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.SetUserMessage*"></a>
   <h4 id="BbQ_ChatWidgets_Agents_InterAgentCommunicationContext_SetUserMessage_BbQ_ChatWidgets_Agents_ChatRequest_System_String_" data-uid="BbQ.ChatWidgets.Agents.InterAgentCommunicationContext.SetUserMessage(BbQ.ChatWidgets.Agents.ChatRequest,System.String)">SetUserMessage(ChatRequest, string)</h4>
@@ -514,7 +598,7 @@ results, routing decisions, and previous agent outputs.</p>
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Agents/InterAgentCommunicationContext.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

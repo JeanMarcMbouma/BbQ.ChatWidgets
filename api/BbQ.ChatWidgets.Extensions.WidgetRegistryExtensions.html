@@ -10,7 +10,7 @@
       <meta name="title" content="Class WidgetRegistryExtensions | BbQ.ChatWidgets ">
     
     <meta name="description" content="Extension methods for convenient widget registration.">
-      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="shortcut icon" href="../assets/chatwidgets-mark.svg">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
       <link rel="stylesheet" href="../styles/main.css">
@@ -33,9 +33,9 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
+              <a class="navbar-brand chatwidgets-brand" href="../index.html">
+                <img src="../assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -123,7 +123,7 @@
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/copilot/fix-docfx-toc-issues/BbQ.ChatWidgets/Extensions/WidgetRegistryExtensions.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Extensions/WidgetRegistryExtensions.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Extensions_WidgetRegistryExtensions_GetSummary_" data-uid="BbQ.ChatWidgets.Extensions.WidgetRegistryExtensions.GetSummary*"></a>
   <h4 id="BbQ_ChatWidgets_Extensions_WidgetRegistryExtensions_GetSummary_BbQ_ChatWidgets_Abstractions_IWidgetRegistry_" data-uid="BbQ.ChatWidgets.Extensions.WidgetRegistryExtensions.GetSummary(BbQ.ChatWidgets.Abstractions.IWidgetRegistry)">GetSummary(IWidgetRegistry)</h4>
@@ -170,7 +170,7 @@
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/copilot/fix-docfx-toc-issues/BbQ.ChatWidgets/Extensions/WidgetRegistryExtensions.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Extensions/WidgetRegistryExtensions.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Extensions_WidgetRegistryExtensions_RegisterCustom_" data-uid="BbQ.ChatWidgets.Extensions.WidgetRegistryExtensions.RegisterCustom*"></a>
   <h4 id="BbQ_ChatWidgets_Extensions_WidgetRegistryExtensions_RegisterCustom_BbQ_ChatWidgets_Abstractions_IWidgetRegistry_BbQ_ChatWidgets_Models_ChatWidget_System_String_" data-uid="BbQ.ChatWidgets.Extensions.WidgetRegistryExtensions.RegisterCustom(BbQ.ChatWidgets.Abstractions.IWidgetRegistry,BbQ.ChatWidgets.Models.ChatWidget,System.String)">RegisterCustom(IWidgetRegistry, ChatWidget, string?)</h4>
@@ -219,7 +219,7 @@ registry.RegisterCustom(customWidget, "custom_type");  // Uses custom type ID</c
 
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/copilot/fix-docfx-toc-issues/BbQ.ChatWidgets/Extensions/WidgetRegistryExtensions.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Extensions/WidgetRegistryExtensions.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Extensions_WidgetRegistryExtensions_RegisterMultiple_" data-uid="BbQ.ChatWidgets.Extensions.WidgetRegistryExtensions.RegisterMultiple*"></a>
   <h4 id="BbQ_ChatWidgets_Extensions_WidgetRegistryExtensions_RegisterMultiple_BbQ_ChatWidgets_Abstractions_IWidgetRegistry_System_Action_BbQ_ChatWidgets_Abstractions_IWidgetRegistry____" data-uid="BbQ.ChatWidgets.Extensions.WidgetRegistryExtensions.RegisterMultiple(BbQ.ChatWidgets.Abstractions.IWidgetRegistry,System.Action{BbQ.ChatWidgets.Abstractions.IWidgetRegistry}[])">RegisterMultiple(IWidgetRegistry, params Action&lt;IWidgetRegistry&gt;[])</h4>
@@ -257,9 +257,9 @@ registry.RegisterCustom(customWidget, "custom_type");  // Uses custom type ID</c
   <h5 id="BbQ_ChatWidgets_Extensions_WidgetRegistryExtensions_RegisterMultiple_BbQ_ChatWidgets_Abstractions_IWidgetRegistry_System_Action_BbQ_ChatWidgets_Abstractions_IWidgetRegistry_____examples">Examples</h5>
   <pre><code class="lang-csharp">var registry = services.GetRequiredService&lt;IWidgetRegistry&gt;();
 registry.RegisterMultiple(
-    r =&gt; r.Register("widget1", new Widget1("Label", "action")),
-    r =&gt; r.Register("widget2", new Widget2("Label", "action")),
-    r =&gt; r.Register("widget3", new Widget3("Label", "action"))
+    r =&gt; r.Register(new Widget1("Label", "action"), "widget1"),
+    r =&gt; r.Register(new Widget2("Label", "action"), "widget2"),
+    r =&gt; r.Register(new Widget3("Label", "action"), "widget3")
 );</code></pre>
 
 
@@ -271,7 +271,7 @@ registry.RegisterMultiple(
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/copilot/fix-docfx-toc-issues/BbQ.ChatWidgets/Extensions/WidgetRegistryExtensions.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Extensions/WidgetRegistryExtensions.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

@@ -10,11 +10,11 @@
       <meta name="title" content="Namespace BbQ.ChatWidgets.Abstractions | BbQ.ChatWidgets ">
     
     
-      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="shortcut icon" href="../assets/chatwidgets-mark.svg">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
       <link rel="stylesheet" href="../styles/main.css">
-      <meta property="docfx:navrel" content="">
+      <meta property="docfx:navrel" content="../toc.html">
       <meta property="docfx:tocrel" content="toc.html">
     
     <meta property="docfx:rel" content="../">
@@ -33,9 +33,9 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
+              <a class="navbar-brand chatwidgets-brand" href="../index.html">
+                <img src="../assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -82,6 +82,18 @@
   <div class="markdown level0 summary"></div>
   <div class="markdown level0 conceptual"></div>
   <div class="markdown level0 remarks"></div>
+    <h3 id="classes">
+Classes
+</h3>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Abstractions.PayloadValidationException.html">PayloadValidationException</a></h4>
+      <section><p>Exception thrown when a payload fails validation.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Abstractions.PublishRateLimitExceededException.html">PublishRateLimitExceededException</a></h4>
+      <section><p>Exception thrown when a publisher exceeds the allowed publish rate.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Abstractions.StreamValidationRules.html">StreamValidationRules</a></h4>
+      <section><p>Defines validation rules for a specific stream to prevent DoS attacks.</p>
+</section>
     <h3 id="interfaces">
 Interfaces
 </h3>
@@ -94,8 +106,18 @@ Interfaces
       <h4><a class="xref" href="BbQ.ChatWidgets.Abstractions.IActionWidgetActionHandler-2.html">IActionWidgetActionHandler&lt;TWidgetAction, T&gt;</a></h4>
       <section><p>Handles a specific widget action with type-safe payload processing.</p>
 </section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Abstractions.IChatHistorySummarizer.html">IChatHistorySummarizer</a></h4>
+      <section><p>Defines the contract for summarizing chat conversation history.</p>
+</section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Abstractions.IRecyclableWidget.html">IRecyclableWidget</a></h4>
       <section><p>Interface for widgets that need to perform cleanup or resource deallocation.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Abstractions.IStreamPayloadValidator.html">IStreamPayloadValidator</a></h4>
+      <section><p>Defines validation criteria for SSE stream payloads to prevent Denial-of-Service (DoS) attacks.
+Implementations must validate payload size, frequency, and content to ensure fair resource usage.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Abstractions.IThreadPersonaStore.html">IThreadPersonaStore</a></h4>
+      <section><p>Stores per-thread AI persona overrides.</p>
 </section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Abstractions.IThreadService.html">IThreadService</a></h4>
       <section><p>Defines the contract for managing conversation threads and message history.</p>
@@ -124,10 +146,20 @@ Interfaces
       <h4><a class="xref" href="BbQ.ChatWidgets.Abstractions.IWidgetRegistry.html">IWidgetRegistry</a></h4>
       <section><p>Central registry for widget instances and their tools.</p>
 </section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Abstractions.IWidgetSchemaCatalogue.html">IWidgetSchemaCatalogue</a></h4>
+      <section><p>Read-only source of canonical widget schema definitions.</p>
+</section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Abstractions.IWidgetSseService.html">IWidgetSseService</a></h4>
-      <section></section>
+      <section><p>Service for managing Server-Sent Events (SSE) for widget updates.</p>
+</section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Abstractions.IWidgetToolsProvider.html">IWidgetToolsProvider</a></h4>
       <section><p>Defines the contract for providing AI tool definitions for all available widget types.</p>
+</section>
+    <h3 id="enums">
+Enums
+</h3>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Abstractions.PayloadValidationReason.html">PayloadValidationReason</a></h4>
+      <section><p>Specifies the reason a payload failed validation.</p>
 </section>
 
 

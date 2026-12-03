@@ -10,11 +10,11 @@
       <meta name="title" content="Class WidgetRegistry | BbQ.ChatWidgets ">
     
     <meta name="description" content="Central registry for widget instances.">
-      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="shortcut icon" href="../assets/chatwidgets-mark.svg">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
       <link rel="stylesheet" href="../styles/main.css">
-      <meta property="docfx:navrel" content="">
+      <meta property="docfx:navrel" content="../toc.html">
       <meta property="docfx:tocrel" content="toc.html">
     
     <meta property="docfx:rel" content="../">
@@ -33,9 +33,9 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
+              <a class="navbar-brand chatwidgets-brand" href="../index.html">
+                <img src="../assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -132,7 +132,7 @@ becomes the template used to generate AI tools.</p>
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Services/WidgetRegistry.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Services/WidgetRegistry.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Services_WidgetRegistry__ctor_" data-uid="BbQ.ChatWidgets.Services.WidgetRegistry.#ctor*"></a>
   <h4 id="BbQ_ChatWidgets_Services_WidgetRegistry__ctor" data-uid="BbQ.ChatWidgets.Services.WidgetRegistry.#ctor">WidgetRegistry()</h4>
@@ -150,7 +150,7 @@ becomes the template used to generate AI tools.</p>
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Services/WidgetRegistry.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Services/WidgetRegistry.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Services_WidgetRegistry_GetCount_" data-uid="BbQ.ChatWidgets.Services.WidgetRegistry.GetCount*"></a>
   <h4 id="BbQ_ChatWidgets_Services_WidgetRegistry_GetCount" data-uid="BbQ.ChatWidgets.Services.WidgetRegistry.GetCount">GetCount()</h4>
@@ -179,7 +179,36 @@ becomes the template used to generate AI tools.</p>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Services/WidgetRegistry.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Services/WidgetRegistry.cs">View Source</a>
+  </span>
+  <a id="BbQ_ChatWidgets_Services_WidgetRegistry_GetEntries_" data-uid="BbQ.ChatWidgets.Services.WidgetRegistry.GetEntries*"></a>
+  <h4 id="BbQ_ChatWidgets_Services_WidgetRegistry_GetEntries" data-uid="BbQ.ChatWidgets.Services.WidgetRegistry.GetEntries">GetEntries()</h4>
+  <div class="markdown level1 summary"><p>Gets all registered widget entries as (TypeId, Widget) pairs.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IEnumerable&lt;(string TypeId, ChatWidget Widget)&gt; GetEntries()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;(<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,bbq.chatwidgets.models.chatwidget-.typeid">TypeId</a>, <a class="xref" href="BbQ.ChatWidgets.Models.ChatWidget.html">ChatWidget</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,bbq.chatwidgets.models.chatwidget-.widget">Widget</a>)&gt;</td>
+        <td><p>An enumeration of (TypeId, Widget) pairs for all registered widgets.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Services/WidgetRegistry.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Services_WidgetRegistry_GetInstance_" data-uid="BbQ.ChatWidgets.Services.WidgetRegistry.GetInstance*"></a>
   <h4 id="BbQ_ChatWidgets_Services_WidgetRegistry_GetInstance_System_String_" data-uid="BbQ.ChatWidgets.Services.WidgetRegistry.GetInstance(System.String)">GetInstance(string)</h4>
@@ -226,7 +255,7 @@ becomes the template used to generate AI tools.</p>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Services/WidgetRegistry.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Services/WidgetRegistry.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Services_WidgetRegistry_GetInstances_" data-uid="BbQ.ChatWidgets.Services.WidgetRegistry.GetInstances*"></a>
   <h4 id="BbQ_ChatWidgets_Services_WidgetRegistry_GetInstances" data-uid="BbQ.ChatWidgets.Services.WidgetRegistry.GetInstances">GetInstances()</h4>
@@ -255,7 +284,7 @@ becomes the template used to generate AI tools.</p>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Services/WidgetRegistry.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Services/WidgetRegistry.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Services_WidgetRegistry_IsRegistered_" data-uid="BbQ.ChatWidgets.Services.WidgetRegistry.IsRegistered*"></a>
   <h4 id="BbQ_ChatWidgets_Services_WidgetRegistry_IsRegistered_System_String_" data-uid="BbQ.ChatWidgets.Services.WidgetRegistry.IsRegistered(System.String)">IsRegistered(string)</h4>
@@ -302,7 +331,7 @@ becomes the template used to generate AI tools.</p>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Services/WidgetRegistry.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Services/WidgetRegistry.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Services_WidgetRegistry_Register_" data-uid="BbQ.ChatWidgets.Services.WidgetRegistry.Register*"></a>
   <h4 id="BbQ_ChatWidgets_Services_WidgetRegistry_Register_BbQ_ChatWidgets_Models_ChatWidget_" data-uid="BbQ.ChatWidgets.Services.WidgetRegistry.Register(BbQ.ChatWidgets.Models.ChatWidget)">Register(ChatWidget)</h4>
@@ -354,7 +383,7 @@ The type identifier is automatically extracted from the widget instance.</p>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Services/WidgetRegistry.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Services/WidgetRegistry.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Services_WidgetRegistry_Register_" data-uid="BbQ.ChatWidgets.Services.WidgetRegistry.Register*"></a>
   <h4 id="BbQ_ChatWidgets_Services_WidgetRegistry_Register_BbQ_ChatWidgets_Models_ChatWidget_System_String_" data-uid="BbQ.ChatWidgets.Services.WidgetRegistry.Register(BbQ.ChatWidgets.Models.ChatWidget,System.String)">Register(ChatWidget, string?)</h4>
@@ -412,7 +441,7 @@ under different identifiers.</p>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Services/WidgetRegistry.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Services/WidgetRegistry.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Services_WidgetRegistry_TryGetInstance_" data-uid="BbQ.ChatWidgets.Services.WidgetRegistry.TryGetInstance*"></a>
   <h4 id="BbQ_ChatWidgets_Services_WidgetRegistry_TryGetInstance_System_String_BbQ_ChatWidgets_Models_ChatWidget__" data-uid="BbQ.ChatWidgets.Services.WidgetRegistry.TryGetInstance(System.String,BbQ.ChatWidgets.Models.ChatWidget@)">TryGetInstance(string, out ChatWidget?)</h4>
@@ -469,13 +498,13 @@ under different identifiers.</p>
   </div>
   <h3 id="extensionmethods">Extension Methods</h3>
   <div>
-      <a class="xref" href="BbQ.ChatWidgets.Services.WidgetRegistryExtensions.html#BbQ_ChatWidgets_Services_WidgetRegistryExtensions_GetSummary_BbQ_ChatWidgets_Abstractions_IWidgetRegistry_">WidgetRegistryExtensions.GetSummary(IWidgetRegistry)</a>
+      <a class="xref" href="BbQ.ChatWidgets.Extensions.WidgetRegistryExtensions.html#BbQ_ChatWidgets_Extensions_WidgetRegistryExtensions_GetSummary_BbQ_ChatWidgets_Abstractions_IWidgetRegistry_">WidgetRegistryExtensions.GetSummary(IWidgetRegistry)</a>
   </div>
   <div>
-      <a class="xref" href="BbQ.ChatWidgets.Services.WidgetRegistryExtensions.html#BbQ_ChatWidgets_Services_WidgetRegistryExtensions_RegisterCustom_BbQ_ChatWidgets_Abstractions_IWidgetRegistry_BbQ_ChatWidgets_Models_ChatWidget_System_String_">WidgetRegistryExtensions.RegisterCustom(IWidgetRegistry, ChatWidget, string?)</a>
+      <a class="xref" href="BbQ.ChatWidgets.Extensions.WidgetRegistryExtensions.html#BbQ_ChatWidgets_Extensions_WidgetRegistryExtensions_RegisterCustom_BbQ_ChatWidgets_Abstractions_IWidgetRegistry_BbQ_ChatWidgets_Models_ChatWidget_System_String_">WidgetRegistryExtensions.RegisterCustom(IWidgetRegistry, ChatWidget, string?)</a>
   </div>
   <div>
-      <a class="xref" href="BbQ.ChatWidgets.Services.WidgetRegistryExtensions.html#BbQ_ChatWidgets_Services_WidgetRegistryExtensions_RegisterMultiple_BbQ_ChatWidgets_Abstractions_IWidgetRegistry_System_Action_BbQ_ChatWidgets_Abstractions_IWidgetRegistry____">WidgetRegistryExtensions.RegisterMultiple(IWidgetRegistry, params Action&lt;IWidgetRegistry&gt;[])</a>
+      <a class="xref" href="BbQ.ChatWidgets.Extensions.WidgetRegistryExtensions.html#BbQ_ChatWidgets_Extensions_WidgetRegistryExtensions_RegisterMultiple_BbQ_ChatWidgets_Abstractions_IWidgetRegistry_System_Action_BbQ_ChatWidgets_Abstractions_IWidgetRegistry____">WidgetRegistryExtensions.RegisterMultiple(IWidgetRegistry, params Action&lt;IWidgetRegistry&gt;[])</a>
   </div>
 
 </article>
@@ -486,7 +515,7 @@ under different identifiers.</p>
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Services/WidgetRegistry.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Services/WidgetRegistry.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

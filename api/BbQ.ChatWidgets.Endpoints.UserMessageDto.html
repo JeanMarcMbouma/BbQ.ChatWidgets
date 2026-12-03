@@ -10,11 +10,11 @@
       <meta name="title" content="Class UserMessageDto | BbQ.ChatWidgets ">
     
     <meta name="description" content="Data transfer object for user message requests.">
-      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="shortcut icon" href="../assets/chatwidgets-mark.svg">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
       <link rel="stylesheet" href="../styles/main.css">
-      <meta property="docfx:navrel" content="">
+      <meta property="docfx:navrel" content="../toc.html">
       <meta property="docfx:tocrel" content="toc.html">
     
     <meta property="docfx:rel" content="../">
@@ -33,9 +33,9 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
+              <a class="navbar-brand chatwidgets-brand" href="../index.html">
+                <img src="../assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -119,16 +119,16 @@ It contains the user's message and optional conversation thread ID.</p>
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Endpoints_UserMessageDto__ctor_" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.#ctor*"></a>
-  <h4 id="BbQ_ChatWidgets_Endpoints_UserMessageDto__ctor_System_String_System_String_" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.#ctor(System.String,System.String)">UserMessageDto(string, string?)</h4>
+  <h4 id="BbQ_ChatWidgets_Endpoints_UserMessageDto__ctor_System_String_System_String_System_String_" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.#ctor(System.String,System.String,System.String)">UserMessageDto(string, string?, string?)</h4>
   <div class="markdown level1 summary"><p>Data transfer object for user message requests.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public UserMessageDto(string Message, string? ThreadId)</code></pre>
+    <pre><code class="lang-csharp hljs">public UserMessageDto(string Message, string? ThreadId, string? Persona = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -143,16 +143,24 @@ It contains the user's message and optional conversation thread ID.</p>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
         <td><span class="parametername">Message</span></td>
-        <td></td>
+        <td><p>The user's message text.</p>
+</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
         <td><span class="parametername">ThreadId</span></td>
-        <td></td>
+        <td><p>Optional conversation thread ID.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">Persona</span></td>
+        <td><p>Optional persona override. Empty string clears any thread persona.</p>
+</td>
       </tr>
     </tbody>
   </table>
-  <h5 id="BbQ_ChatWidgets_Endpoints_UserMessageDto__ctor_System_String_System_String__remarks">Remarks</h5>
+  <h5 id="BbQ_ChatWidgets_Endpoints_UserMessageDto__ctor_System_String_System_String_System_String__remarks">Remarks</h5>
   <div class="markdown level1 remarks"><p>This DTO is used for the POST /api/chat/message endpoint.
 It contains the user's message and optional conversation thread ID.</p>
 </div>
@@ -160,11 +168,12 @@ It contains the user's message and optional conversation thread ID.</p>
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Endpoints_UserMessageDto_Message_" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.Message*"></a>
   <h4 id="BbQ_ChatWidgets_Endpoints_UserMessageDto_Message" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.Message">Message</h4>
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>The user's message text.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -187,11 +196,68 @@ It contains the user's message and optional conversation thread ID.</p>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
+  </span>
+  <a id="BbQ_ChatWidgets_Endpoints_UserMessageDto_Persona_" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.Persona*"></a>
+  <h4 id="BbQ_ChatWidgets_Endpoints_UserMessageDto_Persona" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.Persona">Persona</h4>
+  <div class="markdown level1 summary"><p>Optional persona override. Empty string clears any thread persona.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Persona { get; init; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
+  </span>
+  <a id="BbQ_ChatWidgets_Endpoints_UserMessageDto_RequireWidgets_" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.RequireWidgets*"></a>
+  <h4 id="BbQ_ChatWidgets_Endpoints_UserMessageDto_RequireWidgets" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.RequireWidgets">RequireWidgets</h4>
+  <div class="markdown level1 summary"><p>Require at least one widget in schema-constrained chat responses.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool RequireWidgets { get; init; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Endpoints_UserMessageDto_ThreadId_" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.ThreadId*"></a>
   <h4 id="BbQ_ChatWidgets_Endpoints_UserMessageDto_ThreadId" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.ThreadId">ThreadId</h4>
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Optional conversation thread ID.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -216,15 +282,15 @@ It contains the user's message and optional conversation thread ID.</p>
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Endpoints_UserMessageDto_Deconstruct_" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.Deconstruct*"></a>
-  <h4 id="BbQ_ChatWidgets_Endpoints_UserMessageDto_Deconstruct_System_String__System_String__" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.Deconstruct(System.String@,System.String@)">Deconstruct(out string, out string?)</h4>
+  <h4 id="BbQ_ChatWidgets_Endpoints_UserMessageDto_Deconstruct_System_String__System_String__System_String__" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.Deconstruct(System.String@,System.String@,System.String@)">Deconstruct(out string, out string?, out string?)</h4>
   <div class="markdown level1 summary"></div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void Deconstruct(out string Message, out string? ThreadId)</code></pre>
+    <pre><code class="lang-csharp hljs">public void Deconstruct(out string Message, out string? ThreadId, out string? Persona)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -246,11 +312,16 @@ It contains the user's message and optional conversation thread ID.</p>
         <td><span class="parametername">ThreadId</span></td>
         <td></td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">Persona</span></td>
+        <td></td>
+      </tr>
     </tbody>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Endpoints_UserMessageDto_Equals_" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.Equals*"></a>
   <h4 id="BbQ_ChatWidgets_Endpoints_UserMessageDto_Equals_BbQ_ChatWidgets_Endpoints_UserMessageDto_" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.Equals(BbQ.ChatWidgets.Endpoints.UserMessageDto)">Equals(UserMessageDto?)</h4>
@@ -294,7 +365,7 @@ It contains the user's message and optional conversation thread ID.</p>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Endpoints_UserMessageDto_Equals_" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.Equals*"></a>
   <h4 id="BbQ_ChatWidgets_Endpoints_UserMessageDto_Equals_System_Object_" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.Equals(System.Object)">Equals(object?)</h4>
@@ -340,7 +411,7 @@ It contains the user's message and optional conversation thread ID.</p>
   <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a></div>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Endpoints_UserMessageDto_GetHashCode_" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.GetHashCode*"></a>
   <h4 id="BbQ_ChatWidgets_Endpoints_UserMessageDto_GetHashCode" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.GetHashCode">GetHashCode()</h4>
@@ -369,7 +440,7 @@ It contains the user's message and optional conversation thread ID.</p>
   <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a></div>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Endpoints_UserMessageDto_ToString_" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.ToString*"></a>
   <h4 id="BbQ_ChatWidgets_Endpoints_UserMessageDto_ToString" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.ToString">ToString()</h4>
@@ -400,7 +471,7 @@ It contains the user's message and optional conversation thread ID.</p>
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Endpoints_UserMessageDto_op_Equality_" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.op_Equality*"></a>
   <h4 id="BbQ_ChatWidgets_Endpoints_UserMessageDto_op_Equality_BbQ_ChatWidgets_Endpoints_UserMessageDto_BbQ_ChatWidgets_Endpoints_UserMessageDto_" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.op_Equality(BbQ.ChatWidgets.Endpoints.UserMessageDto,BbQ.ChatWidgets.Endpoints.UserMessageDto)">operator ==(UserMessageDto?, UserMessageDto?)</h4>
@@ -449,7 +520,7 @@ It contains the user's message and optional conversation thread ID.</p>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Endpoints_UserMessageDto_op_Inequality_" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.op_Inequality*"></a>
   <h4 id="BbQ_ChatWidgets_Endpoints_UserMessageDto_op_Inequality_BbQ_ChatWidgets_Endpoints_UserMessageDto_BbQ_ChatWidgets_Endpoints_UserMessageDto_" data-uid="BbQ.ChatWidgets.Endpoints.UserMessageDto.op_Inequality(BbQ.ChatWidgets.Endpoints.UserMessageDto,BbQ.ChatWidgets.Endpoints.UserMessageDto)">operator !=(UserMessageDto?, UserMessageDto?)</h4>
@@ -509,7 +580,7 @@ It contains the user's message and optional conversation thread ID.</p>
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Endpoints/WidgetActionDto.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

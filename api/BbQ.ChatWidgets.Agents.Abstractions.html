@@ -10,11 +10,11 @@
       <meta name="title" content="Namespace BbQ.ChatWidgets.Agents.Abstractions | BbQ.ChatWidgets ">
     
     
-      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="shortcut icon" href="../assets/chatwidgets-mark.svg">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
       <link rel="stylesheet" href="../styles/main.css">
-      <meta property="docfx:navrel" content="">
+      <meta property="docfx:navrel" content="../toc.html">
       <meta property="docfx:tocrel" content="toc.html">
     
     <meta property="docfx:rel" content="../">
@@ -33,9 +33,9 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
+              <a class="navbar-brand chatwidgets-brand" href="../index.html">
+                <img src="../assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -87,6 +87,12 @@ Interfaces
 </h3>
       <h4><a class="xref" href="BbQ.ChatWidgets.Agents.Abstractions.IAgent.html">IAgent</a></h4>
       <section><p>Represents an agent that processes chat requests and returns outcomes.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Agents.Abstractions.IAgentEventDispatcher.html">IAgentEventDispatcher</a></h4>
+      <section><p>Dispatches <a class="xref" href="BbQ.ChatWidgets.Agents.AgentEvent.html">AgentEvent</a> instances to all registered <a class="xref" href="BbQ.ChatWidgets.Agents.Abstractions.IAgentEventHandler.html">IAgentEventHandler</a>s.</p>
+</section>
+      <h4><a class="xref" href="BbQ.ChatWidgets.Agents.Abstractions.IAgentEventHandler.html">IAgentEventHandler</a></h4>
+      <section><p>Handles agent lifecycle events raised during chat processing.</p>
 </section>
       <h4><a class="xref" href="BbQ.ChatWidgets.Agents.Abstractions.IAgentMiddleware.html">IAgentMiddleware</a></h4>
       <section><p>Interface for middleware components in the agent pipeline.</p>

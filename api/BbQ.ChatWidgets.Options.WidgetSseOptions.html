@@ -5,16 +5,16 @@
   <head>
     <meta charset="utf-8">
       <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-      <title>Class WidgetActionHandlerExtensions | BbQ.ChatWidgets </title>
+      <title>Class WidgetSseOptions | BbQ.ChatWidgets </title>
       <meta name="viewport" content="width=device-width">
-      <meta name="title" content="Class WidgetActionHandlerExtensions | BbQ.ChatWidgets ">
+      <meta name="title" content="Class WidgetSseOptions | BbQ.ChatWidgets ">
     
-    <meta name="description" content="Extension methods for registering typed action handlers.">
-      <link rel="shortcut icon" href="../favicon.ico">
+    <meta name="description" content="Controls buffering, replay, and liveness for widget SSE streams.">
+      <link rel="shortcut icon" href="../assets/chatwidgets-mark.svg">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
       <link rel="stylesheet" href="../styles/main.css">
-      <meta property="docfx:navrel" content="">
+      <meta property="docfx:navrel" content="../toc.html">
       <meta property="docfx:tocrel" content="toc.html">
     
     <meta property="docfx:rel" content="../">
@@ -33,9 +33,9 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
+              <a class="navbar-brand chatwidgets-brand" href="../index.html">
+                <img src="../assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -76,26 +76,23 @@
         </div>
         <div class="article row grid-right">
           <div class="col-md-10">
-            <article class="content wrap" id="_content" data-uid="BbQ.ChatWidgets.Services.WidgetActionHandlerExtensions">
+            <article class="content wrap" id="_content" data-uid="BbQ.ChatWidgets.Options.WidgetSseOptions">
 
 
 
-  <h1 id="BbQ_ChatWidgets_Services_WidgetActionHandlerExtensions" data-uid="BbQ.ChatWidgets.Services.WidgetActionHandlerExtensions" class="text-break">Class WidgetActionHandlerExtensions</h1>
-  <div class="markdown level0 summary"><p>Extension methods for registering typed action handlers.</p>
+  <h1 id="BbQ_ChatWidgets_Options_WidgetSseOptions" data-uid="BbQ.ChatWidgets.Options.WidgetSseOptions" class="text-break">Class WidgetSseOptions</h1>
+  <div class="markdown level0 summary"><p>Controls buffering, replay, and liveness for widget SSE streams.</p>
 </div>
   <div class="markdown level0 conceptual"></div>
   <div class="inheritance">
     <h5>Inheritance</h5>
     <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
-    <div class="level1"><span class="xref">WidgetActionHandlerExtensions</span></div>
+    <div class="level1"><span class="xref">WidgetSseOptions</span></div>
   </div>
   <div class="inheritedMembers">
     <h5>Inherited Members</h5>
     <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
-    </div>
-    <div>
-      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
     </div>
     <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
@@ -113,97 +110,112 @@
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
     </div>
   </div>
-  <h6><strong>Namespace</strong>: <a class="xref" href="BbQ.html">BbQ</a>.<a class="xref" href="BbQ.ChatWidgets.html">ChatWidgets</a>.<a class="xref" href="BbQ.ChatWidgets.Services.html">Services</a></h6>
+  <h6><strong>Namespace</strong>: <a class="xref" href="BbQ.html">BbQ</a>.<a class="xref" href="BbQ.ChatWidgets.html">ChatWidgets</a>.<a class="xref" href="BbQ.ChatWidgets.Options.html">Options</a></h6>
   <h6><strong>Assembly</strong>: BbQ.ChatWidgets.dll</h6>
-  <h5 id="BbQ_ChatWidgets_Services_WidgetActionHandlerExtensions_syntax">Syntax</h5>
+  <h5 id="BbQ_ChatWidgets_Options_WidgetSseOptions_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static class WidgetActionHandlerExtensions</code></pre>
+    <pre><code class="lang-csharp hljs">public sealed class WidgetSseOptions</code></pre>
   </div>
-  <h3 id="methods">Methods
+  <h3 id="constructors">Constructors
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Services/WidgetActionHandlerResolver.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Options/WidgetSseOptions.cs">View Source</a>
   </span>
-  <a id="BbQ_ChatWidgets_Services_WidgetActionHandlerExtensions_RegisterHandler_" data-uid="BbQ.ChatWidgets.Services.WidgetActionHandlerExtensions.RegisterHandler*"></a>
-  <h4 id="BbQ_ChatWidgets_Services_WidgetActionHandlerExtensions_RegisterHandler__3_BbQ_ChatWidgets_Abstractions_IWidgetActionRegistry_BbQ_ChatWidgets_Abstractions_IWidgetActionHandlerResolver___0_" data-uid="BbQ.ChatWidgets.Services.WidgetActionHandlerExtensions.RegisterHandler``3(BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry,BbQ.ChatWidgets.Abstractions.IWidgetActionHandlerResolver,``0)">RegisterHandler&lt;TAction, TPayload, THandler&gt;(IWidgetActionRegistry, IWidgetActionHandlerResolver, TAction)</h4>
-  <div class="markdown level1 summary"><p>Registers a typed action handler with both the action registry and handler resolver.</p>
+  <a id="BbQ_ChatWidgets_Options_WidgetSseOptions__ctor_" data-uid="BbQ.ChatWidgets.Options.WidgetSseOptions.#ctor*"></a>
+  <h4 id="BbQ_ChatWidgets_Options_WidgetSseOptions__ctor" data-uid="BbQ.ChatWidgets.Options.WidgetSseOptions.#ctor">WidgetSseOptions()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public WidgetSseOptions()</code></pre>
+  </div>
+  <h3 id="properties">Properties
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Options/WidgetSseOptions.cs">View Source</a>
+  </span>
+  <a id="BbQ_ChatWidgets_Options_WidgetSseOptions_HeartbeatInterval_" data-uid="BbQ.ChatWidgets.Options.WidgetSseOptions.HeartbeatInterval*"></a>
+  <h4 id="BbQ_ChatWidgets_Options_WidgetSseOptions_HeartbeatInterval" data-uid="BbQ.ChatWidgets.Options.WidgetSseOptions.HeartbeatInterval">HeartbeatInterval</h4>
+  <div class="markdown level1 summary"><p>Interval between stream-level heartbeat events.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void RegisterHandler&lt;TAction, TPayload, THandler&gt;(this IWidgetActionRegistry registry, IWidgetActionHandlerResolver resolver, TAction action) where TAction : notnull, IWidgetAction&lt;TPayload&gt; where TPayload : notnull where THandler : notnull, IActionWidgetActionHandler&lt;TAction, TPayload&gt;</code></pre>
+    <pre><code class="lang-csharp hljs">public TimeSpan HeartbeatInterval { get; set; }</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
+  <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
     <thead>
       <tr>
         <th>Type</th>
-        <th>Name</th>
         <th>Description</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="BbQ.ChatWidgets.Abstractions.IWidgetActionRegistry.html">IWidgetActionRegistry</a></td>
-        <td><span class="parametername">registry</span></td>
-        <td><p>The action registry where action metadata will be registered.</p>
-</td>
-      </tr>
-      <tr>
-        <td><a class="xref" href="BbQ.ChatWidgets.Abstractions.IWidgetActionHandlerResolver.html">IWidgetActionHandlerResolver</a></td>
-        <td><span class="parametername">resolver</span></td>
-        <td><p>The handler resolver where the handler type will be registered.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">TAction</span></td>
-        <td><span class="parametername">action</span></td>
-        <td><p>An instance of the action containing metadata (name, description, schema).</p>
-</td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></td>
+        <td></td>
       </tr>
     </tbody>
   </table>
-  <h5 class="typeParameters">Type Parameters</h5>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Options/WidgetSseOptions.cs">View Source</a>
+  </span>
+  <a id="BbQ_ChatWidgets_Options_WidgetSseOptions_ReplayCapacity_" data-uid="BbQ.ChatWidgets.Options.WidgetSseOptions.ReplayCapacity*"></a>
+  <h4 id="BbQ_ChatWidgets_Options_WidgetSseOptions_ReplayCapacity" data-uid="BbQ.ChatWidgets.Options.WidgetSseOptions.ReplayCapacity">ReplayCapacity</h4>
+  <div class="markdown level1 summary"><p>Maximum number of events retained per stream for reconnect replay.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int ReplayCapacity { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
     <thead>
       <tr>
-        <th>Name</th>
+        <th>Type</th>
         <th>Description</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><span class="parametername">TAction</span></td>
-        <td><p>The action type implementing <code>IWidgetAction{T}</code>.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="parametername">TPayload</span></td>
-        <td><p>The payload type for this action.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="parametername">THandler</span></td>
-        <td><p>The handler type implementing <code>IActionWidgetActionHandler{TWidgetAction, T}</code>.</p>
-</td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td></td>
       </tr>
     </tbody>
   </table>
-  <h5 id="BbQ_ChatWidgets_Services_WidgetActionHandlerExtensions_RegisterHandler__3_BbQ_ChatWidgets_Abstractions_IWidgetActionRegistry_BbQ_ChatWidgets_Abstractions_IWidgetActionHandlerResolver___0__remarks">Remarks</h5>
-  <div class="markdown level1 remarks"><p>This extension method provides a convenient API for registering actions with their handlers in a type-safe manner.
-It:</p>
-<ol>
-<li>Creates action metadata from the action instance</li>
-<li>Registers the metadata with the action registry</li>
-<li>Registers the handler type with the resolver</li>
-</ol>
-<p>Use this method when setting up custom widget actions:</p>
-<pre><code class="lang-csharp">registry.RegisterHandler&lt;MyAction, MyPayload, MyHandler&gt;(
-    resolver,
-    new MyAction("my_action", "Does something")
-);</code></pre>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Options/WidgetSseOptions.cs">View Source</a>
+  </span>
+  <a id="BbQ_ChatWidgets_Options_WidgetSseOptions_SubscriberBufferCapacity_" data-uid="BbQ.ChatWidgets.Options.WidgetSseOptions.SubscriberBufferCapacity*"></a>
+  <h4 id="BbQ_ChatWidgets_Options_WidgetSseOptions_SubscriberBufferCapacity" data-uid="BbQ.ChatWidgets.Options.WidgetSseOptions.SubscriberBufferCapacity">SubscriberBufferCapacity</h4>
+  <div class="markdown level1 summary"><p>Maximum queued events per connected client.</p>
 </div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int SubscriberBufferCapacity { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
 
 </article>
           </div>
@@ -213,7 +225,7 @@ It:</p>
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Services/WidgetActionHandlerResolver.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Options/WidgetSseOptions.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

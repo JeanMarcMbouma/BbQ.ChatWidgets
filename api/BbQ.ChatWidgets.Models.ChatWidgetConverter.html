@@ -9,12 +9,12 @@
       <meta name="viewport" content="width=device-width">
       <meta name="title" content="Class ChatWidgetConverter | BbQ.ChatWidgets ">
     
-    <meta name="description" content="Custom JSON converter for ChatWidget that handles both built-in and custom widgets.">
-      <link rel="shortcut icon" href="../favicon.ico">
+    <meta name="description" content="Custom JSON converter for built-in and registered custom widgets.">
+      <link rel="shortcut icon" href="../assets/chatwidgets-mark.svg">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
       <link rel="stylesheet" href="../styles/main.css">
-      <meta property="docfx:navrel" content="">
+      <meta property="docfx:navrel" content="../toc.html">
       <meta property="docfx:tocrel" content="toc.html">
     
     <meta property="docfx:rel" content="../">
@@ -33,9 +33,9 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
+              <a class="navbar-brand chatwidgets-brand" href="../index.html">
+                <img src="../assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -81,7 +81,7 @@
 
 
   <h1 id="BbQ_ChatWidgets_Models_ChatWidgetConverter" data-uid="BbQ.ChatWidgets.Models.ChatWidgetConverter" class="text-break">Class ChatWidgetConverter</h1>
-  <div class="markdown level0 summary"><p>Custom JSON converter for ChatWidget that handles both built-in and custom widgets.</p>
+  <div class="markdown level0 summary"><p>Custom JSON converter for built-in and registered custom widgets.</p>
 </div>
   <div class="markdown level0 conceptual"></div>
   <div class="inheritance">
@@ -130,20 +130,15 @@
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public sealed class ChatWidgetConverter : JsonConverter&lt;ChatWidget&gt;</code></pre>
   </div>
-  <h5 id="BbQ_ChatWidgets_Models_ChatWidgetConverter_remarks"><strong>Remarks</strong></h5>
-  <div class="markdown level0 remarks"><p>This converter enables polymorphic deserialization of ChatWidget types, including custom ones
-registered in ICustomWidgetRegistry. It works alongside the standard JsonPolymorphic
-attributes for built-in types but provides fallback support for custom widgets.</p>
-</div>
   <h3 id="constructors">Constructors
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Models/ChatWidgetConverter.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Models/ChatWidgetConverter.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Models_ChatWidgetConverter__ctor_" data-uid="BbQ.ChatWidgets.Models.ChatWidgetConverter.#ctor*"></a>
   <h4 id="BbQ_ChatWidgets_Models_ChatWidgetConverter__ctor_BbQ_ChatWidgets_Abstractions_IWidgetRegistry_" data-uid="BbQ.ChatWidgets.Models.ChatWidgetConverter.#ctor(BbQ.ChatWidgets.Abstractions.IWidgetRegistry)">ChatWidgetConverter(IWidgetRegistry)</h4>
-  <div class="markdown level1 summary"><p>Custom JSON converter for ChatWidget that handles both built-in and custom widgets.</p>
+  <div class="markdown level1 summary"><p>Custom JSON converter for built-in and registered custom widgets.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -167,16 +162,11 @@ attributes for built-in types but provides fallback support for custom widgets.<
       </tr>
     </tbody>
   </table>
-  <h5 id="BbQ_ChatWidgets_Models_ChatWidgetConverter__ctor_BbQ_ChatWidgets_Abstractions_IWidgetRegistry__remarks">Remarks</h5>
-  <div class="markdown level1 remarks"><p>This converter enables polymorphic deserialization of ChatWidget types, including custom ones
-registered in ICustomWidgetRegistry. It works alongside the standard JsonPolymorphic
-attributes for built-in types but provides fallback support for custom widgets.</p>
-</div>
   <h3 id="methods">Methods
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Models/ChatWidgetConverter.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Models/ChatWidgetConverter.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Models_ChatWidgetConverter_CanConvert_" data-uid="BbQ.ChatWidgets.Models.ChatWidgetConverter.CanConvert*"></a>
   <h4 id="BbQ_ChatWidgets_Models_ChatWidgetConverter_CanConvert_System_Type_" data-uid="BbQ.ChatWidgets.Models.ChatWidgetConverter.CanConvert(System.Type)">CanConvert(Type)</h4>
@@ -225,7 +215,7 @@ attributes for built-in types but provides fallback support for custom widgets.<
   <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.jsonconverter-1.canconvert">JsonConverter&lt;ChatWidget&gt;.CanConvert(Type)</a></div>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Models/ChatWidgetConverter.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Models/ChatWidgetConverter.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Models_ChatWidgetConverter_Read_" data-uid="BbQ.ChatWidgets.Models.ChatWidgetConverter.Read*"></a>
   <h4 id="BbQ_ChatWidgets_Models_ChatWidgetConverter_Read_System_Text_Json_Utf8JsonReader__System_Type_System_Text_Json_JsonSerializerOptions_" data-uid="BbQ.ChatWidgets.Models.ChatWidgetConverter.Read(System.Text.Json.Utf8JsonReader@,System.Type,System.Text.Json.JsonSerializerOptions)">Read(ref Utf8JsonReader, Type, JsonSerializerOptions)</h4>
@@ -286,7 +276,7 @@ attributes for built-in types but provides fallback support for custom widgets.<
   <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.jsonconverter-1.read">JsonConverter&lt;ChatWidget&gt;.Read(ref Utf8JsonReader, Type, JsonSerializerOptions)</a></div>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Models/ChatWidgetConverter.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Models/ChatWidgetConverter.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Models_ChatWidgetConverter_Write_" data-uid="BbQ.ChatWidgets.Models.ChatWidgetConverter.Write*"></a>
   <h4 id="BbQ_ChatWidgets_Models_ChatWidgetConverter_Write_System_Text_Json_Utf8JsonWriter_BbQ_ChatWidgets_Models_ChatWidget_System_Text_Json_JsonSerializerOptions_" data-uid="BbQ.ChatWidgets.Models.ChatWidgetConverter.Write(System.Text.Json.Utf8JsonWriter,BbQ.ChatWidgets.Models.ChatWidget,System.Text.Json.JsonSerializerOptions)">Write(Utf8JsonWriter, ChatWidget, JsonSerializerOptions)</h4>
@@ -338,7 +328,7 @@ attributes for built-in types but provides fallback support for custom widgets.<
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Models/ChatWidgetConverter.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Models/ChatWidgetConverter.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

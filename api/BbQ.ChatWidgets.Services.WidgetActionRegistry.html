@@ -10,7 +10,7 @@
       <meta name="title" content="Class WidgetActionRegistry | BbQ.ChatWidgets ">
     
     <meta name="description" content="Default in-memory implementation of .">
-      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="shortcut icon" href="../assets/chatwidgets-mark.svg">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
       <link rel="stylesheet" href="../styles/main.css">
@@ -33,9 +33,9 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
+              <a class="navbar-brand chatwidgets-brand" href="../index.html">
+                <img src="../assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -135,7 +135,7 @@ Actions are looked up by name, making name uniqueness essential.</p>
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/copilot/fix-docfx-toc-issues/BbQ.ChatWidgets/Services/WidgetActionRegistry.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Services/WidgetActionRegistry.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Services_WidgetActionRegistry__ctor_" data-uid="BbQ.ChatWidgets.Services.WidgetActionRegistry.#ctor*"></a>
   <h4 id="BbQ_ChatWidgets_Services_WidgetActionRegistry__ctor" data-uid="BbQ.ChatWidgets.Services.WidgetActionRegistry.#ctor">WidgetActionRegistry()</h4>
@@ -149,7 +149,7 @@ Actions are looked up by name, making name uniqueness essential.</p>
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/copilot/fix-docfx-toc-issues/BbQ.ChatWidgets/Services/WidgetActionRegistry.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Services/WidgetActionRegistry.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Services_WidgetActionRegistry_GetAction_" data-uid="BbQ.ChatWidgets.Services.WidgetActionRegistry.GetAction*"></a>
   <h4 id="BbQ_ChatWidgets_Services_WidgetActionRegistry_GetAction_System_String_" data-uid="BbQ.ChatWidgets.Services.WidgetActionRegistry.GetAction(System.String)">GetAction(string)</h4>
@@ -200,7 +200,7 @@ executing the action handler. Returns null if the action is not registered.</p>
 </div>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/copilot/fix-docfx-toc-issues/BbQ.ChatWidgets/Services/WidgetActionRegistry.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Services/WidgetActionRegistry.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Services_WidgetActionRegistry_GetActions_" data-uid="BbQ.ChatWidgets.Services.WidgetActionRegistry.GetActions*"></a>
   <h4 id="BbQ_ChatWidgets_Services_WidgetActionRegistry_GetActions" data-uid="BbQ.ChatWidgets.Services.WidgetActionRegistry.GetActions">GetActions()</h4>
@@ -233,7 +233,7 @@ Useful for discovering available actions or generating documentation.</p>
 </div>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/copilot/fix-docfx-toc-issues/BbQ.ChatWidgets/Services/WidgetActionRegistry.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Services/WidgetActionRegistry.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Services_WidgetActionRegistry_RegisterAction_" data-uid="BbQ.ChatWidgets.Services.WidgetActionRegistry.RegisterAction*"></a>
   <h4 id="BbQ_ChatWidgets_Services_WidgetActionRegistry_RegisterAction_BbQ_ChatWidgets_Abstractions_IWidgetActionMetadata_" data-uid="BbQ.ChatWidgets.Services.WidgetActionRegistry.RegisterAction(BbQ.ChatWidgets.Abstractions.IWidgetActionMetadata)">RegisterAction(IWidgetActionMetadata)</h4>
@@ -291,6 +291,9 @@ subsequent registrations with the same name will overwrite the previous registra
   <div>
       <a class="xref" href="BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions.html#BbQ_ChatWidgets_Extensions_WidgetActionHandlerExtensions_RegisterHandler__3_BbQ_ChatWidgets_Abstractions_IWidgetActionRegistry_BbQ_ChatWidgets_Abstractions_IWidgetActionHandlerResolver_">WidgetActionHandlerExtensions.RegisterHandler&lt;TAction, TPayload, THandler&gt;(IWidgetActionRegistry, IWidgetActionHandlerResolver)</a>
   </div>
+  <div>
+      <a class="xref" href="BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions.html#BbQ_ChatWidgets_Extensions_WidgetActionHandlerExtensions_RegisterHandler__3_BbQ_ChatWidgets_Abstractions_IWidgetActionRegistry_BbQ_ChatWidgets_Abstractions_IWidgetActionHandlerResolver_System_Text_Json_Serialization_Metadata_JsonTypeInfo___1__">WidgetActionHandlerExtensions.RegisterHandler&lt;TAction, TPayload, THandler&gt;(IWidgetActionRegistry, IWidgetActionHandlerResolver, JsonTypeInfo&lt;TPayload&gt;?)</a>
+  </div>
 
 </article>
           </div>
@@ -300,7 +303,7 @@ subsequent registrations with the same name will overwrite the previous registra
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/copilot/fix-docfx-toc-issues/BbQ.ChatWidgets/Services/WidgetActionRegistry.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Services/WidgetActionRegistry.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

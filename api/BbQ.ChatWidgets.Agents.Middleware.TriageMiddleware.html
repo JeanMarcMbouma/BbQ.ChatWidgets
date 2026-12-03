@@ -10,11 +10,11 @@
       <meta name="title" content="Class TriageMiddleware | BbQ.ChatWidgets ">
     
     <meta name="description" content="Middleware that enforces agent classification and routing.">
-      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="shortcut icon" href="../assets/chatwidgets-mark.svg">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
       <link rel="stylesheet" href="../styles/main.css">
-      <meta property="docfx:navrel" content="">
+      <meta property="docfx:navrel" content="../toc.html">
       <meta property="docfx:tocrel" content="toc.html">
     
     <meta property="docfx:rel" content="../">
@@ -33,9 +33,9 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
+              <a class="navbar-brand chatwidgets-brand" href="../index.html">
+                <img src="../assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -137,7 +137,7 @@ that all requests are classified and routed through the appropriate agent.</p>
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Agents/Middleware/TriageMiddleware.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Agents/Middleware/TriageMiddleware.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Agents_Middleware_TriageMiddleware__ctor_" data-uid="BbQ.ChatWidgets.Agents.Middleware.TriageMiddleware.#ctor*"></a>
   <h4 id="BbQ_ChatWidgets_Agents_Middleware_TriageMiddleware__ctor_BbQ_ChatWidgets_Agents_Abstractions_IAgent_" data-uid="BbQ.ChatWidgets.Agents.Middleware.TriageMiddleware.#ctor(BbQ.ChatWidgets.Agents.Abstractions.IAgent)">TriageMiddleware(IAgent)</h4>
@@ -183,7 +183,7 @@ that all requests are classified and routed through the appropriate agent.</p>
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Agents/Middleware/TriageMiddleware.cs">View Source</a>
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Agents/Middleware/TriageMiddleware.cs">View Source</a>
   </span>
   <a id="BbQ_ChatWidgets_Agents_Middleware_TriageMiddleware_InvokeAsync_" data-uid="BbQ.ChatWidgets.Agents.Middleware.TriageMiddleware.InvokeAsync*"></a>
   <h4 id="BbQ_ChatWidgets_Agents_Middleware_TriageMiddleware_InvokeAsync_BbQ_ChatWidgets_Agents_ChatRequest_BbQ_ChatWidgets_Agents_Abstractions_AgentDelegate_System_Threading_CancellationToken_" data-uid="BbQ.ChatWidgets.Agents.Middleware.TriageMiddleware.InvokeAsync(BbQ.ChatWidgets.Agents.ChatRequest,BbQ.ChatWidgets.Agents.Abstractions.AgentDelegate,System.Threading.CancellationToken)">InvokeAsync(ChatRequest, AgentDelegate, CancellationToken)</h4>
@@ -207,20 +207,17 @@ that all requests are classified and routed through the appropriate agent.</p>
       <tr>
         <td><a class="xref" href="BbQ.ChatWidgets.Agents.ChatRequest.html">ChatRequest</a></td>
         <td><span class="parametername">request</span></td>
-        <td><p>The chat request being processed.</p>
-</td>
+        <td></td>
       </tr>
       <tr>
         <td><a class="xref" href="BbQ.ChatWidgets.Agents.Abstractions.AgentDelegate.html">AgentDelegate</a></td>
         <td><span class="parametername">next</span></td>
-        <td><p>The next middleware in the pipeline. Call this to continue processing.</p>
-</td>
+        <td></td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
         <td><span class="parametername">cancellationToken</span></td>
-        <td><p>Token to cancel the async operation.</p>
-</td>
+        <td></td>
       </tr>
     </tbody>
   </table>
@@ -235,22 +232,10 @@ that all requests are classified and routed through the appropriate agent.</p>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<span class="xref">Outcome</span>&lt;<a class="xref" href="BbQ.ChatWidgets.Models.ChatTurn.html">ChatTurn</a>&gt;&gt;</td>
-        <td><p>An Outcome containing either a ChatTurn result or error information.</p>
-</td>
+        <td></td>
       </tr>
     </tbody>
   </table>
-  <h5 id="BbQ_ChatWidgets_Agents_Middleware_TriageMiddleware_InvokeAsync_BbQ_ChatWidgets_Agents_ChatRequest_BbQ_ChatWidgets_Agents_Abstractions_AgentDelegate_System_Threading_CancellationToken__remarks">Remarks</h5>
-  <div class="markdown level1 remarks"><p>Middleware implementations should:</p>
-<ol>
-<li>Perform pre-processing on the request if needed</li>
-<li>Call the next delegate to continue the pipeline</li>
-<li>Perform post-processing on the outcome if needed</li>
-<li>Return the outcome (modified or unmodified)</li>
-</ol>
-<p>The middleware can also choose not to call next, effectively short-circuiting
-the pipeline, but should return an appropriate Outcome.</p>
-</div>
   <h3 id="implements">Implements</h3>
   <div>
       <a class="xref" href="BbQ.ChatWidgets.Agents.Abstractions.IAgentMiddleware.html">IAgentMiddleware</a>
@@ -264,7 +249,7 @@ the pipeline, but should return an appropriate Outcome.</p>
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/3f33a8868691bbfb2acbe9026a2f33fef289f3ad/BbQ.ChatWidgets/Agents/Middleware/TriageMiddleware.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Agents/Middleware/TriageMiddleware.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

@@ -4,26 +4,26 @@ This section lists the hosted services such as `ChatWidgetService`, `DefaultThre
 
 ## Core Services
 
-- [ChatWidgetService](../BbQ.ChatWidgets.Services.ChatWidgetService.html) - Main orchestrator for chat widget operations
-- [DefaultThreadService](../BbQ.ChatWidgets.Services.DefaultThreadService.html) - Default implementation of thread management
-- [WidgetSseService](../BbQ.ChatWidgets.Services.WidgetSseService.html) - SSE streaming service for widgets
+- [ChatWidgetService](xref:BbQ.ChatWidgets.Services.ChatWidgetService) - Main orchestrator for chat widget operations
+- [DefaultThreadService](xref:BbQ.ChatWidgets.Services.DefaultThreadService) - Default implementation of thread management
+- [WidgetSseService](xref:BbQ.ChatWidgets.Services.WidgetSseService) - SSE streaming service for widgets
 
 ## Widget Tools & Providers
-- [DefaultWidgetToolsProvider](../BbQ.ChatWidgets.Services.DefaultWidgetToolsProvider.html) - Default widget tools provider
-- [DefaultAIToolsProvider](../BbQ.ChatWidgets.Services.DefaultAIToolsProvider.html) - Default AI tools provider
-- [DefaultWidgetHintParser](../BbQ.ChatWidgets.Services.DefaultWidgetHintParser.html) - Default widget hint parser
-- [DefaultStreamPayloadValidator](../BbQ.ChatWidgets.Services.DefaultStreamPayloadValidator.html) - Default stream payload validator
+- [DefaultWidgetToolsProvider](xref:BbQ.ChatWidgets.Services.DefaultWidgetToolsProvider) - Default widget tools provider
+- [DefaultAIToolsProvider](xref:BbQ.ChatWidgets.Services.DefaultAIToolsProvider) - Default AI tools provider
+- [DefaultWidgetHintParser](xref:BbQ.ChatWidgets.Services.DefaultWidgetHintParser) - Default widget hint parser
+- [DefaultStreamPayloadValidator](xref:BbQ.ChatWidgets.Services.DefaultStreamPayloadValidator) - Default stream payload validator
 
 ## Registries
-- [WidgetRegistry](../BbQ.ChatWidgets.Services.WidgetRegistry.html) - Central widget registry
-- [WidgetActionRegistry](../BbQ.ChatWidgets.Services.WidgetActionRegistry.html) - Action registry implementation
+- [WidgetRegistry](xref:BbQ.ChatWidgets.Services.WidgetRegistry) - Central widget registry
+- [WidgetActionRegistry](xref:BbQ.ChatWidgets.Services.WidgetActionRegistry) - Action registry implementation
 
 ## Action Handling
-- [DefaultWidgetActionHandlerResolver](../BbQ.ChatWidgets.Services.DefaultWidgetActionHandlerResolver.html) - Default action handler resolver
-- [WidgetActionHandlerExtensions](../BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions.html) - Action handler extensions
-- [WidgetActionMetadata](../BbQ.ChatWidgets.Services.WidgetActionMetadata.html) - Action metadata definition
+- [DefaultWidgetActionHandlerResolver](xref:BbQ.ChatWidgets.Services.DefaultWidgetActionHandlerResolver) - Default action handler resolver
+- [WidgetActionHandlerExtensions](xref:BbQ.ChatWidgets.Extensions.WidgetActionHandlerExtensions) - Action handler extensions
+- [WidgetActionMetadata](xref:BbQ.ChatWidgets.Services.WidgetActionMetadata) - Action metadata definition
 
 ## Extensions
-- [WidgetRegistryExtensions](../BbQ.ChatWidgets.Extensions.WidgetRegistryExtensions.html) - Widget registry extension methods
+- [WidgetRegistryExtensions](xref:BbQ.ChatWidgets.Extensions.WidgetRegistryExtensions) - Widget registry extension methods
 
 For a complete list of services, see the [API Reference TOC](../toc.html).

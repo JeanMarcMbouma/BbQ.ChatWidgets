@@ -42,7 +42,7 @@ jobs:
         run: docfx metadata docfx.json
 
       - name: Build DocFX site
-        run: docfx build docfx.json -o docs
+        run: docfx build docfx.json -o _site
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -54,12 +54,16 @@ jobs:
         run: npm ci
 
       - name: Generate JS docs (TypeDoc)
-        run: npx --yes typedoc --options js/typedoc.json
+        working-directory: js
+        run: npm exec -- typedoc --out ../_site/js
+
+      - name: Verify the generated API reference and preserve earlier URLs
+        run: node scripts/finalize-docs.mjs _site
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
-          publish_dir: ./docs
+          publish_dir: ./_site
           publish_branch: gh-pages
           allow_empty_commit: false
           keep_files: false

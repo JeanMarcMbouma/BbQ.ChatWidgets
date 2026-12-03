@@ -27,18 +27,27 @@ try {
     Write-Host 'Generating DocFX API metadata...'
     docfx metadata 'docfx.json'
 
-    Write-Host 'Building DocFX site into ./docs ...'
-    docfx build 'docfx.json' -o 'docs'
+    $siteDir = Join-Path $repoRoot '_site'
+    if (Test-Path $siteDir) {
+        Remove-Item -LiteralPath $siteDir -Recurse -Force
+    }
+    Write-Host 'Building DocFX site into ./_site ...'
+    docfx build 'docfx.json' -o $siteDir
 
     if (-not $SkipJsDocs) {
         if (Get-Command npm -ErrorAction SilentlyContinue) {
+            Assert-Command node
             Write-Host 'Installing JS dependencies (npm ci)...'
             Push-Location 'js'
-            npm ci
-            Pop-Location
-
-            Write-Host 'Generating JS docs (TypeDoc) into ./docs/js ...'
-            npx --yes typedoc --options 'js/typedoc.json'
+            try {
+                npm ci
+                Write-Host 'Generating JS docs (TypeDoc) into ./_site/js ...'
+                npm exec -- typedoc --out '../_site/js'
+            }
+            finally {
+                Pop-Location
+            }
+            node 'scripts/finalize-docs.mjs' $siteDir
         }
         else {
             Write-Warning 'npm not found - skipping JS docs.'

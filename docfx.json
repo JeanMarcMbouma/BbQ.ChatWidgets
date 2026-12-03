@@ -12,7 +12,10 @@
     }
   ],
   "build": {
-    "template": ["default", "docs_template"],
+    "template": [
+      "default",
+      "docs_template"
+    ],
     "content": [
       {
         "src": "docs_src",
@@ -26,9 +29,7 @@
         "files": [
           "**/*.yml"
         ],
-        "exclude": [
-          "toc.yml"
-        ]
+        "dest": "api"
       },
       {
         "files": [

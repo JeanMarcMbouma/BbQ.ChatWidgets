@@ -2979,6 +2979,46 @@
       "version": ""
     },
     {
+      "type": "Resource",
+      "source_relative_path": "docs_src/assets/chatwidgets-hero.webp",
+      "output": {
+        "resource": {
+          "relative_path": "assets/chatwidgets-hero.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "docs_src/assets/chatwidgets-mark.svg",
+      "output": {
+        "resource": {
+          "relative_path": "assets/chatwidgets-mark.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "docs_src/assets/refund-complete.webp",
+      "output": {
+        "resource": {
+          "relative_path": "assets/refund-complete.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "docs_src/assets/refund-review.webp",
+      "output": {
+        "resource": {
+          "relative_path": "assets/refund-review.webp"
+        }
+      },
+      "version": ""
+    },
+    {
       "type": "Conceptual",
       "source_relative_path": "docs_src/contributing/CODE_STYLE.md",
       "output": {
@@ -3194,6 +3234,16 @@
       "output": {
         ".html": {
           "relative_path": "guides/INSTALLATION.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs_src/guides/NATIVE_AOT.md",
+      "output": {
+        ".html": {
+          "relative_path": "guides/NATIVE_AOT.html"
         }
       },
       "version": ""

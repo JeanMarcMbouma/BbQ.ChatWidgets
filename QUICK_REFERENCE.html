@@ -10,7 +10,7 @@
       <meta name="title" content="Quick Reference | BbQ.ChatWidgets ">
     
     
-      <link rel="shortcut icon" href="favicon.ico">
+      <link rel="shortcut icon" href="assets/chatwidgets-mark.svg">
       <link rel="stylesheet" href="styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="styles/docfx.css">
       <link rel="stylesheet" href="styles/main.css">
@@ -33,9 +33,9 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-
-              <a class="navbar-brand" href="index.html">
-                <img id="logo" class="svg" src="logo.svg" alt="">
+              <a class="navbar-brand chatwidgets-brand" href="index.html">
+                <img src="assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -122,7 +122,8 @@
 <ul>
 <li><code>Role</code>: The role of the message sender (usually &quot;assistant&quot;).</li>
 <li><code>Content</code>: The text content of the response.</li>
-<li><code>Widgets</code>: A list of <code>ChatWidget</code> objects to be rendered.</li>
+<li><code>Widgets</code>: Ordinary controls.</li>
+<li><code>Workflows</code>: Optional server-owned step snapshots; render them with the workflow wizard and update by ID.</li>
 <li><code>ThreadId</code>: The unique identifier for the conversation thread.</li>
 </ul>
 <h3 id="chatwidget">ChatWidget</h3>

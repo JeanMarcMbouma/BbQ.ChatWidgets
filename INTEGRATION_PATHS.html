@@ -10,7 +10,7 @@
       <meta name="title" content="Integration paths | BbQ.ChatWidgets ">
     
     
-      <link rel="shortcut icon" href="favicon.ico">
+      <link rel="shortcut icon" href="assets/chatwidgets-mark.svg">
       <link rel="stylesheet" href="styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="styles/docfx.css">
       <link rel="stylesheet" href="styles/main.css">
@@ -33,9 +33,9 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-
-              <a class="navbar-brand" href="index.html">
-                <img id="logo" class="svg" src="logo.svg" alt="">
+              <a class="navbar-brand chatwidgets-brand" href="index.html">
+                <img src="assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -72,7 +72,7 @@
             <article class="content wrap" id="_content" data-uid="">
 <h1 id="integration-paths">Integration paths</h1>
 
-<p>Use the same ASP.NET Core chat endpoints with any of the following clients. The server returns text and widget states in a <code>ChatTurn</code>. The client renders the turn and forwards user actions with the server-issued thread ID. <a href="GETTING_STARTED.html">Backend and browser setup</a></p>
+<p>Use the same ASP.NET Core chat endpoints with any of the following clients. The server returns text and widget states in a <code>ChatTurn</code>. Render ordinary widgets and workflow snapshots separately. Forward each action with the thread ID issued by the server. <a href="GETTING_STARTED.html">Backend and browser setup</a></p>
 <table>
 <thead>
 <tr>
@@ -112,6 +112,8 @@
 <h2 id="existing-applications">Existing applications</h2>
 <p>In an ASP.NET Core application, call <code>AddBbQChatWidgets</code> during service registration and <code>MapBbQChatEndpoints</code> on the built app. If DI already provides an <code>IChatClient</code>, the chat service can resolve it directly. When supplying <code>ChatClientFactory</code>, return the configured provider client. <a href="guides/CONFIGURATION.html">Configuration</a></p>
 <p>For an application with a different backend, the TypeScript renderer also accepts locally constructed widgets. To consume .NET chat workflows, forward messages and actions to the ASP.NET Core service and preserve its thread ID. <a href="guides/DECISION_WORKFLOWS.html">Decision workflows</a></p>
+<h2 id="native-aot-and-trimming">Native AOT and trimming</h2>
+<p><a href="guides/NATIVE_AOT.html">Set up source-generated JSON contracts</a> for your application's custom widgets and action payloads. Validate the published host, not just a development build.</p>
 
 </article>
           </div>

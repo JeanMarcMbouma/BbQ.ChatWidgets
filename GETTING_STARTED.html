@@ -10,7 +10,7 @@
       <meta name="title" content="Getting Started | BbQ.ChatWidgets ">
     
     
-      <link rel="shortcut icon" href="favicon.ico">
+      <link rel="shortcut icon" href="assets/chatwidgets-mark.svg">
       <link rel="stylesheet" href="styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="styles/docfx.css">
       <link rel="stylesheet" href="styles/main.css">
@@ -33,9 +33,9 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-
-              <a class="navbar-brand" href="index.html">
-                <img id="logo" class="svg" src="logo.svg" alt="">
+              <a class="navbar-brand chatwidgets-brand" href="index.html">
+                <img src="assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -123,12 +123,19 @@ app.Run();
 <pre><code class="lang-bash">npm install @bbq-chat/widgets
 </code></pre>
 <h3 id="render-a-turn-and-submit-the-next-choice">Render a turn and submit the next choice</h3>
-<p>Add <code>&lt;p id=&quot;reply&quot;&gt;&lt;/p&gt;&lt;div id=&quot;widgets&quot;&gt;&lt;/div&gt;</code> to your page. Run the following module through your frontend bundler with the backend available on the same origin. A workflow uses the built-in action runtime, so the first example works with the default registered-action setting.</p>
-<pre><code class="lang-javascript">import { ChatWidget, WidgetManager } from '@bbq-chat/widgets';
+<p>Add these elements to your page and run the module below through your bundler. Serve the frontend and API on the same origin, or proxy <code>/api/chat</code> to the .NET backend.</p>
+<pre><code class="lang-html">&lt;p id=&quot;reply&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+&lt;div id=&quot;widgets&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;workflows&quot;&gt;&lt;/div&gt;
+</code></pre>
+<p>Ordinary controls arrive in <code>turn.widgets</code>. Model-authored workflows arrive separately in <code>turn.workflows</code>; rendering only <code>turn.widgets</code> won't show their choices. This example retains workflow panels by ID and replaces each panel with its latest state.</p>
+<pre><code class="lang-javascript">import { ChatWidget, WidgetManager, renderWorkflowWizard } from '@bbq-chat/widgets';
 import '@bbq-chat/widgets/styles/light';
 
 const container = document.querySelector('#widgets');
 const reply = document.querySelector('#reply');
+const workflowList = document.querySelector('#workflows');
+const panels = new Map();
 let threadId;
 
 const manager = new WidgetManager({
@@ -152,6 +159,18 @@ async function requestTurn(endpoint, body) {
   reply.textContent = turn.content;
   const widgets = (turn.widgets ?? []).map(value =&gt; ChatWidget.fromObject(value)).filter(Boolean);
   manager.renderInto(container, widgets);
+
+  for (const step of turn.workflows ?? []) {
+    let panel = panels.get(step.id);
+    if (!panel) {
+      panel = document.createElement('div');
+      workflowList.append(panel);
+      panels.set(step.id, panel);
+    }
+    // Bind the choice to the thread that owns this workflow.
+    renderWorkflowWizard(panel, step, (action, payload) =&gt;
+      requestTurn('action', { action, payload, threadId: turn.threadId }));
+  }
 }
 
 await requestTurn('message', {
@@ -159,7 +178,7 @@ await requestTurn('message', {
   requireWidgets: true
 });
 </code></pre>
-<p>Reuse the returned <code>threadId</code> for follow-up messages. When the view is removed, call <code>manager.detachHandlers(container)</code>. For a domain action such as submitting feedback, register its handler on the server. <a href="guides/CUSTOM_ACTION_HANDLERS.html">Action handler guide</a></p>
+<p>Choose <strong>Return for edits</strong>, fill in the reason, and submit. The same panel should show the completed step. This is a chat review, not a publish operation. Reuse the returned <code>threadId</code> for follow-up messages. When the view is removed, call <code>manager.detachHandlers(container)</code>. For a domain action such as submitting feedback, register its handler on the server. <a href="guides/CUSTOM_ACTION_HANDLERS.html">Action handler guide</a></p>
 <h2 id="next-steps">Next Steps</h2>
 <ul>
 <li><strong><a href="ARCHITECTURE.html">Architecture Overview</a></strong>: Learn about the internal flow and major components.</li>

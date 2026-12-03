@@ -10,7 +10,7 @@
       <meta name="title" content="Decision workflows in chat | BbQ.ChatWidgets ">
     
     
-      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="shortcut icon" href="../assets/chatwidgets-mark.svg">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
       <link rel="stylesheet" href="../styles/main.css">
@@ -33,9 +33,9 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
+              <a class="navbar-brand chatwidgets-brand" href="../index.html">
+                <img src="../assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
               </a>
             </div>
             <div class="collapse navbar-collapse" id="navbar">
@@ -100,12 +100,16 @@
 <tr>
 <td>What happens at approval?</td>
 <td>The conversation moves to the selected step.</td>
-<td>The host can authorize and execute an operation before returning the next turn.</td>
+<td>The host records the decision and owns any separate execution.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="try-order-cancellation-and-refund-review">Try order cancellation and refund review</h2>
 <p>Open <strong>Basic Chat</strong> in the React, Angular, or Blazor sample and select <strong>Order cancellation and refund review</strong>. The sample asks the model to generate a workflow for a fictional unshipped order with a £48 refund. <strong>Keep order</strong> ends the workflow. <strong>Review refund</strong> opens a confirmation step where the reviewer supplies a reason before confirming. All outcomes use sample data.</p>
+<h3 id="see-the-review-and-the-result">See the review and the result</h3>
+<p><img src="../assets/refund-review.webp" alt="The real ChatWidgets React sample reviewing a simulated £48 refund and asking for a cancellation reason."></p>
+<p><img src="../assets/refund-complete.webp" alt="The sample marks the review complete. No refund was issued."></p>
+<p><a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/releases/download/v1.3.0/ChatWidgets-refund-approval.mp4">Watch the 27-second simulated refund walkthrough</a>.</p>
 <p>For a local model, point the sample backend at your running llama.cpp server.</p>
 <pre><code class="lang-powershell">$env:OpenAI__Endpoint = 'http://127.0.0.1:8080/v1'
 $env:OpenAI__ModelId = 'local-model'
@@ -202,7 +206,7 @@ dotnet run --project Sample/BbQ.ChatWidgets.Sample.Blazor
 <li>For custom controls, call <code>submit(action, answer)</code> in JavaScript or <code>SubmitAsync(action, answer)</code> in Blazor. Use the action from the current snapshot. The shared callback checks the choice and required input and guards against duplicate in-flight submissions. The server still validates and applies the transition.</li>
 </ul>
 <h2 id="define-a-workflow-in-net">Define a workflow in .NET</h2>
-<p>A draft release note can start with two choices. The author can return it for edits or review what publishing will do. Only the review step offers <strong>Publish</strong>. Each step produces a regular <code>ChatTurn</code>, so existing React, Angular, Blazor and JavaScript clients can render its text and controls.</p>
+<p>A draft release note can start with two choices. The author can return it for edits or review what publishing will do. Only the review step offers <strong>Approve for publication</strong>. This example records approval; it does not publish. Each step produces a regular <code>ChatTurn</code>, so existing React, Angular, Blazor and JavaScript clients can render its text and controls.</p>
 <pre><code class="lang-csharp">using BbQ.ChatWidgets.Models;
 using BbQ.ChatWidgets.Workflows;
 
@@ -212,11 +216,11 @@ var workflow = new DecisionWorkflow(&quot;draft&quot;, [
         new(new ButtonWidget(&quot;Return for edits&quot;, &quot;revise&quot;), &quot;editing&quot;)
     ]),
     new(&quot;confirm&quot;, &quot;Publish this release note?&quot;, [
-        new(new ButtonWidget(&quot;Publish&quot;, &quot;publish&quot;), &quot;published&quot;),
+        new(new ButtonWidget(&quot;Approve for publication&quot;, &quot;approve&quot;), &quot;approved&quot;),
         new(new ButtonWidget(&quot;Back to draft&quot;, &quot;back&quot;), &quot;draft&quot;)
     ], PreApprovalHint: &quot;The note will appear on the public changelog.&quot;),
     new(&quot;editing&quot;, &quot;Returned to the author for edits.&quot;, []),
-    new(&quot;published&quot;, &quot;The release note is public.&quot;, [])
+    new(&quot;approved&quot;, &quot;Approved for publication. Not yet published.&quot;, [])
 ]);
 
 var turn = workflow.Render(workflow.InitialStep, threadId: &quot;release-review&quot;);
@@ -244,6 +248,32 @@ public sealed record ChangeRequest(string Reason);
 <li>Return <code>workflow.Render(nextStep, threadId)</code> after the transition succeeds. Terminal steps have an empty widget list.</li>
 </ol>
 <p>In this flow the host supplies the pre-approval hint and owns the current step. A gate evaluates submitted input. The application authorizes the caller and commits the business operation.</p>
+<h2 id="bind-approval-to-the-exact-draft">Bind approval to the exact draft</h2>
+<p>For an outbound post, show the exact copy, destination account, link and media before the reviewer decides. Store the approved revision (or a fingerprint of those fields) in the host. If any reviewed field changes, ask for a fresh approval. Recheck the revision at dispatch; a client button or a successful <code>TryAdvance</code> is not authorization to publish.</p>
+<p>Track the two steps separately:</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Approved</strong></td>
+<td>An authorized reviewer approved the current draft. Nothing has been sent yet.</td>
+</tr>
+<tr>
+<td><strong>Awaiting receipt</strong></td>
+<td>The host submitted that approved revision to the destination.</td>
+</tr>
+<tr>
+<td><strong>Published</strong></td>
+<td>A destination acknowledgment matches that dispatch attempt and confirms publication. If it only acknowledges queueing, remain pending until publication is confirmed.</td>
+</tr>
+</tbody>
+</table>
+<p>Use a distinct ID for each dispatch attempt. A missing or mismatched acknowledgment leaves publication unconfirmed; a delayed receipt for an earlier attempt must not mark a newer attempt published. Start testing with a fake destination, not a live account. Verify that changing the link blocks the old approval, that a fresh approval can be dispatched, and that a matching receipt is required before the UI shows <strong>Published</strong>.</p>
 <h2 id="try-the-purchase-review">Try the purchase review</h2>
 <p>Run <code>dotnet run --project Sample/BbQ.ChatWidgets.Sample.Blazor -- --OpenAI:ApiKey=playground-only</code> and open the printed URL. The placeholder satisfies sample startup. The playground itself makes no model calls. Choose <strong>Make a decision</strong> → <strong>Review approval</strong>. Use <strong>Go back</strong> to try the other branch, or confirm and inspect the terminal state. <strong>Reset</strong> starts a fresh example. The playground keeps its state in the component and performs no purchase.</p>
 

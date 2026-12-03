@@ -15,6 +15,17 @@ In a local MCP client that supports the MCP Apps extension and stdio servers, re
 
 A text-only client can run the same review tool and see the order summary. It cannot record a decision through that tool. This local example does not include a remote transport or a ChatGPT deployment.
 
+## Call the demo from Python
+
+Build the same Node server as above, then use Python 3.12 in an activated virtual environment:
+
+```sh
+python -m pip install -r requirements-python.txt
+python python_client.py
+```
+
+The official Python MCP SDK starts the existing server via stdio, discovers the UI resource, and requests a simulated £48 review. It prints the text fallback and the two available choices. It does not render the HTML, record an approval, or start a separate approval backend. The demo stores state in one local server process; do not expect an independently launched MCP host to see this CLI run’s review.
+
 ## How the bridge works
 
 - The review tool points to a bundled `ui://` resource and returns the server's workflow step in `structuredContent`.

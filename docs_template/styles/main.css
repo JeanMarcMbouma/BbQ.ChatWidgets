@@ -1,0 +1,35 @@
+/* Keep the DocFX header within one row at desktop widths. */
+#autocollapse .chatwidgets-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px 0 0;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+#autocollapse .chatwidgets-brand img {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+#autocollapse a:focus-visible,
+#autocollapse button:focus-visible,
+#search-query:focus-visible {
+  outline: 2px solid #b5efcd;
+  outline-offset: -3px;
+}
+
+@media (min-width: 768px) {
+  #autocollapse .navbar-nav > li > a {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  #autocollapse:not(.collapsed) #search-query {
+    width: 132px;
+  }
+}

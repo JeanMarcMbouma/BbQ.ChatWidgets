@@ -1,0 +1,4 @@
+<a class="navbar-brand chatwidgets-brand" href="{{_rel}}index.html">
+  <img src="{{_rel}}assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+  <span>BbQ.ChatWidgets</span>
+</a>

@@ -1,26 +1,10 @@
-- name: Home
-  href: index.md
-- name: Getting Started
+- name: Quickstart
   href: GETTING_STARTED.md
-- name: Integration Paths
-  href: INTEGRATION_PATHS.md
-- name: Architecture
-  href: ARCHITECTURE.md
-- name: Quick Reference
-  href: QUICK_REFERENCE.md
 - name: Guides
   href: guides/README.md
-- name: Decision Workflows
-  href: guides/DECISION_WORKFLOWS.md
-- name: Examples
-  href: examples/README.md
-- name: Design
-  href: design/README.md
 - name: Widgets
   href: widgets/README.md
-- name: Contributing
-  href: contributing/README.md
-- name: API (.NET)
+- name: .NET API
   href: api/README.md
-- name: API (JavaScript)
+- name: JS API
   href: js/index.html

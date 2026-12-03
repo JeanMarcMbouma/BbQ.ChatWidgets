@@ -67,14 +67,24 @@ npm install @bbq-chat/widgets
 
 ### Render a turn and submit the next choice
 
-Add `<p id="reply"></p><div id="widgets"></div>` to your page. Run the following module through your frontend bundler with the backend available on the same origin. A workflow uses the built-in action runtime, so the first example works with the default registered-action setting.
+Add these elements to your page and run the module below through your bundler. Serve the frontend and API on the same origin, or proxy `/api/chat` to the .NET backend.
+
+```html
+<p id="reply" aria-live="polite"></p>
+<div id="widgets"></div>
+<div id="workflows"></div>
+```
+
+Ordinary controls arrive in `turn.widgets`. Model-authored workflows arrive separately in `turn.workflows`; rendering only `turn.widgets` won't show their choices. This example retains workflow panels by ID and replaces each panel with its latest state.
 
 ```javascript
-import { ChatWidget, WidgetManager } from '@bbq-chat/widgets';
+import { ChatWidget, WidgetManager, renderWorkflowWizard } from '@bbq-chat/widgets';
 import '@bbq-chat/widgets/styles/light';
 
 const container = document.querySelector('#widgets');
 const reply = document.querySelector('#reply');
+const workflowList = document.querySelector('#workflows');
+const panels = new Map();
 let threadId;
 
 const manager = new WidgetManager({
@@ -98,6 +108,18 @@ async function requestTurn(endpoint, body) {
   reply.textContent = turn.content;
   const widgets = (turn.widgets ?? []).map(value => ChatWidget.fromObject(value)).filter(Boolean);
   manager.renderInto(container, widgets);
+
+  for (const step of turn.workflows ?? []) {
+    let panel = panels.get(step.id);
+    if (!panel) {
+      panel = document.createElement('div');
+      workflowList.append(panel);
+      panels.set(step.id, panel);
+    }
+    // Bind the choice to the thread that owns this workflow.
+    renderWorkflowWizard(panel, step, (action, payload) =>
+      requestTurn('action', { action, payload, threadId: turn.threadId }));
+  }
 }
 
 await requestTurn('message', {
@@ -106,7 +128,7 @@ await requestTurn('message', {
 });
 ```
 
-Reuse the returned `threadId` for follow-up messages. When the view is removed, call `manager.detachHandlers(container)`. For a domain action such as submitting feedback, register its handler on the server. [Action handler guide](guides/CUSTOM_ACTION_HANDLERS.md)
+Choose **Return for edits**, fill in the reason, and submit. The same panel should show the completed step. This is a chat review, not a publish operation. Reuse the returned `threadId` for follow-up messages. When the view is removed, call `manager.detachHandlers(container)`. For a domain action such as submitting feedback, register its handler on the server. [Action handler guide](guides/CUSTOM_ACTION_HANDLERS.md)
 
 ## Next Steps
 

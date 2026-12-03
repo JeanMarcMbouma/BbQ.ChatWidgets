@@ -4,7 +4,9 @@ title: BbQ.ChatWidgets Documentation
 
 # BbQ.ChatWidgets Documentation
 
-Welcome to the BbQ.ChatWidgets documentation hub. BbQ.ChatWidgets is a powerful, framework-agnostic library designed to bring interactive, rich-media widgets to your AI chat applications.
+Turn AI conversations into interactive forms, decisions and reports. Add the UI without replacing your application logic or AI provider.
+
+![Illustration of a chat conversation leading to a human review card and a confirmation.](assets/chatwidgets-hero.webp)
 
 ## What is BbQ.ChatWidgets?
 
@@ -19,12 +21,9 @@ BbQ.ChatWidgets bridges the gap between static AI text responses and interactive
 - **Triage Agent**: Intelligent request routing and intent classification.
 - **Extensible**: Easily create and register your own custom widgets and action handlers.
 
-## 🚀 Quick Start
+## Quickstart
 
-Get a working button widget in under 30 seconds! See quick start examples for:
-- [C# / .NET Server](README.md#30-second-demos)
-- [JavaScript / TypeScript Client](README.md#30-second-demos)
-- [Angular Client](README.md#30-second-demos)
+Follow the [ASP.NET Core and browser quickstart](GETTING_STARTED.md) or choose a [client integration](INTEGRATION_PATHS.md). The [GitHub wiki](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/wiki) has the short guides; this site also hosts the complete generated API references.
 
 ## Navigation
 
@@ -62,4 +61,4 @@ Get a working button widget in under 30 seconds! See quick start examples for:
 
 ### Contributing
 - **[Contributing Guide](contributing/README.md)** - How to contribute to the project
-- **[Changelog](../CHANGELOG.md)** - Version history and release notes
+- **[Changelog](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/CHANGELOG.md)** - Version history and release notes

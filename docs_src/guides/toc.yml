@@ -21,3 +21,6 @@
 
 - name: Production Deployment
   href: PRODUCTION.md
+
+- name: Source-generated JSON and Native AOT
+  href: NATIVE_AOT.md

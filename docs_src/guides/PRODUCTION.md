@@ -4,10 +4,13 @@ ChatWidgets supplies widget contracts, rendering, action dispatch and conversati
 
 ## Try the product without an AI account
 
-Use Node 22.12 or later and the .NET 10 SDK (the projects currently target .NET 8; install its runtime too). From the repository root:
+Use Node 22.12 or later for the browser-only playground. No .NET backend or AI provider key is needed. From the repository root:
 
 ```sh
 cd js
+npm ci
+npm run build
+cd ../js-react
 npm ci
 npm run build
 cd ../Sample/BbQ.ChatWidgets.Sample.React/ClientApp
@@ -17,13 +20,13 @@ npm run dev
 
 Open the Vite address. Booking, support and approval examples run locally using the public library. They use sample responses; no booking, approval, external API call or persistent write occurs. Inspect or copy the emitted widget JSON to connect the same contract to your own backend.
 
-For a deployable ASP.NET host:
+For a deployable ASP.NET host, install the .NET 10 SDK and the ASP.NET Core 8 runtime, then run this from the repository root:
 
 ```sh
 dotnet publish Sample/BbQ.ChatWidgets.Sample.React -c Release -o artifacts/playground
 ```
 
-Publishing builds the core npm package and React frontend, and preserves nested assets under `wwwroot/assets`. With no AI key, the host serves the playground and returns 503 for live APIs. `/health` reports host readiness and its mode; it does not test the AI provider.
+Publishing builds the core npm package, the React package, and the sample frontend, and preserves nested assets under `wwwroot/assets`. With no AI key, the host serves the playground and returns 503 for live APIs. `/health` reports host readiness and its mode; it does not test the AI provider.
 
 For local live examples, set `OpenAI__ApiKey` through environment variables or .NET user secrets and run in Development. In Production, live APIs also require `Demo__EnableLiveApi=true`. Only enable them behind application authentication and authorization. The demo includes agent execution and stream publisher controls that can consume resources.
 
@@ -79,6 +82,10 @@ cd ../js-angular
 npm ci
 npm run build
 npm test
+cd ../js-react
+npm ci
+npm run build
+npm test
 cd ../Sample/BbQ.ChatWidgets.Sample.React/ClientApp
 npm ci
 npm run build
@@ -90,10 +97,10 @@ Run `dotnet test BbQ.ChatWidgets.slnx -c Release /p:SkipClientBuild=true` (front
 
 Choose new package versions before tagging. The core and Angular versions do not need to match, but the Angular peer dependency must accept the released core version. Angular publishes its compiled `dist` directory, not the workspace root. Publishing requires the existing npm/NuGet credentials or trusted publishing configuration. The .NET package uses the ASP.NET Core shared framework; console hosts must include that runtime. The NuGet workflow publishes both the core and Blazor UI packages plus the optional llama.cpp integration.
 
-The prepared 1.1.0 release aligns all three NuGet packages and both npm packages at 1.1.0. The Angular package requires core `^1.1.0`; sample lockfiles resolve the local 1.1.0 builds. Release notes are in `CHANGELOG.md`.
+Use the package manifests and [changelog](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/CHANGELOG.md) to check versions and peer dependencies rather than assuming all packages share a version.
 
-After the release commit is merged and its required CI checks pass, `v1.1.0` triggers NuGet publishing and `npm-v1.1.0` triggers npm publishing. Both tags must identify that validated commit. The NuGet workflow uses the `production` environment and trusted publishing; npm uses the existing publishing token and provenance. Creating or pushing these tags is a publication step, separate from local release preparation. Confirm every intended package is available in its registry after the workflows finish.
+After the release commit is merged and its required CI checks pass, `v<version>` triggers NuGet publishing and `npm-v<version>` triggers npm publishing. Both tags must identify that validated commit. The NuGet workflow uses the `production` environment and trusted publishing; npm uses the existing publishing token and provenance. Creating or pushing these tags is a publication step, separate from local release preparation. Confirm every intended package is available in its registry after the workflows finish.
 
-Local package preparation must build the optional llama.cpp project explicitly because it is outside the main solution. Then pack each .NET project with `--no-build -c Release`. For npm, pack `js` and `js-angular/dist`; do not publish the Angular source workspace. Local candidate artifacts are kept under ignored `artifacts/release-1.1.0/`.
+Local package preparation must build the optional llama.cpp project explicitly because it is outside the main solution. Then pack each .NET project with `--no-build -c Release`. For npm, pack `js`, `js-react`, and the built `js-angular/dist`; do not publish the Angular source workspace. Keep local candidate artifacts under the ignored `artifacts/` directory.
 
 A green build does not certify your host's identity, isolation, AI provider, load handling or deployment configuration. Exercise those with real accounts and representative traffic before enabling production live APIs.

@@ -12,6 +12,7 @@
     }
   ],
   "build": {
+    "template": ["default", "docs_template"],
     "content": [
       {
         "src": "docs_src",
@@ -47,6 +48,8 @@
     ],
     "globalMetadata": {
       "_appTitle": "BbQ.ChatWidgets",
+      "_appName": "BbQ.ChatWidgets",
+      "_appFaviconPath": "assets/chatwidgets-mark.svg",
       "_enableSearch": true
     }
   }

@@ -173,12 +173,14 @@ Build reports and dashboards with the standard ChatWidgets renderers. ASP.NET Co
 
 ## 📖 Documentation
 
+[GitHub wiki](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/wiki) · [Full documentation and generated API reference](https://jeanmarcmbouma.github.io/BbQ.ChatWidgets/)
+
 - **[Production Deployment](docs_src/guides/PRODUCTION.md)** - Authorization, request limits, hosting and release verification
 - **[Getting Started](docs_src/GETTING_STARTED.md)** - Complete setup guide
 - **[Widget Gallery](docs_src/widgets/GALLERY.md)** - Visual showcase of all widgets
 - **[Integration Paths](docs_src/INTEGRATION_PATHS.md)** - Choose the right approach for your stack
 - **[Use Cases & Tutorials](docs_src/examples/USE_CASES.md)** - Step-by-step scenarios
-- **[API Reference](docs/index.html)** - Generated API docs
+- **[API Reference](https://jeanmarcmbouma.github.io/BbQ.ChatWidgets/#api-reference)** - Generated API docs
 - **[Contributing Guide](.github/CONTRIBUTING.md)** - How to contribute
 
 ### Build Documentation Locally

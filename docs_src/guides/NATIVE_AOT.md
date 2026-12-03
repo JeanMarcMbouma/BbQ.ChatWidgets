@@ -4,7 +4,7 @@ ChatWidgets uses source-generated JSON metadata for its built-in chat turns, wid
 
 ## Register the application's types
 
-In your existing ASP.NET Core host, supply the resolver for custom widgets and `JsonTypeInfo<TPayload>` when registering typed actions. See the [NuGet package example](../../BbQ.ChatWidgets/README.md#supply-json-contracts-for-custom-widgets-and-actions) and the [typed actions guide](TYPED_ACTION_HANDLERS.md).
+In your existing ASP.NET Core host, supply the resolver for custom widgets and `JsonTypeInfo<TPayload>` when registering typed actions. See the [NuGet package example](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/README.md#supply-json-contracts-for-custom-widgets-and-actions) and the [typed actions guide](TYPED_ACTION_HANDLERS.md).
 
 - Put each custom widget and action payload in the application's `JsonSerializerContext`.
 - Include explicitly supported runtime types carried through `object` properties, such as custom workflow presentation data.

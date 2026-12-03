@@ -13,6 +13,14 @@ Use a decision workflow when the next control depends on a choice the user makes
 
 Open **Basic Chat** in the React, Angular, or Blazor sample and select **Order cancellation and refund review**. The sample asks the model to generate a workflow for a fictional unshipped order with a £48 refund. **Keep order** ends the workflow. **Review refund** opens a confirmation step where the reviewer supplies a reason before confirming. All outcomes use sample data.
 
+### See the review and the result
+
+![The real ChatWidgets React sample reviewing a simulated £48 refund and asking for a cancellation reason.](../assets/refund-review.webp)
+
+![The sample marks the review complete. No refund was issued.](../assets/refund-complete.webp)
+
+[Watch the 27-second simulated refund walkthrough](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/releases/download/v1.3.0/ChatWidgets-refund-approval.mp4).
+
 For a local model, point the sample backend at your running llama.cpp server.
 
 ```powershell

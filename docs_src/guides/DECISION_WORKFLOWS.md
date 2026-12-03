@@ -7,7 +7,7 @@ Use a decision workflow when the next control depends on a choice the user makes
 | Who chooses the steps? | The assistant generates a graph in response to the prompt. | The application defines a `DecisionWorkflow` in C#. |
 | What can guard a choice? | A generated form can require a nonblank text answer. | A route can evaluate its payload with a host-defined `AcceptsPayload` predicate. |
 | Who owns progress? | The chat service advances its in-process session through the action endpoint. | The host stores the current step and calls `TryAdvance`. |
-| What happens at approval? | The conversation moves to the selected step. | The host can authorize and execute an operation before returning the next turn. |
+| What happens at approval? | The conversation moves to the selected step. | The host records the decision and owns any separate execution. |
 
 ## Try order cancellation and refund review
 
@@ -107,7 +107,7 @@ In JavaScript, pass `renderStep` and `renderWizard` in the fourth argument to `r
 
 ## Define a workflow in .NET
 
-A draft release note can start with two choices. The author can return it for edits or review what publishing will do. Only the review step offers **Publish**. Each step produces a regular `ChatTurn`, so existing React, Angular, Blazor and JavaScript clients can render its text and controls.
+A draft release note can start with two choices. The author can return it for edits or review what publishing will do. Only the review step offers **Approve for publication**. This example records approval; it does not publish. Each step produces a regular `ChatTurn`, so existing React, Angular, Blazor and JavaScript clients can render its text and controls.
 
 ```csharp
 using BbQ.ChatWidgets.Models;
@@ -119,11 +119,11 @@ var workflow = new DecisionWorkflow("draft", [
         new(new ButtonWidget("Return for edits", "revise"), "editing")
     ]),
     new("confirm", "Publish this release note?", [
-        new(new ButtonWidget("Publish", "publish"), "published"),
+        new(new ButtonWidget("Approve for publication", "approve"), "approved"),
         new(new ButtonWidget("Back to draft", "back"), "draft")
     ], PreApprovalHint: "The note will appear on the public changelog."),
     new("editing", "Returned to the author for edits.", []),
-    new("published", "The release note is public.", [])
+    new("approved", "Approved for publication. Not yet published.", [])
 ]);
 
 var turn = workflow.Render(workflow.InitialStep, threadId: "release-review");
@@ -156,6 +156,20 @@ Use this route in place of the draft step's return button and bind the submitted
 4. Return `workflow.Render(nextStep, threadId)` after the transition succeeds. Terminal steps have an empty widget list.
 
 In this flow the host supplies the pre-approval hint and owns the current step. A gate evaluates submitted input. The application authorizes the caller and commits the business operation.
+
+## Bind approval to the exact draft
+
+For an outbound post, show the exact copy, destination account, link and media before the reviewer decides. Store the approved revision (or a fingerprint of those fields) in the host. If any reviewed field changes, ask for a fresh approval. Recheck the revision at dispatch; a client button or a successful `TryAdvance` is not authorization to publish.
+
+Track the two steps separately:
+
+| State | What happened |
+| --- | --- |
+| **Approved** | An authorized reviewer approved the current draft. Nothing has been sent yet. |
+| **Awaiting receipt** | The host submitted that approved revision to the destination. |
+| **Published** | A destination acknowledgment matches that dispatch attempt and confirms publication. If it only acknowledges queueing, remain pending until publication is confirmed. |
+
+Use a distinct ID for each dispatch attempt. A missing or mismatched acknowledgment leaves publication unconfirmed; a delayed receipt for an earlier attempt must not mark a newer attempt published. Start testing with a fake destination, not a live account. Verify that changing the link blocks the old approval, that a fresh approval can be dispatched, and that a matching receipt is required before the UI shows **Published**.
 
 ## Try the purchase review
 

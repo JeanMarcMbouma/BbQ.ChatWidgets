@@ -100,7 +100,7 @@ export class ChatComponent {
 }
 ```
 
-📚 **[Full Getting Started Guide →](docs_src/GETTING_STARTED.md)** | **[Widget Gallery →](docs_src/widgets/GALLERY.md)** | **[Integration Paths →](docs_src/INTEGRATION_PATHS.md)**
+[Full quickstart](docs_src/GETTING_STARTED.md) · [Widget gallery](docs_src/widgets/GALLERY.md) · [Integration paths](docs_src/INTEGRATION_PATHS.md) · [Native AOT](docs_src/guides/NATIVE_AOT.md)
 
 ## Features
 

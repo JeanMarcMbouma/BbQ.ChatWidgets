@@ -21,7 +21,8 @@ All endpoints are prefixed with the `RoutePrefix` (default: `/api/chat`).
 The standard response object for chat interactions.
 - `Role`: The role of the message sender (usually "assistant").
 - `Content`: The text content of the response.
-- `Widgets`: A list of `ChatWidget` objects to be rendered.
+- `Widgets`: Ordinary controls.
+- `Workflows`: Optional server-owned step snapshots; render them with the workflow wizard and update by ID.
 - `ThreadId`: The unique identifier for the conversation thread.
 
 ### ChatWidget

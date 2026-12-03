@@ -1,0 +1,37 @@
+name: MCP refund demo
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'Sample/BbQ.ChatWidgets.Sample.Mcp/**'
+      - 'Sample/BbQ.ChatWidgets.Sample.React/ClientApp/src/components/WorkflowWizard.tsx'
+      - '.github/workflows/mcp-demo.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'Sample/BbQ.ChatWidgets.Sample.Mcp/**'
+      - 'Sample/BbQ.ChatWidgets.Sample.React/ClientApp/src/components/WorkflowWizard.tsx'
+      - '.github/workflows/mcp-demo.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  simulated-refund:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: Sample/BbQ.ChatWidgets.Sample.Mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: npm
+          cache-dependency-path: Sample/BbQ.ChatWidgets.Sample.Mcp/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm audit --omit=dev
+      - run: npx playwright install --only-shell --with-deps chromium
+      - run: npm test

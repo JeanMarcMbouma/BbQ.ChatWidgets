@@ -6,6 +6,7 @@
 **Turn AI conversations into useful actions.** Give your assistant forms, choices and cards so people can book, decide and resolve problems inside the conversation.
 
 Try the [local playground](docs_src/guides/PRODUCTION.md#try-the-product-without-an-ai-account): booking, customer support and approval flows run with the real widget library and sample responses, without an API key.
+Try the same simulated refund review in an [MCP Apps client](Sample/BbQ.ChatWidgets.Sample.Mcp/) with the existing React wizard.
 
 Let the assistant create a branching workflow during chat, or define approval steps and payload gates in C#. Both paths use the existing button and form renderers. [Decision workflow guide](docs_src/guides/DECISION_WORKFLOWS.md)
 

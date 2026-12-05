@@ -4,6 +4,7 @@ using BbQ.ChatWidgets.Reporting;
 using Bunit;
 using Microsoft.AspNetCore.Components;
 using Xunit;
+using System.Threading.Channels;
 
 namespace BbQ.ChatWidgets.Tests.Renderers;
 
@@ -28,11 +29,51 @@ public class LiveWorkspaceTests
         Assert.Contains("42",view.Markup);
     }
 
-    private sealed class DelayedClient : IReportingWorkspaceClient
+    [Fact]
+    public async Task ActivityCoalescesAndNeverReplacesANewerFilter()
+    {
+        using var context = new Bunit.TestContext();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        var client = new DelayedClient();
+        var view = context.RenderComponent<ReportingWorkspace>(parameters => parameters
+            .Add(x => x.Client, client).Add(x => x.ActivityInterval, 250));
+        client.Feed.Writer.TryWrite(new("start", false, []));
+        view.WaitForAssertion(() => Assert.Equal(2, client.RunCount));
+        var initial = client.RunCount;
+        client.Feed.Writer.TryWrite(new("unrelated", false, [Entry(1, "other")]));
+        view.WaitForAssertion(() => Assert.Contains("other-1", view.Markup));
+        Assert.Equal(initial, client.RunCount);
+        client.DelayNext = true;
+        client.Feed.Writer.TryWrite(new("burst", false, Enumerable.Range(2, 12).Select(i => Entry(i, "orders")).ToArray()));
+        await client.Started.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        await view.Find(".filter-editor select").ChangeAsync(new ChangeEventArgs { Value = "1" });
+        Assert.True(client.OldToken.IsCancellationRequested);
+        client.OldResult.SetResult([new("Obsolete", 999)]);
+        view.WaitForAssertion(() => Assert.Contains("B row", view.Markup));
+        Assert.DoesNotContain("Obsolete", view.Markup);
+        Assert.Equal(initial + 2, client.RunCount);
+        context.Renderer.DisposeComponents();
+        Assert.True(client.PollToken.IsCancellationRequested);
+    }
+
+    private static ReportingActivityEntry Entry(int id, string dataset) =>
+        new(id.ToString(), dataset, id.ToString(), "2026-12-05T12:00:00Z", $"{dataset}-{id}");
+
+    private sealed class DelayedClient : IReportingWorkspaceClient, IReportingActivityClient
     {
         public readonly TaskCompletionSource Started = new(TaskCreationOptions.RunContinuationsAsynchronously);
         public readonly TaskCompletionSource<IReadOnlyList<ReportRow>> OldResult = new(TaskCreationOptions.RunContinuationsAsynchronously);
         public CancellationToken OldToken;
+        public CancellationToken PollToken;
+        public int RunCount;
+        public bool DelayNext;
+        public readonly Channel<ReportingActivityBatch> Feed = Channel.CreateUnbounded<ReportingActivityBatch>();
+        public ValueTask<ReportingActivityBatch> ReadActivityAsync(string? cursor, CancellationToken ct)
+        {
+            PollToken = ct;
+            return Feed.Reader.ReadAsync(ct);
+        }
+
         public ValueTask<ReportingCatalog> GetCatalogAsync(CancellationToken cancellationToken)
         {
             var query = new ReportQuery("orders","count","status",new(2026,11,1),new(2026,11,14));
@@ -47,8 +88,10 @@ public class LiveWorkspaceTests
 
         public ValueTask<IReadOnlyList<ReportRow>> RunAsync(ReportQuery query,CancellationToken cancellationToken)
         {
-            if (query.Inputs?.First().Value.Text == "A")
+            RunCount++;
+            if (DelayNext || query.Inputs?.First().Value.Text == "A")
             {
+                DelayNext = false;
                 OldToken = cancellationToken;
                 Started.SetResult();
                 return new(OldResult.Task);

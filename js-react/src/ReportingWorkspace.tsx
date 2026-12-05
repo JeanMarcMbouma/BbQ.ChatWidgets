@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  reportingActivityTimeline, watchReportingActivity, reportingQueryKey, type ReportingActivity, type ActivityStatus, type ReportingResultRow,
   applyReportingAction,
   applyReportingState,
   composeReportingSnapshot,
@@ -34,16 +35,20 @@ import { PagedReportingGrid } from "./PagedReportingGrid.js";
 import { WidgetRenderer } from "./WidgetRenderer.js";
 
 export type ReportingWorkspaceClient = Pick<ReportingClient, "catalog" | "list" | "run" | "page" | "create" | "update" | "remove">
-  & Partial<Pick<ReportingClient, "inputOptions">>;
+  & Partial<Pick<ReportingClient, "inputOptions" | "activity">>;
 
 export interface ReportingWorkspaceProps {
   client?: ReportingWorkspaceClient;
   initialPresetId?: string;
+  activityInterval?: number;
   resolveAction?: ReportingActionResolver;
   onReportingAction?: (event: ReportingWorkspaceAction) => void;
 }
 
 interface Preview {
+  activitySignal?: AbortSignal;
+  rows: Map<string, ReportingResultRow[]>;
+  revisions: Map<string, number>;
   document: ReportingDocument;
   widget?: ReportingWidget;
   controls: ReportingInput[];
@@ -73,7 +78,7 @@ function errorMessage(error: unknown) {
 
 async function loadPreview(
   document: ReportingDocument, catalog: ReportingCatalog, client: ReportingWorkspaceClient, signal: AbortSignal,
-  layoutState?: ReportingLayoutState,
+  layoutState?: ReportingLayoutState, previous?: Preview, affected?: ReadonlySet<string> | null,
 ): Promise<Preview> {
   const layout = resolveReportingLayout(document, layoutState);
   const indices = layout && new Set(layout.placements.flatMap(card => card.tileIndices));
@@ -87,12 +92,23 @@ async function loadPreview(
     paged.add(tile);
     return [{ tileIndex, dimension }];
   });
+  const rows = new Map<string, ReportingResultRow[]>();
+  const revisions = new Map(previous?.revisions);
+  if (previous) for (const id of new Set(grids.map(grid => document.tiles[grid.tileIndex].query.dataset))) {
+    if (!affected || affected.has(id)) revisions.set(id, (revisions.get(id) ?? 0) + 1);
+  }
   const [widget, controls] = await Promise.all([
     paged.size === active.tiles.length ? undefined
-      : composeReportingSnapshot(document, catalog, query => client.run(query, signal), {
+      : composeReportingSnapshot(document, catalog, async query => {
+        const key = reportingQueryKey(query);
+        const cached = affected && !affected.has(query.dataset) ? previous?.rows.get(key) : undefined;
+        const result = cached ?? await client.run(query, signal);
+        rows.set(key, result);
+        return result;
+      }, {
         includeTile: tile => !paged.has(tile), describeError: errorMessage, layoutState,
       }),
-    resolveReportingControls(active, catalog, async ({ dataset, from, to }, input) => {
+    previous?.controls ?? resolveReportingControls(active, catalog, async ({ dataset, from, to }, input) => {
       try {
         return await client.inputOptions?.({ dataset, input, from, to }, signal) ?? [];
       } catch {
@@ -100,7 +116,7 @@ async function loadPreview(
       }
     }),
   ]);
-  return { document, widget, controls, grids };
+  return { document, widget, controls, grids, rows, revisions, activitySignal: previous ? signal : undefined };
 }
 
 /** Catalog, viewer and authoring controls for the ChatWidgets reporting API. */
@@ -115,7 +131,7 @@ export function ReportingWorkspace({ client: suppliedClient, ...props }: Reporti
   return <ReportingSession key={scope.generation} client={client} {...props} />;
 }
 
-function ReportingSession({ client, initialPresetId, resolveAction, onReportingAction }:
+function ReportingSession({ client, activityInterval, initialPresetId, resolveAction, onReportingAction }:
   ReportingWorkspaceProps & { client: ReportingWorkspaceClient }) {
   const [catalog, setCatalog] = useState<ReportingCatalog>();
   const [saved, setSaved] = useState<SavedReportingDefinition[]>([]);
@@ -133,6 +149,39 @@ function ReportingSession({ client, initialPresetId, resolveAction, onReportingA
 
   const read = useRef<AbortController | null>(null);
   const [reading, setReading] = useState(false);
+
+  const [feed, setFeed] = useState<{ events: ReportingActivity[]; status: ActivityStatus }>({ events: [], status: 'Connecting' });
+  const timeline = useMemo(() => feed.events.length ? [reportingActivityTimeline(feed.events)] : [], [feed.events]);
+  const backgroundRead = useRef<AbortController | null>(null);
+  const activeView = useRef({ preview, catalog, layoutState, editing, busy });
+  activeView.current = { preview, catalog, layoutState, editing, busy };
+  useEffect(() => {
+    if (activityInterval === undefined || !client.activity) return;
+    return watchReportingActivity((cursor, signal) => client.activity!(cursor, signal),
+      (events, status) => setFeed({ events, status }), async (affected, signal) => {
+        const view = activeView.current;
+        if (!view.preview || !view.catalog || view.editing || view.busy) return false;
+        const doc = view.preview.document;
+        const visible = resolveReportingLayout(doc, view.layoutState)?.placements.flatMap(card => card.tileIndices);
+        if (affected && !doc.tiles.some((t, i) => (!visible || visible.includes(i)) && affected.has(t.query.dataset))) return true;
+        const owner = new AbortController();
+        backgroundRead.current = owner;
+        const stop = () => owner.abort();
+        signal.addEventListener("abort", stop);
+        let result: Preview;
+        try {
+          result = await loadPreview(doc, view.catalog, client, owner.signal, view.layoutState, view.preview, affected);
+          result.activitySignal = signal;
+          if (owner.signal.aborted) return false;
+        } finally {
+          signal.removeEventListener("abort", stop);
+          if (backgroundRead.current === owner) backgroundRead.current = null;
+        }
+        if (signal.aborted || activeView.current.preview !== view.preview || activeView.current.editing || activeView.current.busy) return false;
+        setPreview(current => current === view.preview && current ? { ...result, generation: current.generation } : current);
+        return true;
+      }, activityInterval);
+  }, [client, activityInterval]);
 
   useEffect(() => {
     setReading(false);
@@ -182,6 +231,7 @@ function ReportingSession({ client, initialPresetId, resolveAction, onReportingA
 
   async function work(action: (signal: AbortSignal) => Promise<void>) {
     if (busy || operation.current) return;
+    backgroundRead.current?.abort();
     const controller = new AbortController();
     operation.current = controller;
     setBusy(true);
@@ -272,6 +322,7 @@ function ReportingSession({ client, initialPresetId, resolveAction, onReportingA
 
   async function refresh(state: ReportingState, layout = layoutState) {
     if (!draft || !catalog || (busy && !read.current) || operation.current) return;
+    backgroundRead.current?.abort();
     read.current?.abort();
     const owner = new AbortController();
     read.current = owner;
@@ -344,6 +395,12 @@ function ReportingSession({ client, initialPresetId, resolveAction, onReportingA
   const selectedLayout = draft && resolveReportingLayout(draft, layoutState);
   return (
     <section className="bbq-reporting-workspace" aria-label="Reporting" aria-busy={busy}>
+      {activityInterval !== undefined && client.activity && <section aria-label="Order activity">
+        <h2>Activity timeline</h2><p role="status">{feed.status}</p>
+        <WidgetRenderer widgets={timeline} />
+        <ol>{feed.events.map(event => <li key={event.id} data-event-id={event.id} data-record-id={event.recordId}>
+          <time>{event.timestamp}</time> {event.label}</li>)}</ol>
+      </section>}
       <header>
         <h1>Reporting</h1>
         {!!catalog?.datasets.length && <div>
@@ -443,7 +500,7 @@ function ReportingSession({ client, initialPresetId, resolveAction, onReportingA
             {preview.grids.map(({ tileIndex, dimension }) => {
               const tile = preview.document.tiles[tileIndex];
               return <PagedReportingGrid key={`${preview.generation}-${tileIndex}`} client={client} title={tile.title} query={tile.query}
-                dimension={dimension} onRowActivate={onReportingAction || tile.inputBinding ? payload => emit(tileIndex, payload) : undefined} />;
+                activitySignal={preview.activitySignal} refreshVersion={preview.revisions.get(tile.query.dataset)} dimension={dimension} onRowActivate={onReportingAction || tile.inputBinding ? payload => emit(tileIndex, payload) : undefined} />;
             })}
           </section>}
         </div> : !busy && <p>{catalog.datasets.length ? "Choose a report or create one." : "No reporting datasets are available."}</p>}

@@ -6,7 +6,7 @@ import type {
   ReportingCell, ReportingColumn, ReportingField, ReportingGridPage, ReportingGridRow, ReportingGridRowActivation,
   ReportingQuery,
 } from '@bbq-chat/widgets';
-import { Subscription } from 'rxjs';
+import { Subscription, fromEvent, takeUntil } from 'rxjs';
 import { ReportingApi } from './reporting-api';
 
 @Component({
@@ -145,20 +145,26 @@ export class PagedReportingGridComponent implements OnChanges, OnDestroy {
     this.selectionChange.emit([]);
   }
 
-  load(): void {
+  refreshActivity(signal: AbortSignal): Promise<void> {
+    if (signal.aborted) return Promise.resolve();
+    return new Promise(resolve => this.load(signal, resolve));
+  }
+
+  load(signal?: AbortSignal, finished?: () => void): void {
     this.request?.unsubscribe();
     this.loading = true;
     this.error = '';
-    this.request = this.api.page({
+    const pageRequest = this.api.page({
       query: this.query, offset: this.offset, limit: this.limit,
       search: this.appliedSearch || undefined, sortField: this.sortField || undefined, descending: this.descending,
       filters: this.appliedFilterField && this.appliedFilterValue
         ? [{ field: this.appliedFilterField, value: this.appliedFilterValue }] : undefined,
-    }).subscribe({
+    });
+    const request = (signal ? pageRequest.pipe(takeUntil(fromEvent(signal, 'abort'))) : pageRequest).subscribe({
       next: page => {
         if (this.offset > 0 && this.offset >= page.total) {
           this.offset = Math.max(0, Math.ceil(page.total / this.limit) - 1) * this.limit;
-          this.load();
+          this.load(signal);
           return;
         }
         this.page = page;
@@ -175,5 +181,10 @@ export class PagedReportingGridComponent implements OnChanges, OnDestroy {
         this.detector.markForCheck();
       },
     });
+    if (finished) request.add(finished);
+    if (signal) request.add(() => {
+      if (signal.aborted) { this.loading = false; this.detector.markForCheck(); }
+    });
+    this.request = request;
   }
 }

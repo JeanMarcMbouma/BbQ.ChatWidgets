@@ -1,3 +1,4 @@
+import type { ReportingActivityBatch } from './activity';
 import type {
   ReportingCalendar,
   ReportingInput,
@@ -150,6 +151,10 @@ export class ReportingClient {
     while (end > 0 && baseUrl[end - 1] === '/') end--;
     this.baseUrl = baseUrl.slice(0, end);
     this.transport = options.fetch ?? globalThis.fetch.bind(globalThis);
+  }
+
+  activity(cursor?: string, signal?: AbortSignal): Promise<ReportingActivityBatch> {
+    return this.request('GET', '/activity' + (cursor ? '?cursor=' + encodeURIComponent(cursor) : ''), signal);
   }
 
   catalog(signal?: AbortSignal): Promise<ReportingCatalog> {

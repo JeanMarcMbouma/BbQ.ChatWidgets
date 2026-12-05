@@ -173,3 +173,33 @@ return await response.Content.ReadFromJsonAsync<ReportRow[]>(cancellationToken: 
 ```
 
 Advertise just the status aggregate for this recipe. Keep addresses, authentication and service-specific data mapping in the host. Register the handler with the same `AddLiveReporting<TDataset>()` used by SQLite. Verify a scoped count with each sample identity and stop the local service to exercise the workspace error and Refresh paths.
+
+## Activity timeline and automatic refresh
+
+Build the Angular client as above. To also build the React view, run these commands from the repository root **after** building the Angular sample (its build replaces the web root). The Blazor view builds with the .NET host.
+
+```sh
+npm --prefix js-react ci
+npm --prefix js-react run build
+node Sample/BbQ.ChatWidgets.Sample.Reporting/ActivityDemo/build-react.mjs
+cd Sample/BbQ.ChatWidgets.Sample.Reporting
+dotnet run -- --LiveReporting=true
+```
+
+Open the same Development server in [Angular](http://127.0.0.1:5107/?activity), [React](http://127.0.0.1:5107/activity/react/) or [Blazor](http://127.0.0.1:5107/activity/blazor). Choose **Open** in Report filters. In another terminal run:
+
+```sh
+curl -X POST -H 'X-Demo-Account: demo' http://127.0.0.1:5107/demo/ship
+```
+
+The next open order ships in a transaction that also appends its activity. Within the next poll, the timeline shows the returned order ID, and the Open chart and grid count both decrease by one. Use `POST /demo/orders` to create another open order. **Live order activity** stops or restarts the feed. The ordinary Angular URL and fixture mode keep their existing manual behavior. The three sample views share one reporting API, writer and database.
+
+The live feature maps `GET /api/reporting/activity` separately from the existing reporting endpoints. Register Data Protection, `LiveScopeResolver`, and an `IReportingActivitySource`, then call `MapReportingActivity()`. All reads resolve the authenticated caller and pass the request cancellation token. Use standard host cookie or bearer authentication. A protected cursor is bound to the tenant and user. The renderer uses its existing authenticated client. Replace the client or recreate the Angular workspace on account changes.
+
+Set the workspace's `activityInterval` (Angular/React) or `ActivityInterval` (Blazor) to 2000 milliseconds to opt in, or omit it to disable polling. Each subscription has one poll at a time. A batch coalesces dataset invalidations; affected charts and grids requery the reporting API with their applied settings. Background activity defers report reads during editing and preserves grid controls. A dropped connection retains the last timeline with a disconnected status and retries with bounded jitter; authorization failures clear the feed. Disposal cancels polling.
+
+The sample retains 256 committed events per scope, displays the most recent 100, and returns at most 100 per poll. A fresh or reset response captures the timeline and continuation in one SQLite transaction. Activity IDs use AUTOINCREMENT and may have gaps. The highest deleted ID per scope records the replay floor, and a database epoch distinguishes recreated databases. A cursor at the floor can continue. Older cursors receive an explicit reset and fresh reports. Events outside retention are unavailable. Production replicas need shared event storage with atomic business writes, consistent retention and scope rules, and shared protected Data Protection keys and application identity.
+
+From this sample directory, `dotnet build -c Release` followed by `python3 tests/activity-replay.py` tests replay, foreign cursors, pruning and database recreation in an isolated temporary database. With a running live host and Python Playwright plus Chromium, `python3 tests/activity-browser.py` verifies the three sample views against synthetic writes. Set `REPORTING_SAMPLE_URL` or `CHROMIUM` to override the default host or browser. This browser check adds synthetic orders to the running sample.
+
+The issue 173 walkthrough ran all three views against one SQLite host. Each showed the shipped order once, advanced the filtered chart and grid together, retained descending page two, returned the displayed order key and chart status on activation, and kept an unsaved title through another event. Additional Angular and React browser checks disconnected the feed, committed three changes, and recovered each event once. An unrelated event issued zero aggregate queries, and a replay burst started one aggregate query before a newer filter superseded it. The Blazor component test also exercises cancellation during a background refresh. These checks cover a single local host.

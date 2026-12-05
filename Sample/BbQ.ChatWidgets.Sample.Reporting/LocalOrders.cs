@@ -3,7 +3,7 @@ using BbQ.ChatWidgets.Reporting;
 using BbQ.ChatWidgets.Reporting.Live;
 using Microsoft.Data.Sqlite;
 
-sealed class LocalOrderDatabase(string path)
+sealed partial class LocalOrderDatabase(string path) : IReportingActivitySource
 {
     public SqliteConnection Open(bool writable = false)
     {
@@ -38,17 +38,23 @@ sealed class LocalOrderDatabase(string path)
                 """;
             command.ExecuteNonQuery();
         }
+        InitializeActivity(db, tx);
         tx.Commit();
     }
 
     public long Insert(ReportScope scope)
     {
         using var db = Open(true);
+        using var tx = db.BeginTransaction();
         using var command = db.CreateCommand();
+        command.Transaction = tx;
         command.CommandText = "INSERT INTO orders(tenant,owner,day,status) VALUES ($tenant,$owner,'2026-11-14','Open') RETURNING id";
         command.Parameters.AddWithValue("$tenant", scope.Tenant);
         command.Parameters.AddWithValue("$owner", scope.User);
-        return (long)command.ExecuteScalar()!;
+        var id = (long)command.ExecuteScalar()!;
+        Append(db, tx, scope, id, "Opened");
+        tx.Commit();
+        return id;
     }
 }
 

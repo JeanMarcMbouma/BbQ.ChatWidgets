@@ -1,3 +1,12 @@
+@if (activityEnabled) {
+  <section aria-label="Order activity"><h2>Activity timeline</h2>
+    <p role="status">{{ activityStatus }}</p>
+    <bbq-widget-renderer [widgets]="activityTimeline" />
+    <ol>@for (event of activityEvents; track event.id) {
+      <li [attr.data-event-id]="event.id" [attr.data-record-id]="event.recordId"><time>{{ event.timestamp }}</time> {{ event.label }}</li>
+    }</ol>
+  </section>
+}
 <section class="reporting-shell" aria-label="Reporting">
   <header class="page-header">
     <h1>Reporting</h1>

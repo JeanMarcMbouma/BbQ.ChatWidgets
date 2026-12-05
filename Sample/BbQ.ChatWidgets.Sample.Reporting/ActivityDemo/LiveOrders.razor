@@ -1,0 +1,34 @@
+@page "/activity/blazor"
+@using BbQ.ChatWidgets.Blazor.Components
+@using BbQ.ChatWidgets.Blazor.Reporting
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.AspNetCore.Hosting.Server
+@using Microsoft.AspNetCore.Hosting.Server.Features
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+@implements IDisposable
+@inject IServer Server
+
+<label><input type="checkbox" @bind="enabled" /> Live order activity</label>
+<ReportingWorkspace Client="client" OnReportingAction="Select" InitialPreset="local-orders" ActivityInterval="@(enabled ? 2000 : null)" />
+
+@if (selection is not null) { <output aria-label="Selected result">@selection</output> }
+
+@code {
+    private string? selection;
+    private void Select(ReportingWorkspaceAction action)
+    {
+        if (action.Payload is ReportingGridRowActivation row) selection = $"Order {row.RowKey}";
+        if (action.Payload is ReportingSelection { Row: { } fields } && fields.TryGetValue("label", out var label)) selection = $"Status {label}";
+    }
+    private bool enabled = true;
+    private readonly HttpClient http = new();
+    private ReportingHttpClient client = default!;
+    protected override void OnInitialized()
+    {
+        var listen = Server.Features.Get<IServerAddressesFeature>()!.Addresses.Select(value => new Uri(value)).First(uri => uri.IsLoopback);
+        http.BaseAddress = listen;
+        http.DefaultRequestHeaders.Add("X-Demo-Account", "demo");
+        client = new(http);
+    }
+    public void Dispose() => http.Dispose();
+}

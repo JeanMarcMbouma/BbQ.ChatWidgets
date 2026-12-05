@@ -27,3 +27,5 @@ export * from './reporting/filters';
 export * from './reporting/presentation';
 export * from './models/WorkflowStepState';
 export * from './renderers/WorkflowWizard';
+
+export * from './reporting/activity';

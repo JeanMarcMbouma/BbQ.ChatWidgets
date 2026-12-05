@@ -4,6 +4,8 @@ test("invoice form lays out the field action and aligns values without submittin
   await page.goto("/");
   await page.getByRole("button", { name: /Look up an invoice/ }).click();
   const card = page.locator(".preview-widgets");
+  await expect(card.getByRole("heading", { name: "Invoice lookup" })).toBeVisible();
+  await expect(card.getByText("Your walkthrough", { exact: true })).toHaveCount(0);
   const number = card.getByRole("textbox", { name: "Invoice number" });
   const lookup = card.getByRole("button", { name: "Look up", exact: true });
   const reference = card.getByRole("textbox", { name: "Reference" });

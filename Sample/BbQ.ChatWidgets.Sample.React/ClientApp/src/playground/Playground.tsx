@@ -99,12 +99,12 @@ export function Playground() {
             <div>
               <p>{selected.reply}</p>
               {selected.id === "invoice" ? (
-                <div className="preview-widgets">
+                <div key="invoice-preview" className="preview-widgets">
                   <Suspense fallback={<p>Loading invoice form…</p>}>
                     <InvoiceLayoutPreview key={reset} example={selected} onResult={setResult} />
                   </Suspense>
                 </div>
-              ) : <div ref={container} className="preview-widgets" />}
+              ) : <div key="vanilla-preview" ref={container} className="preview-widgets" />}
             </div>
           </div>
           <div

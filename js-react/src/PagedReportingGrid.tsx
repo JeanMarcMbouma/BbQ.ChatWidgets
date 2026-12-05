@@ -83,7 +83,7 @@ function PagedGrid({
   const pageSelected = Boolean(page?.rows.length && page.rows.every(entry => selected.has(entry.key)));
 
   const appliedVersion = useRef(refreshVersion);
-  const activityRequest = useRef<{ request: ReportingGridPageRequest; signal: AbortSignal }>();
+  const activityRequest = useRef<{ request: ReportingGridPageRequest; signal: AbortSignal } | undefined>(undefined);
   useEffect(() => {
     if (appliedVersion.current === refreshVersion || !activitySignal || activitySignal.aborted || loading) return;
     appliedVersion.current = refreshVersion;

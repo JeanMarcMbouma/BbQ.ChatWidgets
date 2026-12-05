@@ -137,14 +137,14 @@ public partial class ReportingWorkspace
             : ChangeValueAsync(input.Id, null);
     }
 
-    private Task ChangeValueAsync(string id, ReportInputValue? value) => WorkAsync(async (client, ct) =>
+    private Task ChangeValueAsync(string id, ReportInputValue? value) => ReadAsync(async (client, ct) =>
     {
         var retained = filterValues.Where(selection => selection.Id != id);
         filterValues = value is { } selected ? [.. retained, new ReportInputSelection(id, selected)] : retained.ToArray();
         await RenderAsync(client, ct);
     });
 
-    private Task ClearFiltersAsync() => WorkAsync(async (client, ct) =>
+    private Task ClearFiltersAsync() => ReadAsync(async (client, ct) =>
     {
         filterValues = [];
         await RenderAsync(client, ct);

@@ -131,7 +131,11 @@ function ReportingSession({ client, initialPresetId, resolveAction, onReportingA
   const [reload, setReload] = useState(0);
   const operation = useRef<AbortController | null>(null);
 
+  const read = useRef<AbortController | null>(null);
+  const [reading, setReading] = useState(false);
+
   useEffect(() => {
+    setReading(false);
     const controller = new AbortController();
     const { signal } = controller;
     setBusy(true);
@@ -165,6 +169,8 @@ function ReportingSession({ client, initialPresetId, resolveAction, onReportingA
     })();
     return () => {
       controller.abort();
+      read.current?.abort();
+      read.current = null;
       operation.current?.abort();
       operation.current = null;
     };
@@ -238,22 +244,16 @@ function ReportingSession({ client, initialPresetId, resolveAction, onReportingA
 
   function applyFilters(state: ReportingState) {
     if (!draft || !catalog) return;
-    void work(async signal => {
-      const result = await loadPreview(applyReportingState(draft, catalog, state), catalog, client, signal, layoutState);
-      if (signal.aborted) return;
-      setFilterState(state);
-      showPreview(result);
-    });
+    if ((busy && !read.current) || operation.current) return;
+    setFilterState(state);
+    void refresh(state);
   }
 
   function changeLayout(state: ReportingLayoutState) {
     if (!draft || !catalog) return;
-    void work(async signal => {
-      const result = await loadPreview(applyReportingState(draft, catalog, filterState), catalog, client, signal, state);
-      if (signal.aborted) return;
-      setLayoutState(state);
-      showPreview(result);
-    });
+    if ((busy && !read.current) || operation.current) return;
+    setLayoutState(state);
+    void refresh(filterState, state);
   }
 
   function moveTile(index: number, offset: -1 | 1) {
@@ -267,12 +267,33 @@ function ReportingSession({ client, initialPresetId, resolveAction, onReportingA
 
   function run() {
     if (!catalog || !draft) return;
-    void work(async signal => {
-      const result = await loadPreview(applyReportingState(draft, catalog, filterState), catalog, client, signal, layoutState);
-      if (signal.aborted) return;
+    void refresh(filterState);
+  }
+
+  async function refresh(state: ReportingState, layout = layoutState) {
+    if (!draft || !catalog || (busy && !read.current) || operation.current) return;
+    read.current?.abort();
+    const owner = new AbortController();
+    read.current = owner;
+    setReading(true);
+    setBusy(true);
+    setError("");
+    setStatus("");
+    setPreview(previous => previous && { ...previous, widget: undefined, grids: [] });
+    try {
+      const result = await loadPreview(applyReportingState(draft, catalog, state), catalog, client, owner.signal, layout);
+      if (read.current !== owner) return;
       showPreview(result);
       setEditing(false);
-    });
+    } catch (problem) {
+      if (read.current === owner) setError(errorMessage(problem));
+    } finally {
+      if (read.current === owner) {
+        read.current = null;
+        setBusy(false);
+        setReading(false);
+      }
+    }
   }
 
   function save() {
@@ -380,6 +401,7 @@ function ReportingSession({ client, initialPresetId, resolveAction, onReportingA
               {active?.saved && <button type="button" onClick={remove}>Delete saved copy</button>}
             </fieldset>
           </form>}
+          {!editing && <button type="button" disabled={busy && !reading} onClick={run}>Refresh</button>}
           {preview && <section hidden={editing} aria-label="Report results">
             {selectedLayout && (draft.layout?.modes.length ?? 0) > 1 && <div role="group" aria-label="Display modes">
               {draft.layout?.modes.map(mode => <button key={mode.id} type="button" disabled={busy}
@@ -396,7 +418,7 @@ function ReportingSession({ client, initialPresetId, resolveAction, onReportingA
                 {placement.variants.map(variant => <option key={variant.id} value={variant.id}>{variant.label}</option>)}
               </select>
             </label>)}
-            {preview.controls.length > 0 && <fieldset aria-label="Report filters" disabled={busy}>
+            {preview.controls.length > 0 && <fieldset aria-label="Report filters" disabled={busy && !reading}>
               <legend>Report filters</legend>
               <div className="bbq-reporting-workspace__fields">
                 {preview.controls.map(input => {

@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="BbQ.ChatWidgets/BbQ.ChatWidgets.csproj" />
   <Project Path="BbQ.ChatWidgets.Blazor/BbQ.ChatWidgets.Blazor.csproj" />
+  <Project Path="BbQ.ChatWidgets.Reporting.Live/BbQ.ChatWidgets.Reporting.Live.csproj" />
   <Folder Name="/samples/">
     <Project Path="Sample/BbQ.ChatWidgets.Sample.React/BbQ.ChatWidgets.Sample.React.csproj" />
     <Project Path="Sample/BbQ.ChatWidgets.Sample.Angular/BbQ.ChatWidgets.Sample.Angular.csproj" />

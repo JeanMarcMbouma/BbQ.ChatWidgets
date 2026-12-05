@@ -141,3 +141,28 @@ describe("React reporting workspace", () => {
     expect(replacement.run).not.toHaveBeenCalled();
   });
 });
+
+it("keeps the latest filtered chart and grid when an aborted read completes last", async () => {
+  const client = reportingClient();
+  const input = { id: "site", label: "Site", type: "Text" as const, role: "Filter" as const,
+    options: ["A", "B"].map(value => ({ value, label: value })) };
+  client.catalog.mockResolvedValue({ ...catalog, datasets: [{ ...catalog.datasets[0], inputs: [input] }] });
+  render(<ReportingWorkspace client={client} />);
+  const site = await screen.findByLabelText("Site");
+  let finishOld!: (rows: { label: string; value: number }[]) => void;
+  client.run.mockImplementationOnce(() => new Promise(resolve => { finishOld = resolve; }));
+  fireEvent.change(site, { target: { value: "0" } });
+  await waitFor(() => expect(finishOld).toBeDefined());
+  const oldSignal = client.run.mock.lastCall?.[1];
+  client.run.mockResolvedValue([{ label: "B result", value: 42 }]);
+  client.page.mockResolvedValue({ total: 1, rows: [{ key: "B", row: { label: "B row", value: 42 } }] });
+  fireEvent.change(site, { target: { value: "1" } });
+  await screen.findByText("B row");
+  expect(oldSignal?.aborted).toBe(true);
+  finishOld([{ label: "stale result", value: 999 }]);
+  await new Promise(resolve => setTimeout(resolve, 0));
+  expect(screen.queryByText("stale result")).toBeNull();
+  expect(screen.getByRole("button", { name: "B result: 42" })).toBeTruthy();
+  expect(screen.getByText("B row")).toBeTruthy();
+  expect(client.page.mock.lastCall?.[0].query.inputs).toEqual([{ id: "site", value: "B" }]);
+});

@@ -1,3 +1,4 @@
+using BbQ.ChatWidgets.Reporting.Live;
 using System.Collections.Concurrent;
 using System.Security.Claims;
 using System.Text.Encodings.Web;
@@ -14,7 +15,19 @@ builder.Services.AddAuthentication("Fixture").AddScheme<AuthenticationSchemeOpti
 builder.Services.AddAuthorization();
 builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = false);
 builder.Services.AddSingleton<IReportingStore, MemoryStore>();
-builder.Services.AddBbQReporting<FixtureSource, MemoryStore>();
+var live = builder.Configuration.GetValue<bool>("LiveReporting");
+if (live)
+{
+    var orders = new LocalOrderDatabase(Path.Combine(builder.Environment.ContentRootPath, "bin", "live-orders.sqlite"));
+    orders.Initialize();
+    builder.Services.AddSingleton(orders);
+    builder.Services.AddSingleton<LiveScopeResolver>((principal, _) =>
+        ValueTask.FromResult(principal.FindFirst("tenant")?.Value is { } tenant &&
+            principal.FindFirst(ClaimTypes.NameIdentifier)?.Value is { } user ? new ReportScope(tenant, user) : null));
+    builder.Services.AddLiveReporting<LocalOrders>();
+}
+else
+    builder.Services.AddBbQReporting<FixtureSource, MemoryStore>();
 var app = builder.Build();
 if (!app.Environment.WebRootFileProvider.GetFileInfo("index.html").Exists)
     app.Logger.LogWarning("Reporting client is missing. Run npm --prefix ClientApp ci and npm --prefix ClientApp run build from the sample directory.");
@@ -22,6 +35,12 @@ if (!app.Environment.WebRootFileProvider.GetFileInfo("index.html").Exists)
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapBbQReporting();
+if (live && app.Environment.IsDevelopment())
+    app.MapPost("/demo/orders", async (HttpContext context, LocalOrderDatabase database, LiveScopeResolver resolve) =>
+    {
+        var scope = await resolve(context.User, context.RequestAborted);
+        return scope is null ? Results.Forbid() : Results.Ok(database.Insert(scope));
+    }).RequireAuthorization();
 app.UseDefaultFiles();
 app.UseStaticFiles(new StaticFileOptions
 {

@@ -728,3 +728,66 @@ input[type="file"].bbq-file {
         box-shadow: none;
     }
 }
+
+/* Declarative form layout. Visual placement never reorders keyboard navigation. */
+.bbq-form-layout {
+  container-type: inline-size;
+}
+.bbq-form-group {
+  min-inline-size: 0;
+  margin-block-end: .75rem;
+}
+.bbq-form-group-inline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(45%);
+  align-items: end;
+  gap: .5rem;
+}
+.bbq-form-group-inline > .bbq-form-field {
+  margin: 0;
+  min-inline-size: 0;
+}
+.bbq-form-group-stack > .bbq-form-field-action {
+  margin-block-start: .35rem;
+}
+.bbq-form-field-action {
+  justify-self: start;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.bbq-form-key-values {
+  display: grid;
+  grid-template-columns: fit-content(45%) minmax(0, 1fr);
+  gap: .35rem .9rem;
+  margin-block: 0;
+  text-align: start;
+}
+.bbq-form-key-values > dt,
+.bbq-form-key-values > dd {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.bbq-form-key-values > dt,
+.bbq-form-group-primary > .bbq-form-field > label {
+  font-weight: 600;
+}
+/* Detail is quieter without hiding it or reducing contrast. */
+.bbq-form-group-detail > dt,
+.bbq-form-group-detail > dd,
+.bbq-form-group-detail > .bbq-form-field > label {
+  font-size: .9375em;
+}
+.bbq-form-key-values.bbq-form-group-primary > dd {
+  font-weight: 600;
+}
+@container (max-width: 25rem) {
+  .bbq-form-group-inline,
+  .bbq-form-key-values {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bbq-form-key-values > dd:not(:last-child) {
+    margin-block-end: .4rem;
+  }
+}

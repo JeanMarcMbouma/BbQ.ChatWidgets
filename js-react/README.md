@@ -52,6 +52,8 @@ Mount `<ReportingWorkspace />` against the authorized same-origin reporting API 
 
 Forms initialize from field `defaultValue`, validate required fields and native constraints, and submit a dictionary keyed by field name. A successful submission disables the form and prevents duplicate submission. Cancel emits `{ actionType: 'cancel' }`. Checkbox values are booleans, numbers/ranges are numbers, multiple selections are arrays, and files are `File` objects. Required toggles must be checked. Reset a completed form by mounting a new React key or a new `instanceId`.
 
+With a core widget theme loaded, an optional form `layout` can place a field and its adjacent action in an `inline` or `stack` block and align read-only facts in a `keyValue` block. Reference each field by name exactly once. A field action emits its own name and a payload containing only that field's current value; it never runs form submit or form-wide validation. The submit/cancel controls remain in the footer.
+
 Standalone controls emit `{ value }`, except toggle (`{ checked }`), date (`{ date }`), theme (`{ theme }`), multiselect (`{ items }`) and file (`{ file }`). Buttons/cards emit `{}`. File size limits use `maxBytes`. Theme selection emits an action; the application decides how to apply its theme.
 
 Use `onValidationState` for local events, or place the renderer and `FormValidationListener` inside the same provider for shared events. Validation `formId` is `instanceId` when provided, otherwise the form action. Give repeated forms unique instance IDs when filtering events. Labels use React-generated unique IDs even when actions repeat.

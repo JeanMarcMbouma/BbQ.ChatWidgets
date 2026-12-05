@@ -76,6 +76,8 @@ namespace BbQ.ChatWidgets.Services
                 - Registered action IDs are values for widget action properties, NOT callable tools. Choose an appropriate registered action; never invent one.
                 - If emit_widgets returns accepted false and repairAllowed true, correct the reported diagnostics and invoke emit_widgets again before answering. Never claim a rejected widget was displayed.
                 - Follow the tool JSON Schema exactly; do not invent types, properties, nesting, or actions.
+                - A form layout is optional. Use inline for a field and nearby action; stack to put the action below the field; keyValue for aligned display-only label/value rows.
+                - When setting a layout, reference every existing field by name exactly once. Keep submit and cancel in the footer. A field action must be a separate registered action for that field. Priority changes emphasis only.
                 - Send complete desired widget state, never patches.
                 - Never generate instance IDs, revisions, lifecycle state, authorization decisions, or transport metadata.
                 - Do not include widget JSON or `<widget>` markers in assistant text.

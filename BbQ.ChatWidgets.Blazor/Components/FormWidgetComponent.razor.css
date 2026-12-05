@@ -1,0 +1,75 @@
+/* Scoped to opted-in layouts; legacy forms keep their theme's structure. */
+.bbq-form-layout {
+    container-name: bbq-form-layout;
+    container-type: inline-size;
+    min-inline-size: 0;
+    display: grid;
+    gap: .75rem;
+}
+
+.bbq-form-group {
+    min-inline-size: 0;
+    display: grid;
+    gap: .5rem;
+    align-items: end;
+}
+
+.bbq-form-group-inline {
+    grid-template-columns: minmax(0, 1fr) fit-content(45%);
+}
+
+.bbq-form-group-stack {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.bbq-form-field-action {
+    justify-self: start;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.bbq-form-key-values {
+    display: grid;
+    grid-template-columns: fit-content(45%) minmax(0, 1fr);
+    gap: .375rem .875rem;
+    margin: 0;
+    text-align: start;
+}
+
+.bbq-form-key-values > dt,
+.bbq-form-key-values > dd {
+    min-inline-size: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.bbq-form-key-values > dt {
+    font-weight: 600;
+}
+
+.bbq-form-group-primary {
+    border-inline-start: .2rem solid var(--color-accent, currentColor);
+    padding-inline-start: .55rem;
+}
+
+/* Detail is quieter without hiding it or reducing contrast. */
+.bbq-form-group-detail > dt,
+.bbq-form-group-detail > dd,
+.bbq-form-group-detail > .bbq-form-field > label {
+  font-size: .9375em;
+}
+.bbq-form-key-values.bbq-form-group-primary > dd {
+  font-weight: 600;
+}
+@container bbq-form-layout (max-width: 25rem) {
+    .bbq-form-group-inline,
+    .bbq-form-key-values {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bbq-form-key-values > dd:not(:last-child) {
+        margin-block-end: .3rem;
+    }
+}

@@ -83,6 +83,19 @@ internal static class WidgetSchemaBuilder
         if (!required.Any(node => string.Equals(node?.GetValue<string>(), "type", StringComparison.Ordinal)))
             required.Insert(0, "type");
 
+        if (runtimeType == typeof(FormWidget) && typeId == "form" &&
+            properties["layout"] is JsonObject layout &&
+            layout["items"] is JsonObject block &&
+            block["properties"] is JsonObject blockProperties)
+        {
+            layout["maxItems"] = 32;
+            blockProperties["kind"]!["enum"] = new JsonArray("inline", "stack", "keyValue");
+            blockProperties["priority"]!["enum"] = new JsonArray(
+                JsonValue.Create("primary"), JsonValue.Create("supporting"), JsonValue.Create("detail"), null);
+            blockProperties["rows"]!["minItems"] = 1;
+            blockProperties["rows"]!["maxItems"] = 16;
+        }
+
         if (runtimeType == typeof(WorkflowWidget) && typeId == "workflow")
         {
             properties["action"]!["const"] = WorkflowWidget.StartAction;

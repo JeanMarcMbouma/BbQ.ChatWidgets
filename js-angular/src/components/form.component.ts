@@ -2,6 +2,7 @@ import { Component, Input, Output, EventEmitter, OnInit, AfterViewInit, ViewChil
 import { FormValidationService } from '../services/form-validation.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { resolveFormLayout } from '@bbq-chat/widgets';
 import type { FormWidget, ChatWidget, FormField } from '@bbq-chat/widgets';
 import { CustomWidgetComponent } from '../custom-widget-renderer.types';
 import { InputWidgetComponent } from './input.component';
@@ -44,7 +45,7 @@ class FormFieldWidget implements ChatWidget {
   }
 
   get maxLength(): number | undefined {
-    return this.field['maxLength'];
+    return this.field['maxLength'] ?? (this.type === 'input' ? 100 : undefined);
   }
 
   get rows(): number | undefined {
@@ -114,11 +115,11 @@ class FormFieldWidget implements ChatWidget {
       [attr.data-widget-id]="formId"
       [attr.data-widget-type]="'form'"
       [attr.data-action]="formWidget.action">
-      <fieldset class="bbq-form-fieldset">
+      <fieldset class="bbq-form-fieldset" [class.bbq-form-layout]="formWidget.layout != null">
         <legend class="bbq-form-title">{{ formWidget.title }}</legend>
 
-        @for (field of formWidget.fields; track field.name) {
-          <div 
+        <ng-template #renderField let-field>
+          <div
             class="bbq-form-field"
             [class.bbq-form-field-required]="field.required"
             [attr.data-required]="field.required ? 'true' : null">
@@ -129,12 +130,46 @@ class FormFieldWidget implements ChatWidget {
               }
             </label>
 
-            <div #fieldContainer class="bbq-form-field-widget"></div>
+            <div #fieldContainer class="bbq-form-field-widget" [attr.data-form-field]="field.name"></div>
 
             @if (getFieldProp(field, 'validationHint')) {
               <span class="bbq-form-field-hint">{{ getFieldProp(field, 'validationHint') }}</span>
             }
           </div>
+        </ng-template>
+
+        @if (formWidget.layout != null) {
+          @for (block of layoutBlocks; track $index) {
+            @if (block.kind === 'keyValue') {
+              <dl class="bbq-form-key-values" [class.bbq-form-group-primary]="block.priority === 'primary'"
+                  [class.bbq-form-group-supporting]="block.priority === 'supporting'"
+                  [class.bbq-form-group-detail]="block.priority === 'detail'">
+                @for (row of block.rows; track $index) {
+                  <dt>{{ row.label }}</dt>
+                  <dd>{{ row.value }}</dd>
+                }
+              </dl>
+            } @else {
+              <div class="bbq-form-group"
+                  [class.bbq-form-group-inline]="block.kind === 'inline'"
+                  [class.bbq-form-group-stack]="block.kind === 'stack'"
+                  [class.bbq-form-group-primary]="block.priority === 'primary'"
+                  [class.bbq-form-group-supporting]="block.priority === 'supporting'"
+                  [class.bbq-form-group-detail]="block.priority === 'detail'">
+                <ng-container [ngTemplateOutlet]="renderField" [ngTemplateOutletContext]="{ $implicit: block.field }" />
+                @if (block.action; as action) {
+                  <button type="button" class="bbq-form-button bbq-form-field-action"
+                      [disabled]="isSubmitted" (click)="onFieldAction(block.field, action.name)">
+                    {{ action.label }}
+                  </button>
+                }
+              </div>
+            }
+          }
+        } @else {
+          @for (field of formWidget.fields; track field.name) {
+            <ng-container [ngTemplateOutlet]="renderField" [ngTemplateOutletContext]="{ $implicit: field }" />
+          }
         }
 
         <div class="bbq-form-validation-message" [style.display]="showValidationMessage ? 'block' : 'none'">
@@ -211,6 +246,10 @@ export class FormWidgetComponent implements CustomWidgetComponent, OnInit, After
     return this.widget as FormWidget;
   }
 
+  get layoutBlocks() {
+    return resolveFormLayout(this.formWidget.fields ?? [], this.formWidget.layout, this.formWidget.action);
+  }
+
   constructor(
     private injector: Injector,
     private environmentInjector: EnvironmentInjector
@@ -252,14 +291,15 @@ export class FormWidgetComponent implements CustomWidgetComponent, OnInit, After
   }
 
   private renderFieldWidgets() {
-    const containers = this.fieldContainers.toArray();
-    const fields = this.formWidget.fields || [];
+    const fields = new Map((this.formWidget.fields ?? []).map(field => [field.name, field]));
+    this.fieldContainers.forEach(container => {
+      const fieldName = (container.element.nativeElement as HTMLElement).getAttribute('data-form-field');
+      const field = fieldName === null ? undefined : fields.get(fieldName);
+      if (!field) return;
 
-    fields.forEach((field: any, index: number) => {
-      const container = containers[index];
-      if (!container) return;
-
-      const componentType = this.fieldComponentRegistry[field.type];
+      const componentType = Object.hasOwn(this.fieldComponentRegistry, field.type)
+        ? this.fieldComponentRegistry[field.type]
+        : undefined;
       if (!componentType) {
         // Fallback to input for unknown types
         this.renderInputFallback(container, field);
@@ -394,27 +434,37 @@ export class FormWidgetComponent implements CustomWidgetComponent, OnInit, After
     } catch { }
   }
 
+  onFieldAction(field: FormField, actionName: string) {
+    if (this.isSubmitted) return;
+    const element = this.findFieldControl(field);
+    if (!element || element.disabled || element.type === 'password' || element.type === 'file') return;
+    this.widgetAction?.(actionName, { [field.name]: this.readFieldValue(element) });
+  }
+
+  private findFieldControl(field: FormField): HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | undefined {
+    const id = this.getFieldId(field);
+    const root: HTMLElement = this.hostRef.nativeElement;
+    return Array.from(root.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+      'input, select, textarea',
+    )).find(element => element.id === id);
+  }
+
+  private readFieldValue(element: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): unknown {
+    if (element instanceof HTMLInputElement) {
+      if (element.type === 'checkbox') return element.checked;
+      if (element.type === 'file') return element.files?.[0];
+    }
+    if (element instanceof HTMLSelectElement && element.multiple) {
+      return Array.from(element.selectedOptions).map(option => option.value);
+    }
+    return element.value;
+  }
+
   private gatherFormData() {
-    // Gather data from the rendered field widgets
-    // Since each widget component manages its own state via ngModel,
-    // we need to query the DOM to get the current values
-    const fields = this.formWidget.fields || [];
-    
-    fields.forEach((field) => {
-      const fieldId = this.getFieldId(field);
-      const element = document.getElementById(fieldId) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-      if (element) {
-        if (element.type === 'checkbox') {
-          this.formData[field.name] = (element as HTMLInputElement).checked;
-        } else if (element.type === 'file') {
-          this.formData[field.name] = (element as HTMLInputElement).files?.[0];
-        } else if (element.tagName === 'SELECT' && (element as HTMLSelectElement).multiple) {
-          const select = element as HTMLSelectElement;
-          this.formData[field.name] = Array.from(select.selectedOptions).map(opt => opt.value);
-        } else {
-          this.formData[field.name] = element.value;
-        }
-      }
-    });
+    // Read the controls owned by this instance, not another form with the same action.
+    for (const field of this.formWidget.fields ?? []) {
+      const element = this.findFieldControl(field);
+      if (element) this.formData[field.name] = this.readFieldValue(element);
+    }
   }
 }

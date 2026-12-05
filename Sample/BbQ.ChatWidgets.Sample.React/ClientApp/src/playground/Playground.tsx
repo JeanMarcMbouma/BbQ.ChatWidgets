@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { WidgetManager } from "@bbq-chat/widgets";
 import { EXAMPLES } from "./examples";
+
+const InvoiceLayoutPreview = lazy(() => import("./InvoiceLayoutPreview"));
 
 export function Playground() {
   const [selected, setSelected] = useState(EXAMPLES[0]);
@@ -17,7 +19,7 @@ export function Playground() {
 
   useEffect(() => {
     const element = container.current;
-    if (!element) return;
+    if (!element || selected.id === "invoice") return;
     const manager = new WidgetManager({
       container: element,
       actionHandler: {
@@ -96,7 +98,13 @@ export function Playground() {
             </span>
             <div>
               <p>{selected.reply}</p>
-              <div ref={container} className="preview-widgets" />
+              {selected.id === "invoice" ? (
+                <div className="preview-widgets">
+                  <Suspense fallback={<p>Loading invoice form…</p>}>
+                    <InvoiceLayoutPreview key={reset} example={selected} onResult={setResult} />
+                  </Suspense>
+                </div>
+              ) : <div ref={container} className="preview-widgets" />}
             </div>
           </div>
           <div

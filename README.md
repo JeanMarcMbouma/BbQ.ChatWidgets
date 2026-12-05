@@ -168,6 +168,10 @@ services.AddBbQChatWidgetsBlazor(overrides =>
 
 Resolution order is: local exact type -> local type id -> local assignable type -> global exact type -> global type id -> global assignable type -> built-in fallback.
 
+## Form layout
+
+Place an input beside or above its own action, and align label/value rows across a shared grid. Existing forms are unchanged until they opt in. See the [form layout guide](docs_src/widgets/FORM_LAYOUT.md).
+
 ## Reporting
 
 Build reports and dashboards with the standard ChatWidgets renderers. ASP.NET Core hosts can opt into the reporting API with their own authorization, dataset providers, and definition store. Angular, React, and Blazor include a workspace for authoring reports, viewing results, and handling custom interactions. Custom frontends can use the TypeScript client and snapshot composer. See the [reporting integration guide](docs_src/widgets/REPORTING.md) and the [Angular and .NET sample](Sample/BbQ.ChatWidgets.Sample.Reporting/).

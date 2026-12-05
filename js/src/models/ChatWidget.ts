@@ -1,3 +1,4 @@
+import type { FormLayoutBlock } from './FormLayout';
 import { reportingKinds, type ReportingDefinition, type ReportingKind } from '../reporting/types';
 /**
  * ChatWidget Type Discriminator
@@ -92,7 +93,8 @@ export abstract class ChatWidget {
           obj.action,
           obj.title,
           obj.fields || [],
-          obj.actions || []
+          obj.actions || [],
+          obj.layout
         );
       case 'image':
       case 'imagecollection': {
@@ -452,7 +454,8 @@ export class FormWidget extends ChatWidget {
     action: string,
     readonly title: string,
     readonly fields: FormField[],
-    readonly actions: FormAction[]
+    readonly actions: FormAction[],
+    readonly layout?: FormLayoutBlock[] | null
   ) {
     super('form', label, action);
   }
@@ -465,6 +468,7 @@ export class FormWidget extends ChatWidget {
       title: this.title,
       fields: this.fields,
       actions: this.actions,
+      ...(this.layout == null ? {} : { layout: this.layout }),
     };
   }
 }

@@ -24,6 +24,8 @@ test("invoice form lays out the field action and aligns values without submittin
     expect(valueBounds.y).toBeGreaterThanOrEqual(keyBounds.y + keyBounds.height);
   } else {
     expect(lookupBounds.x).toBeGreaterThanOrEqual(fieldBounds.x + fieldBounds.width - 1);
+    expect(Math.abs(lookupBounds.y + lookupBounds.height / 2 -
+      (fieldBounds.y + fieldBounds.height / 2))).toBeLessThan(2);
     expect(Math.abs(valueBounds.x - otherValueBounds.x)).toBeLessThan(1);
     expect(Math.abs(valueBounds.y - keyBounds.y)).toBeLessThan(2);
     // Logical order is unchanged when the host uses a right-to-left layout.

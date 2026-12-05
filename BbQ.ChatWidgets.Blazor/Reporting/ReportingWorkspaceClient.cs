@@ -26,11 +26,27 @@ public interface IReportingInputWorkspaceClient
         CancellationToken cancellationToken = default);
 }
 
+/// <summary>A stable scoped activity timeline entry.</summary>
+public sealed record ReportingActivityEntry(string Id, string Dataset, string RecordId, string Timestamp, string Label);
+/// <summary>A bounded activity window and its opaque continuation.</summary>
+public sealed record ReportingActivityBatch(string Cursor, bool Reset, ReportingActivityEntry[] Events);
+/// <summary>Optional capability for a cursor-based activity feed.</summary>
+public interface IReportingActivityClient
+{
+    /// <summary>Read a snapshot or replay using the same authenticated transport as reporting.</summary>
+    ValueTask<ReportingActivityBatch> ReadActivityAsync(string? cursor, CancellationToken cancellationToken);
+}
+
 /// <summary>Uses a host-configured HTTP client to access the ChatWidgets reporting endpoints.</summary>
 /// <remarks>The supplied client owns the base address and caller authentication and remains owned by the host.</remarks>
-public sealed class ReportingHttpClient(HttpClient httpClient, string basePath = "/api/reporting") : IReportingWorkspaceClient, IReportingInputWorkspaceClient
+public sealed class ReportingHttpClient(HttpClient httpClient, string basePath = "/api/reporting") : IReportingWorkspaceClient, IReportingInputWorkspaceClient, IReportingActivityClient
 {
     private readonly string basePath = basePath.TrimEnd('/');
+
+    /// <inheritdoc />
+    public ValueTask<ReportingActivityBatch> ReadActivityAsync(string? cursor, CancellationToken cancellationToken) =>
+        new(ReadAsync<ReportingActivityBatch>(HttpMethod.Get, "/activity" +
+            (cursor is null ? "" : "?cursor=" + Uri.EscapeDataString(cursor)), cancellationToken));
 
     public async ValueTask<ReportingCatalog> GetCatalogAsync(CancellationToken cancellationToken = default)
         => await ReadAsync<ReportingCatalog>(HttpMethod.Get, "/catalog", cancellationToken);

@@ -55,7 +55,11 @@ public partial class ReportingWorkspace : IDisposable
     protected override Task OnParametersSetAsync()
     {
         if (ReferenceEquals(previousClient, Client))
+        {
+            ConfigureActivity();
             return Task.CompletedTask;
+        }
+        StopActivity();
         previousClient = Client;
         lifetime.Cancel();
         lifetime.Dispose();
@@ -67,6 +71,7 @@ public partial class ReportingWorkspace : IDisposable
         savedId = presetId = null;
         editing = busy = false;
         ClearPreview();
+        ConfigureActivity();
         return LoadAsync();
     }
 
@@ -198,6 +203,7 @@ public partial class ReportingWorkspace : IDisposable
         controls = [];
         paged = [];
         renderedTiles = [];
+        applied = null;
     }
 
     private Task RunAsync() => CanRun ? ReadAsync(async (client, ct) =>
@@ -246,6 +252,7 @@ public partial class ReportingWorkspace : IDisposable
         var resolve = ResolveControlsAsync(active, available, client, cancellationToken);
         await Task.WhenAll(compose, resolve);
         cancellationToken.ThrowIfCancellationRequested();
+        applied = tileSnapshot;
         snapshot = await compose;
         activeLayout = layout;
         controls = await resolve;
@@ -311,6 +318,7 @@ public partial class ReportingWorkspace : IDisposable
     private async Task ReadAsync(Func<IReportingWorkspaceClient, CancellationToken, Task> action)
     {
         if (busy && activeRead is null) return;
+        backgroundRead?.Cancel();
         activeRead?.Cancel();
         using var owner = CancellationTokenSource.CreateLinkedTokenSource(lifetime.Token);
         activeRead = owner;
@@ -342,6 +350,7 @@ public partial class ReportingWorkspace : IDisposable
         if (busy)
             return;
 
+        backgroundRead?.Cancel();
         var ct = lifetime.Token;
         busy = true;
         error = status = null;
@@ -365,6 +374,7 @@ public partial class ReportingWorkspace : IDisposable
 
     public void Dispose()
     {
+        StopActivity();
         lifetime.Cancel();
         lifetime.Dispose();
     }

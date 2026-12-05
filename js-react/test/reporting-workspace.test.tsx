@@ -166,3 +166,35 @@ it("keeps the latest filtered chart and grid when an aborted read completes last
   expect(screen.getByText("B row")).toBeTruthy();
   expect(client.page.mock.lastCall?.[0].query.inputs).toEqual([{ id: "site", value: "B" }]);
 });
+
+it("ignores unrelated activity and coalesces replay before refreshing visible requests", async () => {
+  const client = reportingClient();
+  type Batch = import("@bbq-chat/widgets").ReportingActivityBatch;
+  let deliver: ((batch: Batch) => void) | undefined;
+  const activity = vi.fn((_cursor?: string, _signal?: AbortSignal) => new Promise<Batch>(resolve => { deliver = resolve; }));
+  const source = { ...client, activity };
+  const { rerender } = render(<ReportingWorkspace client={source} activityInterval={250} />);
+  await screen.findByRole("cell", { name: "N-1042" });
+  const send = async (cursor: string, dataset: string, count: number) => {
+    await waitFor(() => expect(deliver).toBeDefined());
+    const resolve = deliver!;
+    deliver = undefined;
+    resolve({ cursor, reset: false, events: Array.from({ length: count }, (_, index) => ({
+      id: cursor + index, dataset, recordId: String(index), timestamp: "2026-12-05T12:00:00Z", label: cursor + index,
+    })) });
+    await waitFor(() => expect(activity.mock.lastCall?.[0]).toBe(cursor));
+  };
+  await send("initial", "orders", 0);
+  const runs = client.run.mock.calls.length;
+  const pages = client.page.mock.calls.length;
+  await send("other", "elsewhere", 3);
+  expect(client.run).toHaveBeenCalledTimes(runs);
+  expect(client.page).toHaveBeenCalledTimes(pages);
+  await send("batch", "orders", 25);
+  expect(client.run).toHaveBeenCalledTimes(runs + 1);
+  expect(client.page).toHaveBeenCalledTimes(pages + 1);
+  const pending = activity.mock.lastCall?.[1];
+  rerender(<ReportingWorkspace client={source} />);
+  expect(pending?.aborted).toBe(true);
+  expect(screen.queryByRole("region", { name: "Order activity" })).toBeNull();
+});

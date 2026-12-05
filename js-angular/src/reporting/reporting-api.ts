@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, InjectionToken } from '@angular/core';
 import type {
-  ReportingCatalog, ReportingDocument, ReportingGridPage, ReportingGridPageRequest, ReportingInputOption,
+  ReportingActivityBatch, ReportingCatalog, ReportingDocument, ReportingGridPage, ReportingGridPageRequest, ReportingInputOption,
   ReportingInputOptionsRequest, ReportingQuery, ReportingResultRow,
   SavedReportingDefinition,
 } from '@bbq-chat/widgets';
@@ -18,6 +18,9 @@ export class ReportingApi {
   private readonly http = inject(HttpClient);
   private readonly base = inject(REPORTING_API).replace(/\/+$/, '');
 
+  activity(cursor?: string) {
+    return this.http.get<ReportingActivityBatch>(this.base + '/activity', { params: cursor ? { cursor } : {} });
+  }
   catalog() { return this.http.get<ReportingCatalog>(this.base + '/catalog'); }
   list() { return this.http.get<SavedReportingDefinition[]>(this.base + '/saved'); }
   run(query: ReportingQuery) { return this.http.post<ReportingResultRow[]>(this.base + '/run', query); }

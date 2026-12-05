@@ -1,9 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { ChangeDetectorRef, Component, EventEmitter, inject, InjectionToken, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, inject, InjectionToken, Input, OnDestroy, OnInit, Output, QueryList, ViewChildren } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { WidgetRendererComponent } from '../widget-renderer.component';
-import { firstValueFrom, ReplaySubject, takeUntil } from 'rxjs';
-import { applyReportingAction, applyReportingState, composeReportingSnapshot, isReportingAction, isReportingTimeSeriesKind,
+import { firstValueFrom, fromEvent, ReplaySubject, takeUntil } from 'rxjs';
+import { reportingActivityTimeline, watchReportingActivity, type ReportingActivity, type ActivityStatus, applyReportingAction, applyReportingState, composeReportingSnapshot, isReportingAction, isReportingTimeSeriesKind,
   pruneReportingFilters, reportingAvailableInputs, reportingEditableFilters, reportingQueryKey, reportingViews,
   reportingWorkspaceInputs, resolveReportingControls, resolveReportingLayout, withReportingFilters, ReportingWidget } from '@bbq-chat/widgets';
 import type {
@@ -79,7 +79,7 @@ export class ReportingComponent implements OnInit, OnDestroy {
   private renderVersion = 0;
   private renderQueued = false;
   private destroyed = false;
-  private readonly results = new Map<string, ReportingResultRow[]>();
+  private readonly results = new Map<string, { dataset: string; rows: ReportingResultRow[] }>();
 
   state: ReportingState = {};
   inputs: ReportingInput[] = [];
@@ -107,12 +107,50 @@ export class ReportingComponent implements OnInit, OnDestroy {
   error = '';
   status = '';
 
+  activityTimeline: ReportingWidget[] = [];
+  activityEvents: ReportingActivity[] = [];
+  activityStatus: ActivityStatus = 'Connecting';
+  private stopActivity?: () => void;
+  private applied?: ReportDefinition;
+  @ViewChildren(PagedReportingGridComponent) private grids?: QueryList<PagedReportingGridComponent>;
+
+  /** Set a polling interval in milliseconds to enable the scoped activity feed. */
+  @Input() set activityInterval(interval: number | undefined) {
+    this.stopActivity?.();
+    this.stopActivity = undefined;
+    this.activityEvents = [];
+    this.activityTimeline = [];
+    if (interval === undefined) return;
+    this.stopActivity = watchReportingActivity(
+      (cursor, signal) => firstValueFrom(this.api.activity(cursor).pipe(takeUntil(fromEvent(signal, 'abort')))),
+      (events, status) => {
+        if (events !== this.activityEvents) this.activityTimeline = events.length ? [reportingActivityTimeline(events)] : [];
+        this.activityEvents = events;
+        this.activityStatus = status;
+        this.detector.markForCheck();
+      },
+      async (datasets, signal) => {
+        if (this.editing || this.busy || !this.applied) return false;
+        const affected = (id: string) => !datasets || datasets.has(id);
+        for (const [key, value] of this.results) {
+          if (affected(value.dataset)) this.results.delete(key);
+        }
+        const visible = this.activeLayout?.placements.flatMap(card => card.tileIndices);
+        if (!this.applied.tiles.some((tile, i) => (!visible || visible.includes(i)) && affected(tile.query.dataset))) return true;
+        if (this.grids?.some(grid => affected(grid.query.dataset) && grid.loading)) return false;
+        await this.render({ definition: this.applied, affected, signal });
+        return !signal.aborted && !this.editing && !this.busy;
+      }, interval);
+  }
+  get activityEnabled() { return !!this.stopActivity; }
+
   ngOnInit() {
     void this.load();
   }
 
   ngOnDestroy(): void {
     this.destroyed = true;
+    this.stopActivity?.();
     this.cancelRender();
   }
 
@@ -309,7 +347,7 @@ export class ReportingComponent implements OnInit, OnDestroy {
   }
 
   clearPreview(resetCache = true) {
-    if (resetCache) this.results.clear();
+    if (resetCache) { this.results.clear(); this.applied = undefined; }
     this.widgets = [];
     this.cards = [];
     this.pagedGrids = [];
@@ -458,18 +496,18 @@ export class ReportingComponent implements OnInit, OnDestroy {
     else void this.run(false);
   }
 
-  private async render() {
+  private async render(background?: { definition: ReportDefinition; affected: (id: string) => boolean; signal: AbortSignal }) {
     if (!this.draft || !this.catalog || this.destroyed) return;
     this.cancelRender();
-    this.clearPreview(false);
+    if (!background) this.clearPreview(false);
     const version = this.renderVersion;
     const stop = this.renderStop = new ReplaySubject<void>(1);
-    const effective = applyReportingState(this.draft, this.catalog, this.state);
+    const effective = background?.definition ?? applyReportingState(this.draft, this.catalog, this.state);
     const authored = resolveReportingLayout(effective, this.currentLayoutState);
     const visible = authored && new Set(authored.placements.flatMap(card => card.tileIndices));
     const active = visible ? { ...effective, tiles: effective.tiles.filter((_, index) => visible.has(index)) } : effective;
     const paged = new Set<ReportTile>();
-    this.pagedGrids = effective.tiles.flatMap((tile, tileIndex) => {
+    const grids = effective.tiles.flatMap((tile, tileIndex) => {
       if (visible && !visible.has(tileIndex)) return [];
       const dimension = tile.view === 'grid' && this.dataset(tile)?.dimensions
         .find(field => field.id === tile.query.groupBy && field.grid);
@@ -478,23 +516,26 @@ export class ReportingComponent implements OnInit, OnDestroy {
       return [{ tile: structuredClone(tile), tileIndex, dimension }];
     });
 
+    if (!background) this.pagedGrids = grids;
     const [snapshot, inputs] = await Promise.all([
       paged.size === active.tiles.length ? null : composeReportingSnapshot(effective, this.catalog,
         async query => {
           const key = reportingQueryKey(query);
-          const cached = authored && this.results.get(key);
-          if (cached) return cached;
-          const rows = await firstValueFrom(this.api.run(query).pipe(takeUntil(stop)));
-          if (authored && version === this.renderVersion) this.results.set(key, rows);
+          const cached = (background ? !background.affected(query.dataset) : authored) && this.results.get(key);
+          if (cached) return cached.rows;
+          const rows = await firstValueFrom(this.api.run(query).pipe(takeUntil(stop), takeUntil(background ? fromEvent(background.signal, 'abort') : stop)));
+          if ((authored || this.activityEnabled) && version === this.renderVersion && !background?.signal.aborted) this.results.set(key, { dataset: query.dataset, rows });
           return rows;
         }, {
           includeTile: tile => !paged.has(tile),
           layoutState: this.currentLayoutState,
           describeError: error => this.message(error),
         }),
-      this.loadInputs(active, stop),
+      background ? this.inputs : this.loadInputs(active, stop),
     ]);
-    if (this.destroyed || version !== this.renderVersion) return;
+    if (this.destroyed || version !== this.renderVersion || background?.signal.aborted || (background && this.editing)) return;
+    this.applied = effective;
+
     this.widgets = snapshot && !authored ? [snapshot] : [];
     if (authored) {
       const byAction = new Map(snapshot?.children?.map(widget => [widget.action, widget]));
@@ -522,6 +563,7 @@ export class ReportingComponent implements OnInit, OnDestroy {
         }),
       }));
     }
+    this.detector.markForCheck();
     this.inputs = inputs;
     const firstIndex = authored?.placements.flatMap(placement => placement.tileIndices)[0] ?? 0;
     const first = this.draft.tiles[firstIndex];
@@ -531,6 +573,8 @@ export class ReportingComponent implements OnInit, OnDestroy {
     this.calendar = dateRange
       ? { ...dateRange, maxDays: Math.min(...calendars.map(calendar => calendar.maxDays)) }
       : undefined;
+    if (background) await Promise.all(this.grids?.filter(grid => background.affected(grid.query.dataset))
+      .map(grid => grid.refreshActivity(background.signal)) ?? []);
   }
 
   private loadInputs(document: ReportDefinition, stop: ReplaySubject<void>): Promise<ReportingInput[]> {

@@ -2,6 +2,16 @@
 @using BbQ.ChatWidgets.Reporting
 
 <section class="reporting-workspace" aria-label="Reporting">
+    @if (activitySubscription is not null)
+    {
+        <section aria-label="Order activity"><h2>Activity timeline</h2><p role="status">@activityStatus</p>
+            @if (activityTimeline is not null) { <ReportingWidgetComponent Widget="activityTimeline" /> }
+            <ol>@foreach (var entry in activityEvents)
+            {
+                <li @key="entry.Id" data-event-id="@entry.Id" data-record-id="@entry.RecordId"><time>@entry.Timestamp</time> @entry.Label</li>
+            }</ol>
+        </section>
+    }
     <header class="workspace-header">
         <h1>Reporting</h1>
         @if (catalog?.Datasets.Length > 0)
@@ -266,7 +276,7 @@
                             }
                             @foreach (var grid in paged)
                             {
-                                <PagedReportingGrid @key="(currentTiles, grid.Index)" Title="@grid.Tile.Title" Query="@grid.Tile.Query" Dimension="@grid.Dimension"
+                                <PagedReportingGrid @key="(currentTiles, grid.Index)" Title="@grid.Tile.Title" Query="@grid.Tile.Query" Dimension="@grid.Dimension" ActivityCancellation="@(activitySubscription?.Token ?? default)" RefreshVersion="@gridVersions.GetValueOrDefault(grid.Tile.Query.Dataset)"
                                                     Client="@Client" OnRowActivate="value => OnPagedAction(currentTiles, grid, value)" />
                             }
                         </div>

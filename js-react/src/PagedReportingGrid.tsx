@@ -16,6 +16,8 @@ export interface PagedReportingGridProps {
   title: string;
   query: ReportingQuery;
   dimension: ReportingField;
+  refreshVersion?: number;
+  activitySignal?: AbortSignal;
   onRowActivate?: (activation: ReportingGridRowActivation) => void;
   onSelectionChange?: (keys: readonly string[]) => void;
 }
@@ -57,7 +59,7 @@ export function PagedReportingGrid(props: PagedReportingGridProps) {
 }
 
 function PagedGrid({
-  client, title, query, dimension, onRowActivate, onSelectionChange,
+  client, title, query, dimension, refreshVersion, activitySignal, onRowActivate, onSelectionChange,
 }: PagedReportingGridProps) {
   const [request, setRequest] = useState<ReportingGridPageRequest>({ query, offset: 0, limit: 25 });
   const [completed, setCompleted] = useState<{
@@ -80,8 +82,26 @@ function PagedGrid({
   const canSearch = Boolean(dimension.grid?.searchFields.length);
   const pageSelected = Boolean(page?.rows.length && page.rows.every(entry => selected.has(entry.key)));
 
+  const appliedVersion = useRef(refreshVersion);
+  const activityRequest = useRef<{ request: ReportingGridPageRequest; signal: AbortSignal }>();
+  useEffect(() => {
+    if (appliedVersion.current === refreshVersion || !activitySignal || activitySignal.aborted || loading) return;
+    appliedVersion.current = refreshVersion;
+    const next = { ...request };
+    activityRequest.current = { request: next, signal: activitySignal };
+    setRequest(next);
+  }, [request, loading, refreshVersion, activitySignal]);
+
   useEffect(() => {
     const controller = new AbortController();
+    const owner = activityRequest.current;
+    const signal = owner?.request === request ? owner.signal : undefined;
+    const stop = () => {
+      controller.abort();
+      setCompleted(previous => previous && { ...previous, request });
+    };
+    signal?.addEventListener('abort', stop);
+    if (signal?.aborted) stop();
     void Promise.resolve().then(async () => {
       if (controller.signal.aborted) return;
       const result = await client.page(request, controller.signal);
@@ -97,7 +117,7 @@ function PagedGrid({
         setCompleted({ client, request, error: cause instanceof Error && cause.message ? cause.message : "Could not load this grid page." });
       }
     });
-    return () => controller.abort();
+    return () => { signal?.removeEventListener('abort', stop); controller.abort(); };
   }, [client, request]);
 
   function updateSelection(keys: readonly string[], checked: boolean) {

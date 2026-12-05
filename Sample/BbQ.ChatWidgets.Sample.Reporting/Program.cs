@@ -20,6 +20,9 @@ if (live)
 {
     var orders = new LocalOrderDatabase(Path.Combine(builder.Environment.ContentRootPath, "bin", "live-orders.sqlite"));
     orders.Initialize();
+    builder.Services.AddDataProtection();
+    builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+    builder.Services.AddSingleton<IReportingActivitySource>(orders);
     builder.Services.AddSingleton(orders);
     builder.Services.AddSingleton<LiveScopeResolver>((principal, _) =>
         ValueTask.FromResult(principal.FindFirst("tenant")?.Value is { } tenant &&
@@ -35,6 +38,17 @@ if (!app.Environment.WebRootFileProvider.GetFileInfo("index.html").Exists)
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapBbQReporting();
+if (live)
+{
+    app.UseAntiforgery();
+    app.MapRazorComponents<BbQ.ChatWidgets.Sample.Reporting.ActivityDemo.App>().AddInteractiveServerRenderMode();
+    app.MapReportingActivity();
+    app.MapPost("/demo/ship", async (HttpContext context, LocalOrderDatabase database, LiveScopeResolver resolve) =>
+    {
+        var scope = await resolve(context.User, context.RequestAborted);
+        return scope is null ? Results.Forbid() : database.Ship(scope) is { } key ? Results.Ok(key) : Results.Conflict();
+    }).RequireAuthorization();
+}
 if (live && app.Environment.IsDevelopment())
     app.MapPost("/demo/orders", async (HttpContext context, LocalOrderDatabase database, LiveScopeResolver resolve) =>
     {

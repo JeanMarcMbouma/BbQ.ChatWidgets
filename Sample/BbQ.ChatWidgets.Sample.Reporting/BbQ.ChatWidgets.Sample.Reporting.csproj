@@ -6,6 +6,7 @@
     <DefaultItemExcludes>$(DefaultItemExcludes);ClientApp/**;Reporting/**;Host/**;tests/**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../../BbQ.ChatWidgets.Blazor/BbQ.ChatWidgets.Blazor.csproj" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.22" />
     <ProjectReference Include="../../BbQ.ChatWidgets.Reporting.Live/BbQ.ChatWidgets.Reporting.Live.csproj" />
     <ProjectReference Include="../../BbQ.ChatWidgets/BbQ.ChatWidgets.csproj" />

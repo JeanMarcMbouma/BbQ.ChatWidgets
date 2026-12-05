@@ -52,7 +52,7 @@
         <p role="alert">@_error</p>
         @if (Dimension.Grid is not null)
         {
-            <button type="button" @onclick="LoadAsync">Retry</button>
+            <button type="button" @onclick="() => LoadAsync()">Retry</button>
         }
     }
 
@@ -185,6 +185,13 @@
     [Parameter]
     public EventCallback<IReadOnlyList<string>> OnSelectionChange { get; set; }
 
+    /// <summary>Reload the current page when the host advances this value.</summary>
+    [Parameter] public long RefreshVersion { get; set; }
+    /// <summary>Stops a page reload started by the activity subscription.</summary>
+    [Parameter] public CancellationToken ActivityCancellation { get; set; }
+    private bool activityQueued;
+    private long previousVersion;
+
     private const int DefaultSize = 25;
     private const int MaxOffset = 1_000_000;
     private static readonly int[] PageSizes = [10, DefaultSize, 50, 100];
@@ -216,9 +223,18 @@
 
     protected override async Task OnParametersSetAsync()
     {
+        var refresh = previousVersion != RefreshVersion;
+        previousVersion = RefreshVersion;
         var queryKey = ReportingQueryIdentity.Create(Query);
         if (ReferenceEquals(Client, _boundClient) && queryKey == _boundQueryKey && Dimension == _boundDimension)
+        {
+            if (refresh && ActivityCancellation.CanBeCanceled && !ActivityCancellation.IsCancellationRequested)
+            {
+                if (_loading) activityQueued = true;
+                else await LoadAsync(ActivityCancellation);
+            }
             return;
+        }
 
         _boundClient = Client;
         _boundQueryKey = queryKey;
@@ -280,7 +296,7 @@
         return LoadAsync();
     }
 
-    private async Task LoadAsync()
+    private async Task LoadAsync(CancellationToken activity = default)
     {
         if (_disposed)
             return;
@@ -296,7 +312,7 @@
             return;
         }
 
-        using var request = new CancellationTokenSource();
+        using var request = CancellationTokenSource.CreateLinkedTokenSource(activity);
         _activeRequest = request;
         _loading = true;
         var client = Client;
@@ -308,7 +324,7 @@
             while (true)
             {
                 var page = await client.GetPageAsync(query, request.Token);
-                if (!ReferenceEquals(_activeRequest, request))
+                if (request.IsCancellationRequested || !ReferenceEquals(_activeRequest, request))
                     return;
 
                 if (query.Offset > 0 && query.Offset >= page.Total)
@@ -339,6 +355,12 @@
                 _activeRequest = null;
                 _loading = false;
             }
+        }
+        if (activityQueued && !_disposed && !_loading)
+        {
+            activityQueued = false;
+            if (ActivityCancellation.CanBeCanceled && !ActivityCancellation.IsCancellationRequested)
+                await LoadAsync(ActivityCancellation);
         }
     }
 

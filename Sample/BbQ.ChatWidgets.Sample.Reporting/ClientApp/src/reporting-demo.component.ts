@@ -7,7 +7,10 @@ import { ReportingComponent, type ReportingWorkspaceAction } from '@bbq-chat/wid
   standalone: true,
   imports: [ReportingComponent],
   template: `
-    <bbq-reporting [resolveAction]="resolveAction" (reportingAction)="openDetails($event, details)" />
+    @if (offerActivity) {
+      <label><input type="checkbox" [checked]="activity" (change)="activity = !activity"> Live order activity</label>
+    }
+    <bbq-reporting [activityInterval]="activity ? 2000 : undefined" [resolveAction]="resolveAction" (reportingAction)="openDetails($event, details)" />
     <dialog #details aria-labelledby="details-title">
       <form method="dialog">
         <header>
@@ -41,6 +44,8 @@ import { ReportingComponent, type ReportingWorkspaceAction } from '@bbq-chat/wid
   `],
 })
 export class ReportingDemoComponent {
+  readonly offerActivity = new URLSearchParams(location.search).has('activity');
+  activity = this.offerActivity;
   readonly resolveAction = () => 'inspect-report-result';
   detailTitle = '';
   fields: { name: string; value: ReportingCell }[] = [];

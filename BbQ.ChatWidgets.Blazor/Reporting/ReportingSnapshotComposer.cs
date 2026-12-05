@@ -7,7 +7,8 @@ namespace BbQ.ChatWidgets.Blazor.Reporting;
 internal static class ReportingSnapshotComposer
 {
     public static async Task<ReportingWidget?> ComposeAsync(ReportDefinition definition, ReportingCatalog catalog,
-        IReportingWorkspaceClient client, IReadOnlySet<int> pagedTiles, CancellationToken cancellationToken, ResolvedReportLayout? layout = null)
+        IReportingWorkspaceClient client, IReadOnlySet<int> pagedTiles, CancellationToken cancellationToken, ResolvedReportLayout? layout = null,
+        ReportingWidget? previous = null, IReadOnlySet<string>? affected = null)
     {
         var results = new Dictionary<string, QueryResult>(StringComparer.Ordinal);
         var sources = new Dictionary<string, IReadOnlyList<IReadOnlyDictionary<string, JsonElement>>>();
@@ -24,7 +25,13 @@ internal static class ReportingSnapshotComposer
             var queryKey = ReportingQueryIdentity.Create(effective);
             if (!results.TryGetValue(queryKey, out var result))
             {
-                result = await RunAsync(client, effective, $"source-{results.Count}", cancellationToken);
+                var id = $"source-{results.Count}";
+                var prior = previous?.Children?.FirstOrDefault(child => child.Action == $"report-result-{index}");
+                if (affected is not null && !affected.Contains(effective.Dataset) && prior?.Settings?.DataSource is { } source &&
+                    previous?.Sources?.GetValueOrDefault(source) is { } cached)
+                    result = new QueryResult(id, cached, prior.Error);
+                else
+                    result = await RunAsync(client, effective, id, cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();
                 results.Add(queryKey, result);
                 sources.Add(result.Id, result.Rows);

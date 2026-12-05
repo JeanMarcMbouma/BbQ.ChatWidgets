@@ -38,6 +38,7 @@
               <p>{{ definition.kind }}</p>
               <h2>{{ definition.title || (definition.kind === 'dashboard' ? 'Untitled dashboard' : 'Untitled report') }}</h2>
             </div>
+            @if (!editing) { <button type="button" [disabled]="busy && !reading" (click)="run()">Refresh</button> }
             @if (canEdit) {
               <button type="button" [disabled]="busy" (click)="editing = !editing">
                 {{ editing ? 'Back to results' : 'Edit ' + definition.kind }}
@@ -66,7 +67,7 @@
           }
           @if (!editing && (inputs.length || calendar)) {
             <bbq-reporting-controls [inputs]="inputs" [state]="state" [calendar]="calendar"
-              [defaultDates]="defaultDates" [disabled]="busy" (stateChange)="updateState($event)" />
+              [defaultDates]="defaultDates" [disabled]="busy && !reading" (stateChange)="updateState($event)" />
           }
           @if (editing) {
           <form #editorForm="ngForm" (ngSubmit)="run()">

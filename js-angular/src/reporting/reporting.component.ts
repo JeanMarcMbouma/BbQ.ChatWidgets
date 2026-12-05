@@ -102,6 +102,7 @@ export class ReportingComponent implements OnInit, OnDestroy {
     grid?: ReportingComponent['pagedGrids'][number];
   }[] }[] = [];
   selected: string | null = null;
+  reading = false;
   busy = false;
   error = '';
   status = '';
@@ -317,9 +318,21 @@ export class ReportingComponent implements OnInit, OnDestroy {
 
   run(refresh = true) {
     if (refresh) this.results.clear();
-    return this.work(async () => {
-      await this.render();
-      this.editing = false;
+    if (this.busy && !this.reading) return;
+    this.reading = true;
+    this.busy = true;
+    this.error = this.status = '';
+    const render = this.render();
+    const version = this.renderVersion;
+    return render.then(() => {
+      if (version === this.renderVersion) this.editing = false;
+    }).catch(error => {
+      if (version === this.renderVersion) this.error = this.message(error);
+    }).finally(() => {
+      if (version === this.renderVersion) {
+        this.busy = this.reading = false;
+        this.detector.markForCheck();
+      }
     });
   }
 
@@ -441,7 +454,7 @@ export class ReportingComponent implements OnInit, OnDestroy {
 
   private requestRender(): void {
     this.cancelRender();
-    if (this.busy) this.renderQueued = true;
+    if (this.busy && !this.reading) this.renderQueued = true;
     else void this.run(false);
   }
 

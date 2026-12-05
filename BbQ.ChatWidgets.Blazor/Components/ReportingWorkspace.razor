@@ -204,13 +204,14 @@
                         </form>
                     }
 
-                    @if (snapshot is not null || paged.Count > 0)
+                    @if (!editing) { <button type="button" disabled="@(busy && activeRead is null)" @onclick="RunAsync">Refresh</button> }
+                    @if (snapshot is not null || paged.Count > 0 || controls.Length > 0)
                     {
                         var currentTiles = renderedTiles;
                         <div class="results" aria-label="Report results" hidden="@editing">
                             @if (controls.Length > 0)
                             {
-                                <fieldset class="tile-editor filter-editor" disabled="@busy">
+                                <fieldset class="tile-editor filter-editor" disabled="@(busy && activeRead is null)">
                                     <legend>Report filters</legend>
                                     <div class="fields">
                                         @foreach (var control in controls)

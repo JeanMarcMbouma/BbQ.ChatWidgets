@@ -39,6 +39,7 @@ public partial class ReportingWorkspace : IDisposable
     private string? savedId;
     private string? presetId;
     private bool editing;
+    private CancellationTokenSource? activeRead;
     private bool busy;
     private string? error;
     private string? status;
@@ -59,6 +60,7 @@ public partial class ReportingWorkspace : IDisposable
         lifetime.Cancel();
         lifetime.Dispose();
         lifetime = new CancellationTokenSource();
+        activeRead = null;
         catalog = null;
         saved = [];
         draft = null;
@@ -198,21 +200,20 @@ public partial class ReportingWorkspace : IDisposable
         renderedTiles = [];
     }
 
-    private Task RunAsync() => CanRun ? WorkAsync(async (client, ct) =>
+    private Task RunAsync() => CanRun ? ReadAsync(async (client, ct) =>
     {
-        ClearPreview();
         await RenderAsync(client, ct);
         editing = false;
     }) : Task.CompletedTask;
 
-    private Task SelectModeAsync(string id) => WorkAsync(async (client, ct) =>
+    private Task SelectModeAsync(string id) => ReadAsync(async (client, ct) =>
     {
         modeId = id;
         variants.Clear();
         await RenderAsync(client, ct);
     });
 
-    private Task SelectVariantAsync(string placement, string? id) => WorkAsync(async (client, ct) =>
+    private Task SelectVariantAsync(string placement, string? id) => ReadAsync(async (client, ct) =>
     {
         if (id is null || activeLayout is null) return;
         modeId = activeLayout.Mode.Id;
@@ -305,6 +306,35 @@ public partial class ReportingWorkspace : IDisposable
         await OnReportingAction.InvokeAsync(new ReportingWorkspaceAction(
             ResolveAction?.Invoke(tile, index) ?? $"report-result-{index}", tile, index, interaction));
         await ApplyFilterActionAsync(tile, interaction);
+    }
+
+    private async Task ReadAsync(Func<IReportingWorkspaceClient, CancellationToken, Task> action)
+    {
+        if (busy && activeRead is null) return;
+        activeRead?.Cancel();
+        using var owner = CancellationTokenSource.CreateLinkedTokenSource(lifetime.Token);
+        activeRead = owner;
+        busy = true;
+        error = status = null;
+        snapshot = null;
+        paged = [];
+        try
+        {
+            await action(Client, owner.Token);
+        }
+        catch (Exception) when (owner.IsCancellationRequested) { }
+        catch (Exception exception)
+        {
+            error = ReportingSnapshotComposer.ErrorMessage(exception);
+        }
+        finally
+        {
+            if (ReferenceEquals(activeRead, owner))
+            {
+                activeRead = null;
+                busy = false;
+            }
+        }
     }
 
     private async Task WorkAsync(Func<IReportingWorkspaceClient, CancellationToken, Task> operation)

@@ -22,7 +22,7 @@ Open **Warehouse operations** for the server-paged variation. It has 2,400 order
 
 Click a chart mark or click a grid row to open the host application's details dialog. The **View** button on the row offers the same action by keyboard. Row checkboxes still control selection.
 
-Use the .NET 8 SDK and Node.js 22.12+ or 24. Build the workspace packages from the repository root.
+Use the .NET 10 SDK, .NET 8 runtime and Node.js 22.12+ or 24. Build the workspace packages from the repository root.
 
 ```sh
 npm --prefix js ci
@@ -128,3 +128,48 @@ Open **Reporting widget gallery**, filter orders by status, and check that the b
 ### Layout walkthrough
 
 Open **Order comparison**, then switch from **Overview** to **Warehouse analysis**. The value and trend card is shared, and the comparison card switches between grouped warehouse columns and a weighted histogram. Apply the Warehouse filter, inspect the paged order grid, then open the editor to rename a mode, reorder cards, and save as a new dashboard. Reopen the saved dashboard to see the authored layout.
+
+## Live reporting with local SQLite
+
+For a source checkout use the .NET 10 SDK and .NET 8 runtime. Build the Angular client as above. From this sample directory start the Development host with `dotnet run -- --LiveReporting=true`. Omit the switch for the default fixture. Live mode creates and seeds `bin/live-orders.sqlite` on first use. Open **Local order monitor**, note the chart count for Open and the grid total, then run this in a second terminal:
+
+```sh
+curl -X POST -H 'X-Demo-Account: demo' http://127.0.0.1:5107/demo/orders
+```
+
+Click **Refresh**. The Open bar and grid total each increase by one. Sort Order number descending to see the returned key first. The writer is registered only in Development live mode. The reporting handler opens read-only connections. It binds values, counts and pages within one read transaction, and uses the order ID to break sort ties. Scope comes from the authenticated principal. The demo account header selects a synthetic principal only in this Development sample.
+
+Run `node --test tests/live.test.mjs` against live mode. The test inserts one synthetic order and checks differences, so it can be repeated. Run `node --test tests/api.test.mjs` against the default fixture host. To pack the optional NuGet, build the project under `BbQ.ChatWidgets.Reporting.Live` in Release and run `dotnet pack` on that project. Only hosts selecting this integration reference it. Register a scoped or singleton `LiveScopeResolver`, a definition store, and `AddLiveReporting<TDataset>()` for each dataset. The handler advertises its authorized catalog and implements aggregate queries, optionally paging and scoped input choices. The existing reporting endpoints validate requests before dispatch.
+
+### Use the same host from React or Blazor
+
+Forward same-origin `/api/reporting` requests from the React development server to the loopback sample. Construct one client per identity and mount the existing workspace:
+
+```tsx
+import { ReportingClient } from '@bbq-chat/widgets';
+import { ReportingWorkspace } from '@bbq-chat/widgets-react';
+
+const client = new ReportingClient({ fetch: (url, init) => {
+  const headers = new Headers(init?.headers);
+  headers.set('X-Demo-Account', 'demo');
+  return fetch(url, { ...init, headers });
+} });
+export const LiveOrders = () => <ReportingWorkspace client={client} initialPresetId="local-orders" />;
+```
+
+In a Blazor Server host, register a scoped `IReportingWorkspaceClient` using `new ReportingHttpClient(http)` from `BbQ.ChatWidgets.Blazor.Reporting`. Set the host-owned HttpClient's BaseAddress to `http://127.0.0.1:5107` and its Development fixture header to the same account. Render `<ReportingWorkspace Client="@Client" InitialPreset="local-orders" />`. Switch client instances when identity changes. In either workspace, perform the insert above, refresh, select a status and verify that the chart and grid agree. Production hosts should supply their normal authenticated transport.
+
+### Application-owned HTTP service recipe
+
+For a second local example swap the aggregate handler for one backed by an HttpClient. Give the client a fixed loopback BaseAddress in host registration. Run the included stub with `node tests/local-service.mjs` (loopback port 5191). It exposes a POST route at `/local/order-counts`. The stub filters its synthetic orders by both scope fields, dates and selected status, groups and orders by status, and limits the returned rows. Inside the registered handler:
+
+```cs
+using var response = await client.PostAsJsonAsync("local/order-counts",
+    new { scope.Tenant, scope.User, query.From, query.To,
+          Status = query.Inputs?.FirstOrDefault(i => i.Id == "status")?.Value.Text, Limit = limit }, cancellation);
+response.EnsureSuccessStatusCode();
+return await response.Content.ReadFromJsonAsync<ReportRow[]>(cancellationToken: cancellation)
+    ?? throw new InvalidDataException("Expected reporting rows.");
+```
+
+Advertise just the status aggregate for this recipe. Keep addresses, authentication and service-specific data mapping in the host. Register the handler with the same `AddLiveReporting<TDataset>()` used by SQLite. Verify a scoped count with each sample identity and stop the local service to exercise the workspace error and Refresh paths.

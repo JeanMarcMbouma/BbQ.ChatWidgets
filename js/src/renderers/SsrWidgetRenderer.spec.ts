@@ -18,6 +18,30 @@ import {
 describe('SsrWidgetRenderer', () => {
   const renderer = new SsrWidgetRenderer();
 
+  it('escapes field-action attributes and literal label/value content in form layouts', () => {
+    const widget = new FormWidget(
+      'form', 'save', 'Invoice',
+      [{ name: 'ref"data-evil="injected', label: 'Reference', type: 'input', required: true }],
+      [{ type: 'submit', label: 'Submit' }],
+      [
+        {
+          kind: 'stack', field: 'ref"data-evil="injected',
+          action: { name: 'find"data-event="injected', label: '<b>Look up</b>' },
+        },
+        { kind: 'keyValue', rows: [{ label: '<i>Name</i>', value: '<script>test</script>' }] },
+      ],
+    );
+    const html = renderer.renderWidget(widget);
+    const container = document.createElement('div');
+    container.innerHTML = html;
+    expect(container.querySelector('[data-evil],[data-event],script,b,i')).toBeNull();
+    expect(container.querySelector('.bbq-form-group-stack button')?.getAttribute('data-action-field'))
+      .toBe('ref"data-evil="injected');
+    expect(container.querySelector('.bbq-form-group-stack button')?.textContent).toBe('<b>Look up</b>');
+    expect(container.querySelector('.bbq-form-key-values > dt')?.textContent).toBe('<i>Name</i>');
+    expect(container.querySelector('.bbq-form-key-values > dd')?.textContent).toBe('<script>test</script>');
+  });
+
   describe('Button rendering', () => {
     it('should render button widget', () => {
       const widget = new ButtonWidget('Click Me', 'submit');

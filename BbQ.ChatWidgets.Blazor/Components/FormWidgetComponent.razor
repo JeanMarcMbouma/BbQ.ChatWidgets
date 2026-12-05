@@ -8,16 +8,50 @@
             <h3 class="bbq-form-title">@Widget.Title</h3>
         }
         
-        <div class="bbq-form-fields">
-            @if (Widget?.Fields != null)
+        <div class="@(Widget?.Layout is { Count: > 0 } ? "bbq-form-fields bbq-form-layout" : "bbq-form-fields")">
+            @if (Widget is { Fields: not null } form)
             {
-                @foreach (var field in Widget.Fields)
+                @if (form.Layout is { Count: > 0 })
                 {
-                    <FormFieldComponent 
-                        Field="field" 
-                        LocalOverrides="LocalOverrides"
-                        OnValueChanged="HandleFieldValueChanged" 
-                        OnValidationChanged="HandleFieldValidationChanged" />
+                    var fields = form.Fields.GroupBy(field => field.Name, StringComparer.Ordinal)
+                        .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
+                    var blocks = form.GetLayoutBlocks();
+                    var renderedFields = new HashSet<string>(StringComparer.Ordinal);
+                    @for (var index = 0; index < blocks.Count; index++)
+                    {
+                        var block = blocks[index];
+                        var emphasis = block.Priority is { } priority ? $"bbq-form-group-{priority}" : null;
+                        if (block.Kind == "keyValue" && block.Rows is { } rows)
+                        {
+                            <dl @key="@($"summary:{index}")" class="bbq-form-key-values @emphasis">
+                                @foreach (var row in rows)
+                                {
+                                    <dt>@row.Label</dt>
+                                    <dd>@row.Value</dd>
+                                }
+                            </dl>
+                        }
+                        else if (block.Field is { } name && fields.TryGetValue(name, out var field) && renderedFields.Add(name))
+                        {
+                            <div @key="@($"field:{name}")" class="bbq-form-group @(block.Kind == "inline" ? "bbq-form-group-inline" : "bbq-form-group-stack") @emphasis">
+                                @RenderField(field)
+                                @if (block.Action is { } action)
+                                {
+                                    <button type="button" class="bbq-button bbq-form-field-action"
+                                            @onclick="() => HandleFieldActionClick(field, action)">
+                                        @action.Label
+                                    </button>
+                                }
+                            </div>
+                        }
+                    }
+                }
+                else
+                {
+                    @foreach (var field in form.Fields)
+                    {
+                        @RenderField(field)
+                    }
                 }
             }
         </div>
@@ -57,6 +91,12 @@
 
     [Parameter]
     public IReadOnlyList<WidgetComponentOverride>? LocalOverrides { get; set; }
+
+    private RenderFragment RenderField(FormField field) => @<FormFieldComponent
+        Field="field"
+        LocalOverrides="LocalOverrides"
+        OnValueChanged="HandleFieldValueChanged"
+        OnValidationChanged="HandleFieldValidationChanged" />;
 
     private readonly Dictionary<string, object?> formData = new();
     private readonly Dictionary<string, bool> fieldValidationState = new();
@@ -111,6 +151,17 @@
         }
 
         return true;
+    }
+
+    private Task HandleFieldActionClick(FormField field, FormFieldAction action)
+    {
+        // This action observes one field only. Do not validate or submit the form,
+        // change submit state, or expose the other values in formData.
+        var value = formData.TryGetValue(field.Name, out var entered) ? entered : string.Empty;
+        return OnAction.InvokeAsync((action.Name, new Dictionary<string, object?>(StringComparer.Ordinal)
+        {
+            [field.Name] = value
+        }));
     }
 
     private async Task HandleActionClick(string actionType)

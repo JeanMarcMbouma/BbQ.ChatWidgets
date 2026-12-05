@@ -303,6 +303,23 @@ export class WidgetEventManager {
           const action = button.getAttribute('data-action');
           if (!action) return;
 
+          let scopedField: Element | undefined;
+          if (actionType === 'field') {
+            const name = button.getAttribute('data-action-field');
+            const group = button.closest('.bbq-form-group');
+            if (!name || !group || group.closest('[data-widget-type="form"]') !== form ||
+                action === form.getAttribute('data-action')) return;
+            const matches = Array.from(inputs).filter(input =>
+              input.getAttribute('name') === name && input.closest('.bbq-form-group') === group);
+            if (matches.length !== 1) return;
+            scopedField = matches[0];
+            // Reject sensitive controls even if markup was supplied by a custom renderer.
+            if (scopedField instanceof HTMLInputElement &&
+                (['password', 'file', 'hidden'].includes(scopedField.type) ||
+                 (scopedField.type === 'radio' && !scopedField.checked))) return;
+            if (scopedField.matches(':disabled')) return;
+          }
+
           // If this is a submit action, validate the form
           if (actionType === 'submit') {
             hasAttemptedSubmit = true;
@@ -329,11 +346,10 @@ export class WidgetEventManager {
             }
           }
 
-          // Collect form data
-          const payload: Record<string, unknown> = {};
+          const payload: Record<string, unknown> = scopedField ? Object.create(null) : {};
 
-          // Iterate over all previously collected form inputs
-          inputs.forEach((input: Element) => {
+          // A field action reads one rendered control, never the rest of the form.
+          (scopedField ? [scopedField] : inputs).forEach((input: Element) => {
             const field = input as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
             const name = field.getAttribute('name');
 
@@ -369,7 +385,7 @@ export class WidgetEventManager {
             }
           });
 
-          this.actionHandler.handle(action, payload);
+          this.actionHandler.handle(action, scopedField ? { ...payload } : payload);
         });
       });
     });

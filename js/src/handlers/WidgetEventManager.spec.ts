@@ -1,7 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect, afterEach } from 'vitest';
 import { WidgetEventManager, DefaultWidgetActionHandler } from './WidgetEventManager';
 import { SsrWidgetRenderer } from '../renderers/SsrWidgetRenderer';
-import { ButtonWidget, InputWidget, DropdownWidget, FormWidget } from '../models/ChatWidget';
+import { ButtonWidget, ChatWidget, InputWidget, DropdownWidget, FormWidget } from '../models/ChatWidget';
 
 describe('WidgetEventManager', () => {
   let container: HTMLDivElement;
@@ -122,6 +123,59 @@ describe('WidgetEventManager', () => {
           payload: { key: 'value' },
         }),
       });
+    });
+  });
+
+  describe('Form layout field actions', () => {
+    it('uses one live field, bypasses unrelated form validation, and preserves normal submit', () => {
+      setupContainer();
+      const fixture = JSON.parse(readFileSync('../test-fixtures/invoice-form-layout.json', 'utf8'));
+      const widget = ChatWidget.fromObject(fixture) as FormWidget;
+      container.innerHTML = new SsrWidgetRenderer().renderWidget(widget);
+      const calls: [string, unknown][] = [];
+      const manager = new WidgetEventManager({
+        async handle(action, payload) { calls.push([action, payload]); },
+      });
+      manager.attachHandlers(container);
+
+      const invoice = container.querySelector<HTMLInputElement>('input[name="invoiceNumber"]')!;
+      const reference = container.querySelector<HTMLInputElement>('input[name="reference"]')!;
+      const lookup = container.querySelector<HTMLButtonElement>('.bbq-form-field-action')!;
+      const submit = container.querySelector<HTMLButtonElement>('.bbq-form-submit')!;
+      expect(lookup.type).toBe('button');
+      expect(lookup.previousElementSibling?.contains(invoice)).toBe(true);
+      expect(lookup.parentElement?.classList.contains('bbq-form-group-inline')).toBe(true);
+      expect(reference.closest('.bbq-form-group-stack')).not.toBeNull();
+      expect(Array.from(container.querySelectorAll('.bbq-form-key-values > dt')).map(t => t.textContent))
+        .toEqual(['Name', 'Invoice No']);
+
+      invoice.value = '01';
+      lookup.click();
+      submit.click();
+      expect(calls).toEqual([[lookup.dataset.action, { invoiceNumber: '01' }]]);
+      expect(invoice.disabled).toBe(false);
+
+      reference.value = 'required data';
+      reference.dispatchEvent(new Event('change', { bubbles: true }));
+      invoice.dispatchEvent(new Event('change', { bubbles: true }));
+      lookup.click();
+      submit.click();
+      expect(calls.slice(1)).toEqual([
+        [lookup.dataset.action, { invoiceNumber: '01' }],
+        ['invoice.submit', { invoiceNumber: '01', reference: 'required data' }],
+      ]);
+    });
+
+    it('does not dispatch a scope changed to a field in another group', () => {
+      setupContainer();
+      const fixture = JSON.parse(readFileSync('../test-fixtures/invoice-form-layout.json', 'utf8'));
+      container.innerHTML = new SsrWidgetRenderer().renderWidget(ChatWidget.fromObject(fixture)!);
+      const calls: unknown[] = [];
+      new WidgetEventManager({ async handle(...args) { calls.push(args); } }).attachHandlers(container);
+      const lookup = container.querySelector<HTMLButtonElement>('.bbq-form-field-action')!;
+      lookup.dataset.actionField = 'reference';
+      lookup.click();
+      expect(calls).toEqual([]);
     });
   });
 

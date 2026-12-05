@@ -1,5 +1,5 @@
-import { useId, useRef, useState } from "react";
-import type { FormField } from "@bbq-chat/widgets";
+import { Fragment, useId, useRef, useState } from "react";
+import { resolveFormLayout, type FormField } from "@bbq-chat/widgets";
 import type {
   FormFieldProps,
   WidgetProps,
@@ -348,6 +348,56 @@ export function FormWidgetComponent({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const submittedRef = useRef(false);
+  function renderField(field: FormField, index: number) {
+    const fieldId = `${id}-${index}`;
+    const Component = Object.hasOwn(fieldComponents, field.type)
+      ? fieldComponents[field.type]
+      : NativeFormField;
+    return (
+      <div key={field.name} className="bbq-form-field">
+        <label className="bbq-form-field-label" htmlFor={fieldId}>
+          {field.label}
+          {field.required && (
+            <span className="bbq-form-required" aria-hidden="true">
+              {" "}
+              *
+            </span>
+          )}
+        </label>
+        <Component
+          field={{ ...field, appearance: "form" }}
+          id={fieldId}
+          value={
+            Object.hasOwn(values, field.name)
+              ? values[field.name]
+              : initial(field)
+          }
+          disabled={Boolean(disabled || submitted)}
+          invalid={Boolean(
+            Object.hasOwn(errors, field.name) && errors[field.name],
+          )}
+          onChange={(value) =>
+            setValues((previous) => ({ ...previous, [field.name]: value }))
+          }
+        />
+        {Object.hasOwn(errors, field.name) && errors[field.name] && (
+          <span
+            className="bbq-form-validation-message"
+            role="alert"
+            id={`${fieldId}-error`}
+          >
+            {errors[field.name]}
+          </span>
+        )}
+      </div>
+    );
+  }
+  const layout = widget.layout?.length
+    ? resolveFormLayout(fields, widget.layout, widget.action)
+    : null;
+  const fieldIndexes = layout
+    ? new Map(fields.map((field, index) => [field.name, index]))
+    : null;
   return (
     <form
       className="bbq-form"
@@ -405,50 +455,58 @@ export function FormWidgetComponent({
       }}
     >
       <h3 className="bbq-form-title">{widget.title ?? widget.label}</h3>
-      {fields.map((field, index) => {
-        const fieldId = `${id}-${index}`;
-        const Component = Object.hasOwn(fieldComponents, field.type)
-          ? fieldComponents[field.type]
-          : NativeFormField;
-        return (
-          <div key={field.name} className="bbq-form-field">
-            <label className="bbq-form-field-label" htmlFor={fieldId}>
-              {field.label}
-              {field.required && (
-                <span className="bbq-form-required" aria-hidden="true">
-                  {" "}
-                  *
-                </span>
-              )}
-            </label>
-            <Component
-              field={{ ...field, appearance: "form" }}
-              id={fieldId}
-              value={
-                Object.hasOwn(values, field.name)
-                  ? values[field.name]
-                  : initial(field)
-              }
-              disabled={Boolean(disabled || submitted)}
-              invalid={Boolean(
-                Object.hasOwn(errors, field.name) && errors[field.name],
-              )}
-              onChange={(value) =>
-                setValues((previous) => ({ ...previous, [field.name]: value }))
-              }
-            />
-            {Object.hasOwn(errors, field.name) && errors[field.name] && (
-              <span
-                className="bbq-form-validation-message"
-                role="alert"
-                id={`${fieldId}-error`}
+      {layout ? (
+        <div className="bbq-form-layout">
+          {layout.map((block, index) => {
+            const priorityClass = block.priority
+              ? ` bbq-form-group-${block.priority}`
+              : "";
+            if (block.kind === "keyValue") {
+              return (
+                <dl
+                  key={`details:${index}`}
+                  className={`bbq-form-group bbq-form-key-values${priorityClass}`}
+                >
+                  {block.rows.map((row, rowIndex) => (
+                    <Fragment key={rowIndex}>
+                      <dt>{row.label}</dt>
+                      <dd>{row.value}</dd>
+                    </Fragment>
+                  ))}
+                </dl>
+              );
+            }
+            const { field, action } = block;
+            return (
+              <div
+                key={`field:${field.name}`}
+                className={`bbq-form-group bbq-form-group-${block.kind}${priorityClass}`}
               >
-                {errors[field.name]}
-              </span>
-            )}
-          </div>
-        );
-      })}
+                {renderField(field, fieldIndexes!.get(field.name)!)}
+                {action && (
+                  <button
+                    type="button"
+                    className="bbq-form-button bbq-form-field-action"
+                    disabled={disabled || submitted}
+                    onClick={() => {
+                      if (disabled || submittedRef.current) return;
+                      onWidgetAction?.(action.name, {
+                        [field.name]: Object.hasOwn(values, field.name)
+                          ? values[field.name]
+                          : initial(field),
+                      });
+                    }}
+                  >
+                    {action.label}
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        fields.map(renderField)
+      )}
       <div className="bbq-form-actions">
         {(widget.actions ?? [{ type: "submit", label: "Submit" }]).map(
           (action, index) => (

@@ -386,7 +386,8 @@ describe('reporting widgets', () => {
         reader.readAsText(blob);
       });
       expect(contents).toBe(`"label","value"\r\n"'=1+1","-4"`);
-      expect(revokeObjectURL).toHaveBeenCalledWith('blob:fixture');
+      // FileReader completion and the download cleanup timer are independent.
+      await vi.waitFor(() => expect(revokeObjectURL).toHaveBeenCalledWith('blob:fixture'));
     } finally {
       release();
       link.mockRestore();

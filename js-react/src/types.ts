@@ -3,6 +3,7 @@ import type {
   ChatWidget,
   FormField,
   FormAction,
+  FormLayoutBlock,
   ImageItem,
   ReportingDefinition,
   ReportingRow,
@@ -40,6 +41,7 @@ export interface WidgetData extends Pick<
   maxBytes?: number;
   fields?: FormField[];
   actions?: FormAction[];
+  layout?: FormLayoutBlock[] | null;
 }
 export type WidgetActionHandler = (
   actionName: string,

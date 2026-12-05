@@ -31,6 +31,39 @@ public sealed class BuiltInWidgetSemanticValidator : IWidgetSemanticValidator
                 }
                 if (error is { } failure) yield return Error(failure.Message, failure.Path);
                 break;
+            case "form":
+                if (!candidate.TryGetProperty("layout", out var layout) || layout.ValueKind == JsonValueKind.Null)
+                    break;
+                FormWidget? form;
+                try
+                {
+                    form = candidate.Deserialize(WebJsonContext.FormWidget);
+                }
+                catch (JsonException)
+                {
+                    form = null; // The schema validator reports malformed shape with a precise path.
+                }
+                if (form is null)
+                    break;
+                if (FormLayoutValidation.Validate(form) is { } layoutError)
+                {
+                    yield return Error(layoutError.Message, layoutError.Path);
+                    break;
+                }
+                for (var index = 0; index < (form.Layout?.Count ?? 0); index++)
+                {
+                    if (form.Layout![index].Action is { } action &&
+                        context.ActionRegistry?.GetAction(action.Name) is null)
+                    {
+                        yield return new WidgetValidationDiagnostic(
+                            WidgetValidationCodes.ActionNotRegistered,
+                            $"Field action '{action.Name}' is not registered.",
+                            $"/layout/{index}/action/name",
+                            WidgetValidationStage.RegisteredAction);
+                    }
+                }
+                break;
+
             case "slider":
                 foreach (var diagnostic in ValidateSlider(candidate))
                     yield return diagnostic;

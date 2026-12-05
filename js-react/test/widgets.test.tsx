@@ -1,3 +1,4 @@
+import { ChatWidget, FormWidget } from "@bbq-chat/widgets";
 import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import {
@@ -9,6 +10,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import fixture from "../../test-fixtures/schema-first-lifecycle.json";
+import invoiceForm from "../../test-fixtures/invoice-form-layout.json";
 import {
   BUILT_IN_WIDGET_COMPONENTS,
   WidgetRenderer,
@@ -191,6 +193,92 @@ describe("native widgets", () => {
   });
 });
 describe("forms", () => {
+  const invoice = ChatWidget.fromObject(invoiceForm);
+  if (!(invoice instanceof FormWidget)) throw new Error("Invalid invoice fixture");
+  const submitLabel = invoice.actions.find((action) => action.type === "submit")!.label;
+  const referenceLabel = invoice.fields.find((field) => field.name === "reference")!.label;
+
+  it("groups the lookup with its input and places details in a single description list", () => {
+    const { container } = render(<WidgetRenderer widgets={[invoice]} />);
+    const lookup = screen.getByRole("button", { name: "Look up" });
+    const input = screen.getByRole("textbox", { name: "Invoice number" });
+    const inline = container.querySelector(".bbq-form-layout .bbq-form-group-inline");
+    expect(inline?.contains(input)).toBe(true);
+    expect(inline?.contains(lookup)).toBe(true);
+    expect(inline?.classList.contains("bbq-form-group-primary")).toBe(true);
+    expect(
+      container.querySelector(".bbq-form-group-stack")
+        ?.contains(screen.getByRole("textbox", { name: referenceLabel })),
+    ).toBe(true);
+    const details = container.querySelector("dl.bbq-form-key-values");
+    expect(Array.from(details?.children ?? [], (cell) => [cell.tagName, cell.textContent])).toEqual([
+      ["DT", "Name"], ["DD", "Jean Marc"], ["DT", "Invoice No"], ["DD", "01"],
+    ]);
+    expect(screen.getByRole("button", { name: submitLabel }).closest(".bbq-form-actions")).not.toBeNull();
+  });
+
+  it("lets a recipe deliberately place its field action below the input", () => {
+    render(<WidgetRenderer widgets={[{
+      ...invoice,
+      layout: invoice.layout!.map((block) =>
+        block.kind === "inline" ? { ...block, kind: "stack" } : block,
+      ),
+    }]} />);
+    const lookup = screen.getByRole("button", { name: "Look up" });
+    const field = screen.getByRole("textbox", { name: "Invoice number" });
+    const group = lookup.closest(".bbq-form-group-stack");
+    expect(group?.contains(field)).toBe(true);
+    expect(field.compareDocumentPosition(lookup) & Node.DOCUMENT_POSITION_FOLLOWING).not.toBe(0);
+  });
+
+  it("dispatches lookup once with only the current invoice field and does not validate or submit the form", () => {
+    const action = vi.fn();
+    const validation = vi.fn();
+    render(
+      <StrictMode>
+        <WidgetRenderer widgets={[invoice]} onWidgetAction={action} onValidationState={validation} />
+      </StrictMode>,
+    );
+    const input = screen.getByRole("textbox", { name: "Invoice number" });
+    const lookup = screen.getByRole("button", { name: "Look up" }) as HTMLButtonElement;
+    const save = screen.getByRole("button", { name: submitLabel }) as HTMLButtonElement;
+    expect(lookup.type).toBe("button");
+    fireEvent.change(input, { target: { value: "02" } });
+    fireEvent.click(lookup);
+    expect(action.mock.calls).toEqual([["invoice.lookup", { invoiceNumber: "02" }]]);
+    expect(validation).not.toHaveBeenCalled();
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(save.disabled).toBe(false);
+    expect(lookup.disabled).toBe(false);
+    fireEvent.click(save);
+    expect(action).toHaveBeenCalledTimes(1);
+    expect(validation.mock.calls[0]?.[0]).toMatchObject({
+      valid: false,
+      errors: [{ field: "reference" }],
+    });
+    fireEvent.change(screen.getByRole("textbox", { name: referenceLabel }), { target: { value: "Checked" } });
+    fireEvent.click(save);
+    expect(action.mock.calls).toEqual([
+      ["invoice.lookup", { invoiceNumber: "02" }],
+      ["invoice.submit", { invoiceNumber: "02", reference: "Checked" }],
+    ]);
+  });
+
+  it("keeps all original fields but drops actions from an invalid layout", () => {
+    const action = vi.fn();
+    render(<WidgetRenderer widgets={[{
+      ...invoice,
+      layout: [
+        { kind: "inline", field: "invoiceNumber", action: { name: "invoice.lookup", label: "Look up" } },
+        { kind: "stack", field: "invoiceNumber" },
+      ],
+    }]} onWidgetAction={action} />);
+    expect(screen.getAllByRole("textbox", { name: "Invoice number" })).toHaveLength(1);
+    expect(screen.getByRole("textbox", { name: referenceLabel })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Look up" })).toBeNull();
+    expect(action).not.toHaveBeenCalled();
+  });
+
   it("validates, reports through shared services, submits once and disables controls", () => {
     const action = vi.fn();
     const validation = new FormValidationService();

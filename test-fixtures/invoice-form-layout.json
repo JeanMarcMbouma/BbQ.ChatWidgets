@@ -1,0 +1,30 @@
+{
+  "type": "form",
+  "label": "form",
+  "title": "Invoice lookup",
+  "action": "invoice.submit",
+  "fields": [
+    { "name": "invoiceNumber", "type": "input", "label": "Invoice number", "required": true },
+    { "name": "reference", "type": "input", "label": "Reference", "required": true }
+  ],
+  "actions": [
+    { "type": "submit", "label": "Submit" },
+    { "type": "cancel", "label": "Cancel" }
+  ],
+  "layout": [
+    {
+      "kind": "inline",
+      "field": "invoiceNumber",
+      "action": { "name": "invoice.lookup", "label": "Look up" },
+      "priority": "primary"
+    },
+    {
+      "kind": "keyValue",
+      "rows": [
+        { "label": "Name", "value": "Jean Marc" },
+        { "label": "Invoice No", "value": "01" }
+      ]
+    },
+    { "kind": "stack", "field": "reference" }
+  ]
+}

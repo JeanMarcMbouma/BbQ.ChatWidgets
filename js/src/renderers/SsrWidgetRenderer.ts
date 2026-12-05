@@ -18,6 +18,7 @@ import type {
 } from '../models/ChatWidget';
 import type { WidgetPayload } from '../models/WidgetPayload';
 import { ChatWidget } from '../models/ChatWidget';
+import { resolveFormLayout } from '../models';
 import { renderImage, renderImageCollection } from './imageRenderers';
 
 /**
@@ -342,100 +343,121 @@ export class SsrWidgetRenderer implements IWidgetRenderer {
     const action = this.escape(widget.action);
 
     let html = `<div class="bbq-widget bbq-form" data-widget-id="${id}" data-widget-type="form" data-action="${action}">`;
-    html += `<fieldset class="bbq-form-fieldset">`;
+    const hasLayout = Array.isArray(widget.layout) && widget.layout.length > 0;
+    html += `<fieldset class="bbq-form-fieldset${hasLayout ? ' bbq-form-layout' : ''}">`;
     html += `<legend class="bbq-form-title">${title}</legend>`;
 
-    // Render form fields
-    if (widget.fields && Array.isArray(widget.fields)) {
-      for (const field of widget.fields) {
-        const fieldId = `${id}-${this.escape(field.name)}`;
-        const fieldLabel = this.escape(field.label);
-        const fieldType = this.escape(field.type);
-        const required = field.required ? ' required' : '';
-        const requiredAttr = field.required ? ' data-required="true"' : '';
+    const renderField = (field: FormWidget['fields'][number]) => {
+      const fieldId = `${id}-${this.escape(field.name)}`;
+      const fieldLabel = this.escape(field.label);
+      const fieldType = this.escape(field.type);
+      const required = field.required ? ' required' : '';
+      const requiredAttr = field.required ? ' data-required="true"' : '';
 
-        html += `<div class="bbq-form-field${field.required ? ' bbq-form-field-required' : ''}"${requiredAttr}>`;
-        html += `<label class="bbq-form-field-label" for="${fieldId}">${fieldLabel}${field.required ? '<span class="bbq-form-required">*</span>' : ''}</label>`;
+      html += `<div class="bbq-form-field${field.required ? ' bbq-form-field-required' : ''}"${requiredAttr}>`;
+      html += `<label class="bbq-form-field-label" for="${fieldId}">${fieldLabel}${field.required ? '<span class="bbq-form-required">*</span>' : ''}</label>`;
 
-        switch (fieldType) {
-          case 'input':
-          case 'text':
-          case 'email':
-          case 'number':
-          case 'password':
-            html += `<input type="${fieldType === 'input' ? 'text' : fieldType}" id="${fieldId}" class="bbq-form-input" name="${this.escape(field.name)}" placeholder="${this.escape(field.label)}"${required} data-field-type="${fieldType}" />`;
-            break;
-          case 'textarea':
-            html += `<textarea id="${fieldId}" class="bbq-form-textarea" name="${this.escape(field.name)}" placeholder="${this.escape(field.label)}"${required} data-field-type="${fieldType}"></textarea>`;
-            break;
-          case 'dropdown':
-          case 'select':
-            html += `<select id="${fieldId}" class="bbq-form-select" name="${this.escape(field.name)}"${required} data-field-type="${fieldType}"><option value="">Select...</option>`;
-            // Render options if provided
-            if (field.options && Array.isArray(field.options)) {
-              for (const option of field.options) {
-                const escapedOption = this.escape(option);
-                html += `<option value="${escapedOption}">${escapedOption}</option>`;
-              }
+      switch (fieldType) {
+        case 'input':
+        case 'text':
+        case 'email':
+        case 'number':
+        case 'password':
+          html += `<input type="${fieldType === 'input' ? 'text' : fieldType}" id="${fieldId}" class="bbq-form-input" name="${this.escape(field.name)}" placeholder="${this.escape(field.label)}"${required} data-field-type="${fieldType}" />`;
+          break;
+        case 'textarea':
+          html += `<textarea id="${fieldId}" class="bbq-form-textarea" name="${this.escape(field.name)}" placeholder="${this.escape(field.label)}"${required} data-field-type="${fieldType}"></textarea>`;
+          break;
+        case 'dropdown':
+        case 'select':
+          html += `<select id="${fieldId}" class="bbq-form-select" name="${this.escape(field.name)}"${required} data-field-type="${fieldType}"><option value="">Select...</option>`;
+          // Render options if provided
+          if (field.options && Array.isArray(field.options)) {
+            for (const option of field.options) {
+              const escapedOption = this.escape(option);
+              html += `<option value="${escapedOption}">${escapedOption}</option>`;
             }
-            html += `</select>`;
-            break;
-          case 'checkbox':
-            html += `<input type="checkbox" id="${fieldId}" class="bbq-form-checkbox" name="${this.escape(field.name)}" data-field-type="${fieldType}" />`;
-            break;
-          case 'radio':
-            html += `<input type="radio" id="${fieldId}" class="bbq-form-radio" name="${this.escape(field.name)}" data-field-type="${fieldType}" />`;
-            break;
-          case 'slider': {
-            const min = field.min ?? 0;
-            const max = field.max ?? 100;
-            const step = field.step ?? 1;
-            const defaultValue = field.default ?? field.defaultValue ?? min;
-            html += `<input type="range" id="${fieldId}" class="bbq-form-slider" name="${this.escape(field.name)}" min="${this.escape(String(min))}" max="${this.escape(String(max))}" step="${this.escape(String(step))}" value="${this.escape(String(defaultValue))}"${required} data-field-type="${fieldType}" />`;
-            html += `<span class="bbq-form-slider-value" aria-live="polite">${this.escape(String(defaultValue))}</span>`;
-            break;
           }
-          case 'toggle': {
-            const checked = field.defaultValue ? ' checked' : '';
-            html += `<input type="checkbox" id="${fieldId}" class="bbq-form-toggle" name="${this.escape(field.name)}"${checked} data-field-type="${fieldType}" />`;
-            break;
-          }
-          case 'datepicker': {
-            const minDate = field.minDate ? ` min="${this.escape(field.minDate)}"` : '';
-            const maxDate = field.maxDate ? ` max="${this.escape(field.maxDate)}"` : '';
-            html += `<input type="date" id="${fieldId}" class="bbq-form-datepicker" name="${this.escape(field.name)}"${minDate}${maxDate}${required} data-field-type="${fieldType}" />`;
-            break;
-          }
-          case 'multiselect':
-            html += `<select id="${fieldId}" class="bbq-form-multiselect" name="${this.escape(field.name)}" multiple${required} data-field-type="${fieldType}">`;
-            // Render options if provided
-            if (field.options && Array.isArray(field.options)) {
-              for (const option of field.options) {
-                const escapedOption = this.escape(option);
-                html += `<option value="${escapedOption}">${escapedOption}</option>`;
-              }
+          html += `</select>`;
+          break;
+        case 'checkbox':
+          html += `<input type="checkbox" id="${fieldId}" class="bbq-form-checkbox" name="${this.escape(field.name)}" data-field-type="${fieldType}" />`;
+          break;
+        case 'radio':
+          html += `<input type="radio" id="${fieldId}" class="bbq-form-radio" name="${this.escape(field.name)}" data-field-type="${fieldType}" />`;
+          break;
+        case 'slider': {
+          const min = field.min ?? 0;
+          const max = field.max ?? 100;
+          const step = field.step ?? 1;
+          const defaultValue = field.default ?? field.defaultValue ?? min;
+          html += `<input type="range" id="${fieldId}" class="bbq-form-slider" name="${this.escape(field.name)}" min="${this.escape(String(min))}" max="${this.escape(String(max))}" step="${this.escape(String(step))}" value="${this.escape(String(defaultValue))}"${required} data-field-type="${fieldType}" />`;
+          html += `<span class="bbq-form-slider-value" aria-live="polite">${this.escape(String(defaultValue))}</span>`;
+          break;
+        }
+        case 'toggle': {
+          const checked = field.defaultValue ? ' checked' : '';
+          html += `<input type="checkbox" id="${fieldId}" class="bbq-form-toggle" name="${this.escape(field.name)}"${checked} data-field-type="${fieldType}" />`;
+          break;
+        }
+        case 'datepicker': {
+          const minDate = field.minDate ? ` min="${this.escape(field.minDate)}"` : '';
+          const maxDate = field.maxDate ? ` max="${this.escape(field.maxDate)}"` : '';
+          html += `<input type="date" id="${fieldId}" class="bbq-form-datepicker" name="${this.escape(field.name)}"${minDate}${maxDate}${required} data-field-type="${fieldType}" />`;
+          break;
+        }
+        case 'multiselect':
+          html += `<select id="${fieldId}" class="bbq-form-multiselect" name="${this.escape(field.name)}" multiple${required} data-field-type="${fieldType}">`;
+          // Render options if provided
+          if (field.options && Array.isArray(field.options)) {
+            for (const option of field.options) {
+              const escapedOption = this.escape(option);
+              html += `<option value="${escapedOption}">${escapedOption}</option>`;
             }
-            html += `</select>`;
-            break;
-          case 'fileupload': {
-            const accept = field.accept ? ` accept="${this.escape(field.accept)}"` : '';
-            const maxBytes = field.maxBytes
-              ? ` data-max-bytes="${this.escape(String(field.maxBytes))}"`
-              : '';
-            html += `<input type="file" id="${fieldId}" class="bbq-form-fileupload" name="${this.escape(field.name)}"${accept}${maxBytes}${required} data-field-type="${fieldType}" />`;
-            break;
           }
-          default:
-            html += `<input type="text" id="${fieldId}" class="bbq-form-input" name="${this.escape(field.name)}"${required} data-field-type="${fieldType}" />`;
+          html += `</select>`;
+          break;
+        case 'fileupload': {
+          const accept = field.accept ? ` accept="${this.escape(field.accept)}"` : '';
+          const maxBytes = field.maxBytes
+            ? ` data-max-bytes="${this.escape(String(field.maxBytes))}"`
+            : '';
+          html += `<input type="file" id="${fieldId}" class="bbq-form-fileupload" name="${this.escape(field.name)}"${accept}${maxBytes}${required} data-field-type="${fieldType}" />`;
+          break;
         }
-
-        // Add validation hint if present
-        if (field.validationHint) {
-          html += `<span class="bbq-form-field-hint">${this.escape(field.validationHint)}</span>`;
-        }
-
-        html += '</div>';
+        default:
+          html += `<input type="text" id="${fieldId}" class="bbq-form-input" name="${this.escape(field.name)}"${required} data-field-type="${fieldType}" />`;
       }
+
+      // Add validation hint if present
+      if (field.validationHint) {
+        html += `<span class="bbq-form-field-hint">${this.escape(field.validationHint)}</span>`;
+      }
+
+      html += '</div>';
+    };
+
+    const fields = Array.isArray(widget.fields) ? widget.fields : [];
+    if (hasLayout) {
+      for (const block of resolveFormLayout(fields, widget.layout, widget.action)) {
+        const emphasis = block.priority ? ` bbq-form-group-${block.priority}` : '';
+        if (block.kind === 'keyValue') {
+          html += `<dl class="bbq-form-key-values${emphasis}">`;
+          for (const row of block.rows) {
+            html += `<dt>${this.escape(row.label)}</dt><dd>${this.escape(row.value)}</dd>`;
+          }
+          html += '</dl>';
+        } else {
+          html += `<div class="bbq-form-group bbq-form-group-${block.kind}${emphasis}">`;
+          renderField(block.field);
+          if (block.action) {
+            html += `<button type="button" class="bbq-form-button bbq-form-field-action" data-action="${this.escape(block.action.name)}" data-action-type="field" data-action-field="${this.escape(block.field.name)}">${this.escape(block.action.label)}</button>`;
+          }
+          html += '</div>';
+        }
+      }
+    } else {
+      fields.forEach(renderField);
     }
 
     // Add validation message container (hidden by default)

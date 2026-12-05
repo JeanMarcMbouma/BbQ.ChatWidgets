@@ -379,6 +379,13 @@
 .preview-widgets .bbq-form-field {
   margin-bottom: 14px;
 }
+/* Inline groups own their spacing; legacy field margins push actions below the input. */
+.preview-widgets .bbq-form-group-inline > .bbq-form-field {
+  margin-block-end: 0;
+}
+.preview-widgets .bbq-form-group-inline > .bbq-form-field-action {
+  min-block-size: 2.75rem;
+}
 .preview-widgets label {
   display: block;
   font-size: 12px;

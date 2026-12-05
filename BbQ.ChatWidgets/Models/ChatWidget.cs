@@ -570,6 +570,16 @@ public record FormWidget(
 ) : ChatWidget("form", Action)
 {
 
+    /// <summary>Optional ordered layout. Existing forms keep their original field and footer rendering.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<FormLayoutBlock>? Layout { get; init; }
+
+    /// <summary>Resolves a layout, or keeps all original fields and omits invalid inline actions.</summary>
+    public IReadOnlyList<FormLayoutBlock> GetLayoutBlocks() =>
+        Layout is { Count: > 0 } && FormLayoutValidation.Validate(this) is null
+            ? Layout
+            : Fields.Select(field => new FormLayoutBlock("stack") { Field = field.Name }).ToArray();
+
     /// <summary>
     ///<inheritdoc/>
     /// </summary>

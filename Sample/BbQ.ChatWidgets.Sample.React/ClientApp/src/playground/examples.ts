@@ -91,4 +91,36 @@ export const EXAMPLES: PlaygroundExample[] = [
         ? "Approval action received. Your server must check permissions and validate the request before changing its status."
         : "Follow-up action received. Your app can ask the requester for the missing details.",
   },
+  {
+    id: "invoice",
+    title: "Look up an invoice",
+    category: "Form layout",
+    prompt: "Look up sample invoice 01 before submitting a reference.",
+    reply: "The lookup only uses the invoice number. Submit is a separate step.",
+    widgets: [
+      new FormWidget(
+        "form",
+        "invoice.submit",
+        "Invoice lookup",
+        [
+          { name: "invoiceNumber", label: "Invoice number", type: "input", required: true },
+          { name: "reference", label: "Reference", type: "input", required: true },
+        ],
+        [{ type: "submit", label: "Submit" }, { type: "cancel", label: "Cancel" }],
+        [
+          { kind: "inline", field: "invoiceNumber", action: { name: "invoice.lookup", label: "Look up" }, priority: "primary" },
+          { kind: "keyValue", rows: [{ label: "Name", value: "Jean Marc" }, { label: "Invoice No", value: "01" }] },
+          { kind: "stack", field: "reference" },
+        ],
+      ),
+    ],
+    result: (action, payload) =>
+      action === "invoice.lookup"
+        ? payload.invoiceNumber === "01"
+          ? "Sample invoice 01 found. Nothing was submitted."
+          : "No sample invoice found. Try 01. Nothing was submitted."
+        : payload.actionType === "cancel"
+          ? "Sample form cancelled."
+          : "Sample reference submitted. No invoice was changed.",
+  },
 ];

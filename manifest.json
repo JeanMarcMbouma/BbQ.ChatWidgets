@@ -1152,6 +1152,48 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/BbQ.ChatWidgets.Models.FormFieldAction.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BbQ.ChatWidgets.Models.FormFieldAction.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BbQ.ChatWidgets.Models.FormFieldAction",
+      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Models.FormFieldAction.yml\" sourcestartlinenumber=\"1\">A button whose payload is limited to the current value of its block's field.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BbQ.ChatWidgets.Models.FormKeyValueRow.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BbQ.ChatWidgets.Models.FormKeyValueRow.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BbQ.ChatWidgets.Models.FormKeyValueRow",
+      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Models.FormKeyValueRow.yml\" sourcestartlinenumber=\"1\">An ordered, display-only key/value pair.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BbQ.ChatWidgets.Models.FormLayoutBlock.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BbQ.ChatWidgets.Models.FormLayoutBlock.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BbQ.ChatWidgets.Models.FormLayoutBlock",
+      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Models.FormLayoutBlock.yml\" sourcestartlinenumber=\"1\">Places one existing field and optional action, or a group of label/value rows.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/BbQ.ChatWidgets.Models.FormWidget.yml",
       "output": {
         ".html": {
@@ -3320,6 +3362,16 @@
         },
         ".json": {
           "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs_src/widgets/FORM_LAYOUT.md",
+      "output": {
+        ".html": {
+          "relative_path": "widgets/FORM_LAYOUT.html"
         }
       },
       "version": ""

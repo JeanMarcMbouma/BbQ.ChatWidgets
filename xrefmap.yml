@@ -5778,6 +5778,483 @@ references:
   commentId: Overload:BbQ.ChatWidgets.Models.FormField.ValidationHint
   fullName: BbQ.ChatWidgets.Models.FormField.ValidationHint
   nameWithType: FormField.ValidationHint
+- uid: BbQ.ChatWidgets.Models.FormFieldAction
+  name: FormFieldAction
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html
+  commentId: T:BbQ.ChatWidgets.Models.FormFieldAction
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction
+  nameWithType: FormFieldAction
+- uid: BbQ.ChatWidgets.Models.FormFieldAction.#ctor(System.String,System.String)
+  name: FormFieldAction(string, string)
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html#BbQ_ChatWidgets_Models_FormFieldAction__ctor_System_String_System_String_
+  commentId: M:BbQ.ChatWidgets.Models.FormFieldAction.#ctor(System.String,System.String)
+  name.vb: New(String, String)
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction.FormFieldAction(string, string)
+  fullName.vb: BbQ.ChatWidgets.Models.FormFieldAction.New(String, String)
+  nameWithType: FormFieldAction.FormFieldAction(string, string)
+  nameWithType.vb: FormFieldAction.New(String, String)
+- uid: BbQ.ChatWidgets.Models.FormFieldAction.#ctor*
+  name: FormFieldAction
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html#BbQ_ChatWidgets_Models_FormFieldAction__ctor_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormFieldAction.#ctor
+  name.vb: New
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction.FormFieldAction
+  fullName.vb: BbQ.ChatWidgets.Models.FormFieldAction.New
+  nameWithType: FormFieldAction.FormFieldAction
+  nameWithType.vb: FormFieldAction.New
+- uid: BbQ.ChatWidgets.Models.FormFieldAction.Deconstruct(System.String@,System.String@)
+  name: Deconstruct(out string, out string)
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html#BbQ_ChatWidgets_Models_FormFieldAction_Deconstruct_System_String__System_String__
+  commentId: M:BbQ.ChatWidgets.Models.FormFieldAction.Deconstruct(System.String@,System.String@)
+  name.vb: Deconstruct(String, String)
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction.Deconstruct(out string, out string)
+  fullName.vb: BbQ.ChatWidgets.Models.FormFieldAction.Deconstruct(String, String)
+  nameWithType: FormFieldAction.Deconstruct(out string, out string)
+  nameWithType.vb: FormFieldAction.Deconstruct(String, String)
+- uid: BbQ.ChatWidgets.Models.FormFieldAction.Deconstruct*
+  name: Deconstruct
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html#BbQ_ChatWidgets_Models_FormFieldAction_Deconstruct_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormFieldAction.Deconstruct
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction.Deconstruct
+  nameWithType: FormFieldAction.Deconstruct
+- uid: BbQ.ChatWidgets.Models.FormFieldAction.Equals(BbQ.ChatWidgets.Models.FormFieldAction)
+  name: Equals(FormFieldAction?)
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html#BbQ_ChatWidgets_Models_FormFieldAction_Equals_BbQ_ChatWidgets_Models_FormFieldAction_
+  commentId: M:BbQ.ChatWidgets.Models.FormFieldAction.Equals(BbQ.ChatWidgets.Models.FormFieldAction)
+  name.vb: Equals(FormFieldAction)
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction.Equals(BbQ.ChatWidgets.Models.FormFieldAction?)
+  fullName.vb: BbQ.ChatWidgets.Models.FormFieldAction.Equals(BbQ.ChatWidgets.Models.FormFieldAction)
+  nameWithType: FormFieldAction.Equals(FormFieldAction?)
+  nameWithType.vb: FormFieldAction.Equals(FormFieldAction)
+- uid: BbQ.ChatWidgets.Models.FormFieldAction.Equals(System.Object)
+  name: Equals(object?)
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html#BbQ_ChatWidgets_Models_FormFieldAction_Equals_System_Object_
+  commentId: M:BbQ.ChatWidgets.Models.FormFieldAction.Equals(System.Object)
+  name.vb: Equals(Object)
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction.Equals(object?)
+  fullName.vb: BbQ.ChatWidgets.Models.FormFieldAction.Equals(Object)
+  nameWithType: FormFieldAction.Equals(object?)
+  nameWithType.vb: FormFieldAction.Equals(Object)
+- uid: BbQ.ChatWidgets.Models.FormFieldAction.Equals*
+  name: Equals
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html#BbQ_ChatWidgets_Models_FormFieldAction_Equals_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormFieldAction.Equals
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction.Equals
+  nameWithType: FormFieldAction.Equals
+- uid: BbQ.ChatWidgets.Models.FormFieldAction.GetHashCode
+  name: GetHashCode()
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html#BbQ_ChatWidgets_Models_FormFieldAction_GetHashCode
+  commentId: M:BbQ.ChatWidgets.Models.FormFieldAction.GetHashCode
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction.GetHashCode()
+  nameWithType: FormFieldAction.GetHashCode()
+- uid: BbQ.ChatWidgets.Models.FormFieldAction.GetHashCode*
+  name: GetHashCode
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html#BbQ_ChatWidgets_Models_FormFieldAction_GetHashCode_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormFieldAction.GetHashCode
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction.GetHashCode
+  nameWithType: FormFieldAction.GetHashCode
+- uid: BbQ.ChatWidgets.Models.FormFieldAction.Label
+  name: Label
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html#BbQ_ChatWidgets_Models_FormFieldAction_Label
+  commentId: P:BbQ.ChatWidgets.Models.FormFieldAction.Label
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction.Label
+  nameWithType: FormFieldAction.Label
+- uid: BbQ.ChatWidgets.Models.FormFieldAction.Label*
+  name: Label
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html#BbQ_ChatWidgets_Models_FormFieldAction_Label_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormFieldAction.Label
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction.Label
+  nameWithType: FormFieldAction.Label
+- uid: BbQ.ChatWidgets.Models.FormFieldAction.Name
+  name: Name
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html#BbQ_ChatWidgets_Models_FormFieldAction_Name
+  commentId: P:BbQ.ChatWidgets.Models.FormFieldAction.Name
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction.Name
+  nameWithType: FormFieldAction.Name
+- uid: BbQ.ChatWidgets.Models.FormFieldAction.Name*
+  name: Name
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html#BbQ_ChatWidgets_Models_FormFieldAction_Name_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormFieldAction.Name
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction.Name
+  nameWithType: FormFieldAction.Name
+- uid: BbQ.ChatWidgets.Models.FormFieldAction.ToString
+  name: ToString()
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html#BbQ_ChatWidgets_Models_FormFieldAction_ToString
+  commentId: M:BbQ.ChatWidgets.Models.FormFieldAction.ToString
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction.ToString()
+  nameWithType: FormFieldAction.ToString()
+- uid: BbQ.ChatWidgets.Models.FormFieldAction.ToString*
+  name: ToString
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html#BbQ_ChatWidgets_Models_FormFieldAction_ToString_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormFieldAction.ToString
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction.ToString
+  nameWithType: FormFieldAction.ToString
+- uid: BbQ.ChatWidgets.Models.FormFieldAction.op_Equality(BbQ.ChatWidgets.Models.FormFieldAction,BbQ.ChatWidgets.Models.FormFieldAction)
+  name: operator ==(FormFieldAction?, FormFieldAction?)
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html#BbQ_ChatWidgets_Models_FormFieldAction_op_Equality_BbQ_ChatWidgets_Models_FormFieldAction_BbQ_ChatWidgets_Models_FormFieldAction_
+  commentId: M:BbQ.ChatWidgets.Models.FormFieldAction.op_Equality(BbQ.ChatWidgets.Models.FormFieldAction,BbQ.ChatWidgets.Models.FormFieldAction)
+  name.vb: =(FormFieldAction, FormFieldAction)
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction.operator ==(BbQ.ChatWidgets.Models.FormFieldAction?, BbQ.ChatWidgets.Models.FormFieldAction?)
+  fullName.vb: BbQ.ChatWidgets.Models.FormFieldAction.=(BbQ.ChatWidgets.Models.FormFieldAction, BbQ.ChatWidgets.Models.FormFieldAction)
+  nameWithType: FormFieldAction.operator ==(FormFieldAction?, FormFieldAction?)
+  nameWithType.vb: FormFieldAction.=(FormFieldAction, FormFieldAction)
+- uid: BbQ.ChatWidgets.Models.FormFieldAction.op_Equality*
+  name: operator ==
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html#BbQ_ChatWidgets_Models_FormFieldAction_op_Equality_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormFieldAction.op_Equality
+  name.vb: =
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction.operator ==
+  fullName.vb: BbQ.ChatWidgets.Models.FormFieldAction.=
+  nameWithType: FormFieldAction.operator ==
+  nameWithType.vb: FormFieldAction.=
+- uid: BbQ.ChatWidgets.Models.FormFieldAction.op_Inequality(BbQ.ChatWidgets.Models.FormFieldAction,BbQ.ChatWidgets.Models.FormFieldAction)
+  name: operator !=(FormFieldAction?, FormFieldAction?)
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html#BbQ_ChatWidgets_Models_FormFieldAction_op_Inequality_BbQ_ChatWidgets_Models_FormFieldAction_BbQ_ChatWidgets_Models_FormFieldAction_
+  commentId: M:BbQ.ChatWidgets.Models.FormFieldAction.op_Inequality(BbQ.ChatWidgets.Models.FormFieldAction,BbQ.ChatWidgets.Models.FormFieldAction)
+  name.vb: <>(FormFieldAction, FormFieldAction)
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction.operator !=(BbQ.ChatWidgets.Models.FormFieldAction?, BbQ.ChatWidgets.Models.FormFieldAction?)
+  fullName.vb: BbQ.ChatWidgets.Models.FormFieldAction.<>(BbQ.ChatWidgets.Models.FormFieldAction, BbQ.ChatWidgets.Models.FormFieldAction)
+  nameWithType: FormFieldAction.operator !=(FormFieldAction?, FormFieldAction?)
+  nameWithType.vb: FormFieldAction.<>(FormFieldAction, FormFieldAction)
+- uid: BbQ.ChatWidgets.Models.FormFieldAction.op_Inequality*
+  name: operator !=
+  href: api/BbQ.ChatWidgets.Models.FormFieldAction.html#BbQ_ChatWidgets_Models_FormFieldAction_op_Inequality_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormFieldAction.op_Inequality
+  name.vb: <>
+  fullName: BbQ.ChatWidgets.Models.FormFieldAction.operator !=
+  fullName.vb: BbQ.ChatWidgets.Models.FormFieldAction.<>
+  nameWithType: FormFieldAction.operator !=
+  nameWithType.vb: FormFieldAction.<>
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow
+  name: FormKeyValueRow
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html
+  commentId: T:BbQ.ChatWidgets.Models.FormKeyValueRow
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow
+  nameWithType: FormKeyValueRow
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow.#ctor(System.String,System.String)
+  name: FormKeyValueRow(string, string)
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html#BbQ_ChatWidgets_Models_FormKeyValueRow__ctor_System_String_System_String_
+  commentId: M:BbQ.ChatWidgets.Models.FormKeyValueRow.#ctor(System.String,System.String)
+  name.vb: New(String, String)
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow.FormKeyValueRow(string, string)
+  fullName.vb: BbQ.ChatWidgets.Models.FormKeyValueRow.New(String, String)
+  nameWithType: FormKeyValueRow.FormKeyValueRow(string, string)
+  nameWithType.vb: FormKeyValueRow.New(String, String)
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow.#ctor*
+  name: FormKeyValueRow
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html#BbQ_ChatWidgets_Models_FormKeyValueRow__ctor_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormKeyValueRow.#ctor
+  name.vb: New
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow.FormKeyValueRow
+  fullName.vb: BbQ.ChatWidgets.Models.FormKeyValueRow.New
+  nameWithType: FormKeyValueRow.FormKeyValueRow
+  nameWithType.vb: FormKeyValueRow.New
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow.Deconstruct(System.String@,System.String@)
+  name: Deconstruct(out string, out string)
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html#BbQ_ChatWidgets_Models_FormKeyValueRow_Deconstruct_System_String__System_String__
+  commentId: M:BbQ.ChatWidgets.Models.FormKeyValueRow.Deconstruct(System.String@,System.String@)
+  name.vb: Deconstruct(String, String)
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow.Deconstruct(out string, out string)
+  fullName.vb: BbQ.ChatWidgets.Models.FormKeyValueRow.Deconstruct(String, String)
+  nameWithType: FormKeyValueRow.Deconstruct(out string, out string)
+  nameWithType.vb: FormKeyValueRow.Deconstruct(String, String)
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow.Deconstruct*
+  name: Deconstruct
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html#BbQ_ChatWidgets_Models_FormKeyValueRow_Deconstruct_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormKeyValueRow.Deconstruct
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow.Deconstruct
+  nameWithType: FormKeyValueRow.Deconstruct
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow.Equals(BbQ.ChatWidgets.Models.FormKeyValueRow)
+  name: Equals(FormKeyValueRow?)
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html#BbQ_ChatWidgets_Models_FormKeyValueRow_Equals_BbQ_ChatWidgets_Models_FormKeyValueRow_
+  commentId: M:BbQ.ChatWidgets.Models.FormKeyValueRow.Equals(BbQ.ChatWidgets.Models.FormKeyValueRow)
+  name.vb: Equals(FormKeyValueRow)
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow.Equals(BbQ.ChatWidgets.Models.FormKeyValueRow?)
+  fullName.vb: BbQ.ChatWidgets.Models.FormKeyValueRow.Equals(BbQ.ChatWidgets.Models.FormKeyValueRow)
+  nameWithType: FormKeyValueRow.Equals(FormKeyValueRow?)
+  nameWithType.vb: FormKeyValueRow.Equals(FormKeyValueRow)
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow.Equals(System.Object)
+  name: Equals(object?)
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html#BbQ_ChatWidgets_Models_FormKeyValueRow_Equals_System_Object_
+  commentId: M:BbQ.ChatWidgets.Models.FormKeyValueRow.Equals(System.Object)
+  name.vb: Equals(Object)
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow.Equals(object?)
+  fullName.vb: BbQ.ChatWidgets.Models.FormKeyValueRow.Equals(Object)
+  nameWithType: FormKeyValueRow.Equals(object?)
+  nameWithType.vb: FormKeyValueRow.Equals(Object)
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow.Equals*
+  name: Equals
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html#BbQ_ChatWidgets_Models_FormKeyValueRow_Equals_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormKeyValueRow.Equals
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow.Equals
+  nameWithType: FormKeyValueRow.Equals
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow.GetHashCode
+  name: GetHashCode()
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html#BbQ_ChatWidgets_Models_FormKeyValueRow_GetHashCode
+  commentId: M:BbQ.ChatWidgets.Models.FormKeyValueRow.GetHashCode
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow.GetHashCode()
+  nameWithType: FormKeyValueRow.GetHashCode()
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow.GetHashCode*
+  name: GetHashCode
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html#BbQ_ChatWidgets_Models_FormKeyValueRow_GetHashCode_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormKeyValueRow.GetHashCode
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow.GetHashCode
+  nameWithType: FormKeyValueRow.GetHashCode
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow.Label
+  name: Label
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html#BbQ_ChatWidgets_Models_FormKeyValueRow_Label
+  commentId: P:BbQ.ChatWidgets.Models.FormKeyValueRow.Label
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow.Label
+  nameWithType: FormKeyValueRow.Label
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow.Label*
+  name: Label
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html#BbQ_ChatWidgets_Models_FormKeyValueRow_Label_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormKeyValueRow.Label
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow.Label
+  nameWithType: FormKeyValueRow.Label
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow.ToString
+  name: ToString()
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html#BbQ_ChatWidgets_Models_FormKeyValueRow_ToString
+  commentId: M:BbQ.ChatWidgets.Models.FormKeyValueRow.ToString
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow.ToString()
+  nameWithType: FormKeyValueRow.ToString()
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow.ToString*
+  name: ToString
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html#BbQ_ChatWidgets_Models_FormKeyValueRow_ToString_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormKeyValueRow.ToString
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow.ToString
+  nameWithType: FormKeyValueRow.ToString
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow.Value
+  name: Value
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html#BbQ_ChatWidgets_Models_FormKeyValueRow_Value
+  commentId: P:BbQ.ChatWidgets.Models.FormKeyValueRow.Value
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow.Value
+  nameWithType: FormKeyValueRow.Value
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow.Value*
+  name: Value
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html#BbQ_ChatWidgets_Models_FormKeyValueRow_Value_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormKeyValueRow.Value
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow.Value
+  nameWithType: FormKeyValueRow.Value
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow.op_Equality(BbQ.ChatWidgets.Models.FormKeyValueRow,BbQ.ChatWidgets.Models.FormKeyValueRow)
+  name: operator ==(FormKeyValueRow?, FormKeyValueRow?)
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html#BbQ_ChatWidgets_Models_FormKeyValueRow_op_Equality_BbQ_ChatWidgets_Models_FormKeyValueRow_BbQ_ChatWidgets_Models_FormKeyValueRow_
+  commentId: M:BbQ.ChatWidgets.Models.FormKeyValueRow.op_Equality(BbQ.ChatWidgets.Models.FormKeyValueRow,BbQ.ChatWidgets.Models.FormKeyValueRow)
+  name.vb: =(FormKeyValueRow, FormKeyValueRow)
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow.operator ==(BbQ.ChatWidgets.Models.FormKeyValueRow?, BbQ.ChatWidgets.Models.FormKeyValueRow?)
+  fullName.vb: BbQ.ChatWidgets.Models.FormKeyValueRow.=(BbQ.ChatWidgets.Models.FormKeyValueRow, BbQ.ChatWidgets.Models.FormKeyValueRow)
+  nameWithType: FormKeyValueRow.operator ==(FormKeyValueRow?, FormKeyValueRow?)
+  nameWithType.vb: FormKeyValueRow.=(FormKeyValueRow, FormKeyValueRow)
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow.op_Equality*
+  name: operator ==
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html#BbQ_ChatWidgets_Models_FormKeyValueRow_op_Equality_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormKeyValueRow.op_Equality
+  name.vb: =
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow.operator ==
+  fullName.vb: BbQ.ChatWidgets.Models.FormKeyValueRow.=
+  nameWithType: FormKeyValueRow.operator ==
+  nameWithType.vb: FormKeyValueRow.=
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow.op_Inequality(BbQ.ChatWidgets.Models.FormKeyValueRow,BbQ.ChatWidgets.Models.FormKeyValueRow)
+  name: operator !=(FormKeyValueRow?, FormKeyValueRow?)
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html#BbQ_ChatWidgets_Models_FormKeyValueRow_op_Inequality_BbQ_ChatWidgets_Models_FormKeyValueRow_BbQ_ChatWidgets_Models_FormKeyValueRow_
+  commentId: M:BbQ.ChatWidgets.Models.FormKeyValueRow.op_Inequality(BbQ.ChatWidgets.Models.FormKeyValueRow,BbQ.ChatWidgets.Models.FormKeyValueRow)
+  name.vb: <>(FormKeyValueRow, FormKeyValueRow)
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow.operator !=(BbQ.ChatWidgets.Models.FormKeyValueRow?, BbQ.ChatWidgets.Models.FormKeyValueRow?)
+  fullName.vb: BbQ.ChatWidgets.Models.FormKeyValueRow.<>(BbQ.ChatWidgets.Models.FormKeyValueRow, BbQ.ChatWidgets.Models.FormKeyValueRow)
+  nameWithType: FormKeyValueRow.operator !=(FormKeyValueRow?, FormKeyValueRow?)
+  nameWithType.vb: FormKeyValueRow.<>(FormKeyValueRow, FormKeyValueRow)
+- uid: BbQ.ChatWidgets.Models.FormKeyValueRow.op_Inequality*
+  name: operator !=
+  href: api/BbQ.ChatWidgets.Models.FormKeyValueRow.html#BbQ_ChatWidgets_Models_FormKeyValueRow_op_Inequality_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormKeyValueRow.op_Inequality
+  name.vb: <>
+  fullName: BbQ.ChatWidgets.Models.FormKeyValueRow.operator !=
+  fullName.vb: BbQ.ChatWidgets.Models.FormKeyValueRow.<>
+  nameWithType: FormKeyValueRow.operator !=
+  nameWithType.vb: FormKeyValueRow.<>
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock
+  name: FormLayoutBlock
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html
+  commentId: T:BbQ.ChatWidgets.Models.FormLayoutBlock
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock
+  nameWithType: FormLayoutBlock
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.#ctor(System.String)
+  name: FormLayoutBlock(string)
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock__ctor_System_String_
+  commentId: M:BbQ.ChatWidgets.Models.FormLayoutBlock.#ctor(System.String)
+  name.vb: New(String)
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.FormLayoutBlock(string)
+  fullName.vb: BbQ.ChatWidgets.Models.FormLayoutBlock.New(String)
+  nameWithType: FormLayoutBlock.FormLayoutBlock(string)
+  nameWithType.vb: FormLayoutBlock.New(String)
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.#ctor*
+  name: FormLayoutBlock
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock__ctor_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormLayoutBlock.#ctor
+  name.vb: New
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.FormLayoutBlock
+  fullName.vb: BbQ.ChatWidgets.Models.FormLayoutBlock.New
+  nameWithType: FormLayoutBlock.FormLayoutBlock
+  nameWithType.vb: FormLayoutBlock.New
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.Action
+  name: Action
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_Action
+  commentId: P:BbQ.ChatWidgets.Models.FormLayoutBlock.Action
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.Action
+  nameWithType: FormLayoutBlock.Action
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.Action*
+  name: Action
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_Action_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormLayoutBlock.Action
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.Action
+  nameWithType: FormLayoutBlock.Action
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.Deconstruct(System.String@)
+  name: Deconstruct(out string)
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_Deconstruct_System_String__
+  commentId: M:BbQ.ChatWidgets.Models.FormLayoutBlock.Deconstruct(System.String@)
+  name.vb: Deconstruct(String)
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.Deconstruct(out string)
+  fullName.vb: BbQ.ChatWidgets.Models.FormLayoutBlock.Deconstruct(String)
+  nameWithType: FormLayoutBlock.Deconstruct(out string)
+  nameWithType.vb: FormLayoutBlock.Deconstruct(String)
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.Deconstruct*
+  name: Deconstruct
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_Deconstruct_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormLayoutBlock.Deconstruct
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.Deconstruct
+  nameWithType: FormLayoutBlock.Deconstruct
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.Equals(BbQ.ChatWidgets.Models.FormLayoutBlock)
+  name: Equals(FormLayoutBlock?)
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_Equals_BbQ_ChatWidgets_Models_FormLayoutBlock_
+  commentId: M:BbQ.ChatWidgets.Models.FormLayoutBlock.Equals(BbQ.ChatWidgets.Models.FormLayoutBlock)
+  name.vb: Equals(FormLayoutBlock)
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.Equals(BbQ.ChatWidgets.Models.FormLayoutBlock?)
+  fullName.vb: BbQ.ChatWidgets.Models.FormLayoutBlock.Equals(BbQ.ChatWidgets.Models.FormLayoutBlock)
+  nameWithType: FormLayoutBlock.Equals(FormLayoutBlock?)
+  nameWithType.vb: FormLayoutBlock.Equals(FormLayoutBlock)
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.Equals(System.Object)
+  name: Equals(object?)
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_Equals_System_Object_
+  commentId: M:BbQ.ChatWidgets.Models.FormLayoutBlock.Equals(System.Object)
+  name.vb: Equals(Object)
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.Equals(object?)
+  fullName.vb: BbQ.ChatWidgets.Models.FormLayoutBlock.Equals(Object)
+  nameWithType: FormLayoutBlock.Equals(object?)
+  nameWithType.vb: FormLayoutBlock.Equals(Object)
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.Equals*
+  name: Equals
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_Equals_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormLayoutBlock.Equals
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.Equals
+  nameWithType: FormLayoutBlock.Equals
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.Field
+  name: Field
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_Field
+  commentId: P:BbQ.ChatWidgets.Models.FormLayoutBlock.Field
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.Field
+  nameWithType: FormLayoutBlock.Field
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.Field*
+  name: Field
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_Field_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormLayoutBlock.Field
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.Field
+  nameWithType: FormLayoutBlock.Field
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.GetHashCode
+  name: GetHashCode()
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_GetHashCode
+  commentId: M:BbQ.ChatWidgets.Models.FormLayoutBlock.GetHashCode
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.GetHashCode()
+  nameWithType: FormLayoutBlock.GetHashCode()
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.GetHashCode*
+  name: GetHashCode
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_GetHashCode_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormLayoutBlock.GetHashCode
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.GetHashCode
+  nameWithType: FormLayoutBlock.GetHashCode
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.Kind
+  name: Kind
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_Kind
+  commentId: P:BbQ.ChatWidgets.Models.FormLayoutBlock.Kind
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.Kind
+  nameWithType: FormLayoutBlock.Kind
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.Kind*
+  name: Kind
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_Kind_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormLayoutBlock.Kind
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.Kind
+  nameWithType: FormLayoutBlock.Kind
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.Priority
+  name: Priority
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_Priority
+  commentId: P:BbQ.ChatWidgets.Models.FormLayoutBlock.Priority
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.Priority
+  nameWithType: FormLayoutBlock.Priority
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.Priority*
+  name: Priority
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_Priority_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormLayoutBlock.Priority
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.Priority
+  nameWithType: FormLayoutBlock.Priority
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.Rows
+  name: Rows
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_Rows
+  commentId: P:BbQ.ChatWidgets.Models.FormLayoutBlock.Rows
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.Rows
+  nameWithType: FormLayoutBlock.Rows
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.Rows*
+  name: Rows
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_Rows_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormLayoutBlock.Rows
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.Rows
+  nameWithType: FormLayoutBlock.Rows
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.ToString
+  name: ToString()
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_ToString
+  commentId: M:BbQ.ChatWidgets.Models.FormLayoutBlock.ToString
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.ToString()
+  nameWithType: FormLayoutBlock.ToString()
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.ToString*
+  name: ToString
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_ToString_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormLayoutBlock.ToString
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.ToString
+  nameWithType: FormLayoutBlock.ToString
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.op_Equality(BbQ.ChatWidgets.Models.FormLayoutBlock,BbQ.ChatWidgets.Models.FormLayoutBlock)
+  name: operator ==(FormLayoutBlock?, FormLayoutBlock?)
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_op_Equality_BbQ_ChatWidgets_Models_FormLayoutBlock_BbQ_ChatWidgets_Models_FormLayoutBlock_
+  commentId: M:BbQ.ChatWidgets.Models.FormLayoutBlock.op_Equality(BbQ.ChatWidgets.Models.FormLayoutBlock,BbQ.ChatWidgets.Models.FormLayoutBlock)
+  name.vb: =(FormLayoutBlock, FormLayoutBlock)
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.operator ==(BbQ.ChatWidgets.Models.FormLayoutBlock?, BbQ.ChatWidgets.Models.FormLayoutBlock?)
+  fullName.vb: BbQ.ChatWidgets.Models.FormLayoutBlock.=(BbQ.ChatWidgets.Models.FormLayoutBlock, BbQ.ChatWidgets.Models.FormLayoutBlock)
+  nameWithType: FormLayoutBlock.operator ==(FormLayoutBlock?, FormLayoutBlock?)
+  nameWithType.vb: FormLayoutBlock.=(FormLayoutBlock, FormLayoutBlock)
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.op_Equality*
+  name: operator ==
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_op_Equality_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormLayoutBlock.op_Equality
+  name.vb: =
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.operator ==
+  fullName.vb: BbQ.ChatWidgets.Models.FormLayoutBlock.=
+  nameWithType: FormLayoutBlock.operator ==
+  nameWithType.vb: FormLayoutBlock.=
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.op_Inequality(BbQ.ChatWidgets.Models.FormLayoutBlock,BbQ.ChatWidgets.Models.FormLayoutBlock)
+  name: operator !=(FormLayoutBlock?, FormLayoutBlock?)
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_op_Inequality_BbQ_ChatWidgets_Models_FormLayoutBlock_BbQ_ChatWidgets_Models_FormLayoutBlock_
+  commentId: M:BbQ.ChatWidgets.Models.FormLayoutBlock.op_Inequality(BbQ.ChatWidgets.Models.FormLayoutBlock,BbQ.ChatWidgets.Models.FormLayoutBlock)
+  name.vb: <>(FormLayoutBlock, FormLayoutBlock)
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.operator !=(BbQ.ChatWidgets.Models.FormLayoutBlock?, BbQ.ChatWidgets.Models.FormLayoutBlock?)
+  fullName.vb: BbQ.ChatWidgets.Models.FormLayoutBlock.<>(BbQ.ChatWidgets.Models.FormLayoutBlock, BbQ.ChatWidgets.Models.FormLayoutBlock)
+  nameWithType: FormLayoutBlock.operator !=(FormLayoutBlock?, FormLayoutBlock?)
+  nameWithType.vb: FormLayoutBlock.<>(FormLayoutBlock, FormLayoutBlock)
+- uid: BbQ.ChatWidgets.Models.FormLayoutBlock.op_Inequality*
+  name: operator !=
+  href: api/BbQ.ChatWidgets.Models.FormLayoutBlock.html#BbQ_ChatWidgets_Models_FormLayoutBlock_op_Inequality_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormLayoutBlock.op_Inequality
+  name.vb: <>
+  fullName: BbQ.ChatWidgets.Models.FormLayoutBlock.operator !=
+  fullName.vb: BbQ.ChatWidgets.Models.FormLayoutBlock.<>
+  nameWithType: FormLayoutBlock.operator !=
+  nameWithType.vb: FormLayoutBlock.<>
 - uid: BbQ.ChatWidgets.Models.FormWidget
   name: FormWidget
   href: api/BbQ.ChatWidgets.Models.FormWidget.html
@@ -5907,6 +6384,30 @@ references:
   commentId: Overload:BbQ.ChatWidgets.Models.FormWidget.GetHashCode
   fullName: BbQ.ChatWidgets.Models.FormWidget.GetHashCode
   nameWithType: FormWidget.GetHashCode
+- uid: BbQ.ChatWidgets.Models.FormWidget.GetLayoutBlocks
+  name: GetLayoutBlocks()
+  href: api/BbQ.ChatWidgets.Models.FormWidget.html#BbQ_ChatWidgets_Models_FormWidget_GetLayoutBlocks
+  commentId: M:BbQ.ChatWidgets.Models.FormWidget.GetLayoutBlocks
+  fullName: BbQ.ChatWidgets.Models.FormWidget.GetLayoutBlocks()
+  nameWithType: FormWidget.GetLayoutBlocks()
+- uid: BbQ.ChatWidgets.Models.FormWidget.GetLayoutBlocks*
+  name: GetLayoutBlocks
+  href: api/BbQ.ChatWidgets.Models.FormWidget.html#BbQ_ChatWidgets_Models_FormWidget_GetLayoutBlocks_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormWidget.GetLayoutBlocks
+  fullName: BbQ.ChatWidgets.Models.FormWidget.GetLayoutBlocks
+  nameWithType: FormWidget.GetLayoutBlocks
+- uid: BbQ.ChatWidgets.Models.FormWidget.Layout
+  name: Layout
+  href: api/BbQ.ChatWidgets.Models.FormWidget.html#BbQ_ChatWidgets_Models_FormWidget_Layout
+  commentId: P:BbQ.ChatWidgets.Models.FormWidget.Layout
+  fullName: BbQ.ChatWidgets.Models.FormWidget.Layout
+  nameWithType: FormWidget.Layout
+- uid: BbQ.ChatWidgets.Models.FormWidget.Layout*
+  name: Layout
+  href: api/BbQ.ChatWidgets.Models.FormWidget.html#BbQ_ChatWidgets_Models_FormWidget_Layout_
+  commentId: Overload:BbQ.ChatWidgets.Models.FormWidget.Layout
+  fullName: BbQ.ChatWidgets.Models.FormWidget.Layout
+  nameWithType: FormWidget.Layout
 - uid: BbQ.ChatWidgets.Models.FormWidget.PrintMembers(System.Text.StringBuilder)
   name: PrintMembers(StringBuilder)
   href: api/BbQ.ChatWidgets.Models.FormWidget.html#BbQ_ChatWidgets_Models_FormWidget_PrintMembers_System_Text_StringBuilder_

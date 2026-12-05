@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Lay out a form | BbQ.ChatWidgets </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Lay out a form | BbQ.ChatWidgets ">
+    
+    
+      <link rel="shortcut icon" href="../assets/chatwidgets-mark.svg">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="../toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              <a class="navbar-brand chatwidgets-brand" href="../index.html">
+                <img src="../assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        <div class="article row grid">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="lay-out-a-form">Lay out a form</h1>
+
+<p>An optional FormWidget <code>layout</code> places the existing fields. When you omit it, the renderer keeps the original form. The fields and the submit/cancel footer still define the form behaviour.</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inline</code></td>
+<td>Show a field beside its independent action, stacking on narrow cards.</td>
+</tr>
+<tr>
+<td><code>stack</code></td>
+<td>Put the independent action below its field at every size.</td>
+</tr>
+<tr>
+<td><code>keyValue</code></td>
+<td>Align display-only key and value rows in one shared grid. On narrow cards each value follows its own key.</td>
+</tr>
+</tbody>
+</table>
+<p>See the <a href="../../test-fixtures/invoice-form-layout.json">shared invoice fixture</a> and the React sample playground's <strong>Look up an invoice</strong> example. The fixture renders in React, Angular, Blazor and vanilla JavaScript.</p>
+<h2 id="validation-and-rendering">Validation and rendering</h2>
+<ul>
+<li>Reference every existing field exactly once; do not duplicate, hide, or invent fields. Use ordered blocks to express reading order. No absolute positioning, custom CSS, or pixel measurements are part of the contract.</li>
+<li>Use <code>primary</code>, <code>supporting</code>, or <code>detail</code> as optional emphasis metadata. It never changes tab order, logic, permissions, or content visibility.</li>
+<li>Keep subtitle, context, IDs, and amounts as text where exact formatting matters. For example use <code>&quot;01&quot;</code>, not the number <code>1</code>.</li>
+<li>Field actions are available for ordinary <code>input</code> fields, not passwords or files. A field action is a normal registered application action whose client payload contains <strong>only</strong> the named field's current value. It never submits the form. The server-side handler must still validate the input and authorize every request; a widget layout is not an access-control mechanism.</li>
+<li>Keep non-optional layout-driven actions out of payloads to older clients that do not render the layout. If a client fails to resolve the layout, it keeps the original fields and omits the side action rather than guessing.</li>
+<li>The widget catalogue exposes the schema to <code>emit_widgets</code>; strict providers may require null for unused optional properties.</li>
+</ul>
+<h2 id="give-agents-a-recipe-instead-of-a-full-layout">Give agents a recipe instead of a full layout</h2>
+<p>Start with one named recipe in your host, for example <code>invoice.lookup</code>. Tell the agent when to select it and what arguments are required. The host maps that identifier to a fixed form factory with the layout above. Resolve any real invoice record only after authorization, and use the application's verified values for the label/value rows. Do not let the agent supply customer names or invoice status as facts.</p>
+<p>For an already-known user intent, call the same factory directly without an LLM. Use the normal strict widget emission path for open-ended composition instead of sending the full set of recipe examples in every prompt.</p>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/docs_src/widgets/FORM_LAYOUT.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

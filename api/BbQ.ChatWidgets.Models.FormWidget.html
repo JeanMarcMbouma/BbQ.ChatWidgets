@@ -292,6 +292,35 @@ associated actions such as submit and cancel.</p>
   <span class="small pull-right mobile-hide">
     <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Models/ChatWidget.cs">View Source</a>
   </span>
+  <a id="BbQ_ChatWidgets_Models_FormWidget_Layout_" data-uid="BbQ.ChatWidgets.Models.FormWidget.Layout*"></a>
+  <h4 id="BbQ_ChatWidgets_Models_FormWidget_Layout" data-uid="BbQ.ChatWidgets.Models.FormWidget.Layout">Layout</h4>
+  <div class="markdown level1 summary"><p>Optional ordered layout. Existing forms keep their original field and footer rendering.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+public IReadOnlyList&lt;FormLayoutBlock&gt;? Layout { get; init; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="BbQ.ChatWidgets.Models.FormLayoutBlock.html">FormLayoutBlock</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Models/ChatWidget.cs">View Source</a>
+  </span>
   <a id="BbQ_ChatWidgets_Models_FormWidget_Purpose_" data-uid="BbQ.ChatWidgets.Models.FormWidget.Purpose*"></a>
   <h4 id="BbQ_ChatWidgets_Models_FormWidget_Purpose" data-uid="BbQ.ChatWidgets.Models.FormWidget.Purpose">Purpose</h4>
   <div class="markdown level1 summary"><p>Describes the purpose and usage of this widget.</p>
@@ -556,6 +585,34 @@ associated actions such as submit and cancel.</p>
   </table>
   <h5 class="overrides">Overrides</h5>
   <div><a class="xref" href="BbQ.ChatWidgets.Models.ChatWidget.html#BbQ_ChatWidgets_Models_ChatWidget_GetHashCode">ChatWidget.GetHashCode()</a></div>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Models/ChatWidget.cs">View Source</a>
+  </span>
+  <a id="BbQ_ChatWidgets_Models_FormWidget_GetLayoutBlocks_" data-uid="BbQ.ChatWidgets.Models.FormWidget.GetLayoutBlocks*"></a>
+  <h4 id="BbQ_ChatWidgets_Models_FormWidget_GetLayoutBlocks" data-uid="BbQ.ChatWidgets.Models.FormWidget.GetLayoutBlocks">GetLayoutBlocks()</h4>
+  <div class="markdown level1 summary"><p>Resolves a layout, or keeps all original fields and omits invalid inline actions.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;FormLayoutBlock&gt; GetLayoutBlocks()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="BbQ.ChatWidgets.Models.FormLayoutBlock.html">FormLayoutBlock</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
 
   <span class="small pull-right mobile-hide">
     <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/BbQ.ChatWidgets/Models/ChatWidget.cs">View Source</a>

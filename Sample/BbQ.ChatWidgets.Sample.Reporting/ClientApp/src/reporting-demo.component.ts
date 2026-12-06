@@ -7,10 +7,20 @@ import { ReportingComponent, type ReportingWorkspaceAction } from '@bbq-chat/wid
   standalone: true,
   imports: [ReportingComponent],
   template: `
-    @if (offerActivity) {
+    @if (embedded) {
+      <header class="ops-header"><strong>Northline Operations</strong><span>Distribution / Fulfillment</span></header>
+      <h1 class="ops-title">Dispatch desk</h1>
+      <details class="ops-options" [hidden]="display === 'wallboard'"><summary>Display settings</summary>
+        <label><input type="checkbox" [checked]="showActivity" (change)="showActivity = !showActivity">Show activity</label>
+        <label><input type="checkbox" [checked]="diagnostics" (change)="diagnostics = !diagnostics">Show diagnostics</label>
+        <label><input type="checkbox" [checked]="controls" (change)="controls = !controls">Interactive controls</label>
+        <label><input type="checkbox" [checked]="activity" (change)="activity = !activity">Live refresh</label>
+      </details>
+    }
+    @if (offerActivity && !embedded) {
       <label><input type="checkbox" [checked]="activity" (change)="activity = !activity"> Live order activity</label>
     }
-    <bbq-reporting [activityInterval]="activity ? 2000 : undefined" [resolveAction]="resolveAction" (reportingAction)="openDetails($event, details)" />
+    <bbq-reporting [showActivity]="!embedded || showActivity" [showDiagnostics]="diagnostics" [showControls]="controls" [liveRefresh]="activity" [activityInterval]="activity || (embedded && showActivity) ? 2000 : undefined" [resolveAction]="resolveAction" (reportingAction)="openDetails($event, details)" />
     <dialog #details aria-labelledby="details-title">
       <form method="dialog">
         <header>
@@ -45,7 +55,13 @@ import { ReportingComponent, type ReportingWorkspaceAction } from '@bbq-chat/wid
 })
 export class ReportingDemoComponent {
   readonly offerActivity = new URLSearchParams(location.search).has('activity');
-  activity = this.offerActivity;
+  readonly embedded = new URLSearchParams(location.search).has('fulfillment');
+  readonly display = new URLSearchParams(location.search).get('display');
+  showActivity = this.display === 'operator';
+  diagnostics = false;
+  controls = this.display !== 'wallboard';
+  activity = this.offerActivity || this.embedded;
+  constructor() { if (this.embedded) document.body.classList.add('fulfillment'); }
   readonly resolveAction = () => 'inspect-report-result';
   detailTitle = '';
   fields: { name: string; value: ReportingCell }[] = [];

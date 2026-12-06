@@ -203,3 +203,30 @@ The sample retains 256 committed events per scope, displays the most recent 100,
 From this sample directory, `dotnet build -c Release` followed by `python3 tests/activity-replay.py` tests replay, foreign cursors, pruning and database recreation in an isolated temporary database. With a running live host and Python Playwright plus Chromium, `python3 tests/activity-browser.py` verifies the three sample views against synthetic writes. Set `REPORTING_SAMPLE_URL` or `CHROMIUM` to override the default host or browser. This browser check adds synthetic orders to the running sample.
 
 The issue 173 walkthrough ran all three views against one SQLite host. Each showed the shipped order once, advanced the filtered chart and grid together, retained descending page two, returned the displayed order key and chart status on activation, and kept an unsaved title through another event. Additional Angular and React browser checks disconnected the feed, committed three changes, and recovered each event once. An unrelated event issued zero aggregate queries, and a replay burst started one aggregate query before a newer filter superseded it. The Blazor component test also exercises cancellation during a background refresh. These checks cover a single local host.
+
+## Embed the fulfillment dashboard in an application
+
+The **Dispatch desk** sample embeds a live reporting workspace in a distribution application. Three warehouses book orders across early and late shifts over a fixed seven-day period. The KPIs count open, shipped and overdue open orders. An open order booked before November 12 is overdue in this synthetic scenario. The line groups shipped orders by their booking date, the bars show warehouse backlog, and the register pages through individual scoped orders. Warehouse, shift and status filters apply across the dashboard.
+
+Build the clients as described above, then start the Development host from this directory:
+
+```sh
+dotnet run -- --LiveReporting=true --Fulfillment=true
+```
+
+Open `/?fulfillment=1` for Angular, `/activity/react/?fulfillment=1` for React, or `/activity/blazor?fulfillment=1` for Blazor. All three read one local SQLite file, `bin/fulfillment.sqlite`. On first use it seeds 10,000 orders for each of three synthetic identities. Fixture mode and the original live order monitor have separate data. Ship an open order with the authenticated Development-only `POST /demo/ship` shown above. The matching register row, KPI and charts update through the existing scoped report endpoints.
+
+The embedded default enables interaction and automatic refresh. The feed and diagnostics panels start hidden. Open **Display settings** to change each independently. Append `&display=operator` to open activity, or `&display=wallboard` for a read-only display. The underlying dashboard and queries are the same. Hosts can use their own settings UI or set the inputs directly:
+
+| Angular / React | Blazor | Effect |
+| --- | --- | --- |
+| `showActivity` | `ShowActivity` | Show the retained activity timeline. |
+| `showDiagnostics` | `ShowDiagnostics` | Show a bounded local event count. |
+| `showControls` | `ShowControls` | Enable workspace and grid interaction. |
+| `liveRefresh` | `LiveRefresh` | Refresh visible results when the feed invalidates the dataset. |
+
+Supply the existing activity interval when either the timeline or automatic refresh needs it. The sample uses two seconds. Omitting the interval keeps polling off. The host owns identity and presentation preferences. Visibility has no bearing on the server's tenant and owner predicates.
+
+For repeatable browser verification, build the clients and run `dotnet build -c Release` in this directory. With Python Playwright and Chromium installed, run `python3 tests/fulfillment-browser.py`. Set `CHROMIUM` or `DOTNET` to use explicit executables. The check launches a temporary host and database and exercises all three routes on it. Production deployments with multiple hosts require the shared event storage and key configuration described above.
+
+In the issue #175 Chromium walkthrough, a feed outage followed by 100 shipments produced five aggregate reads and one page read per renderer after recovery. The browser sampled every animation frame during recovery: no missing KPI or first grid row and zero pixels of vertical movement for that row in all three runs. Each UI retained ascending page two, recovered 100 distinct authorized order IDs, and kept an unsaved dashboard title through a later shipment. With a report read held open, changing the warehouse from Bristol to Leeds rendered the Leeds KPI and register. These are local single-host measurements.

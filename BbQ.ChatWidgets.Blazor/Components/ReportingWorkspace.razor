@@ -2,7 +2,9 @@
 @using BbQ.ChatWidgets.Reporting
 
 <section class="reporting-workspace" aria-label="Reporting">
-    @if (activitySubscription is not null)
+    @if (!ShowActivity && activitySubscription is not null) { <p role="status">@activityStatus</p> }
+    @if (ShowDiagnostics) { <p>Recent events: @activityEvents.Count</p> }
+    @if (ShowActivity && activitySubscription is not null)
     {
         <section aria-label="Order activity"><h2>Activity timeline</h2><p role="status">@activityStatus</p>
             @if (activityTimeline is not null) { <ReportingWidgetComponent Widget="activityTimeline" /> }
@@ -12,7 +14,7 @@
             }</ol>
         </section>
     }
-    <header class="workspace-header">
+    <header class="workspace-header" hidden="@(!ShowControls)">
         <h1>Reporting</h1>
         @if (catalog?.Datasets.Length > 0)
         {
@@ -38,7 +40,7 @@
     @if (catalog is not null)
     {
         <div class="workspace">
-            <nav aria-label="Reports and dashboards">
+            <nav hidden="@(!ShowControls)" aria-label="Reports and dashboards">
                 <h2>Built in</h2>
                 @foreach (var preset in catalog.Presets)
                 {
@@ -75,11 +77,11 @@
                             <p>@definition.Kind</p>
                             <h2>@(string.IsNullOrWhiteSpace(definition.Title) ? $"Untitled {definition.Kind}" : definition.Title)</h2>
                         </div>
-                        <button type="button" disabled="@busy" @onclick="() => editing = !editing">
+                        <button hidden="@(!ShowControls)" type="button" disabled="@busy" @onclick="() => editing = !editing">
                             @(editing ? "Back to results" : $"Edit {definition.Kind}")
                         </button>
                     </header>
-                    @if (editing)
+                    @if (ShowControls && editing)
                     {
                         <form @onsubmit="RunAsync" @onsubmit:preventDefault>
                             <fieldset disabled="@busy">
@@ -214,12 +216,12 @@
                         </form>
                     }
 
-                    @if (!editing) { <button type="button" disabled="@(busy && activeRead is null)" @onclick="RunAsync">Refresh</button> }
+                    @if (ShowControls && !editing) { <button type="button" disabled="@(busy && activeRead is null)" @onclick="RunAsync">Refresh</button> }
                     @if (snapshot is not null || paged.Count > 0 || controls.Length > 0)
                     {
                         var currentTiles = renderedTiles;
-                        <div class="results" aria-label="Report results" hidden="@editing">
-                            @if (controls.Length > 0)
+                        <div class="results" aria-label="Report results" hidden="@(ShowControls && editing)">
+                            @if (ShowControls && controls.Length > 0)
                             {
                                 <fieldset class="tile-editor filter-editor" disabled="@(busy && activeRead is null)">
                                     <legend>Report filters</legend>
@@ -246,7 +248,7 @@
                             }
                             @if (activeLayout is { } layout)
                             {
-                                @if (definition.Layout is { Modes.Length: > 1 } authored)
+                                @if (ShowControls && definition.Layout is { Modes.Length: > 1 } authored)
                                 {
                                     <div role="group" aria-label="Display modes">
                                         @foreach (var mode in authored.Modes)
@@ -276,7 +278,7 @@
                             }
                             @foreach (var grid in paged)
                             {
-                                <PagedReportingGrid @key="(currentTiles, grid.Index)" Title="@grid.Tile.Title" Query="@grid.Tile.Query" Dimension="@grid.Dimension" ActivityCancellation="@(activitySubscription?.Token ?? default)" RefreshVersion="@gridVersions.GetValueOrDefault(grid.Tile.Query.Dataset)"
+                                <PagedReportingGrid ShowControls="ShowControls" @key="(currentTiles, grid.Index)" Title="@grid.Tile.Title" Query="@grid.Tile.Query" Dimension="@grid.Dimension" ActivityCancellation="@(activitySubscription?.Token ?? default)" RefreshVersion="@gridVersions.GetValueOrDefault(grid.Tile.Query.Dataset)"
                                                     Client="@Client" OnRowActivate="value => OnPagedAction(currentTiles, grid, value)" />
                             }
                         </div>

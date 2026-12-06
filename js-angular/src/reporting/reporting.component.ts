@@ -115,6 +115,10 @@ export class ReportingComponent implements OnInit, OnDestroy {
   @ViewChildren(PagedReportingGridComponent) private grids?: QueryList<PagedReportingGridComponent>;
 
   /** Set a polling interval in milliseconds to enable the scoped activity feed. */
+  @Input() liveRefresh = true;
+  @Input() showActivity = true;
+  @Input() showDiagnostics = false;
+  @Input() showControls = true;
   @Input() set activityInterval(interval: number | undefined) {
     this.stopActivity?.();
     this.stopActivity = undefined;
@@ -130,7 +134,7 @@ export class ReportingComponent implements OnInit, OnDestroy {
         this.detector.markForCheck();
       },
       async (datasets, signal) => {
-        if (this.editing || this.busy || !this.applied) return false;
+        if (!this.liveRefresh || this.editing || this.busy || !this.applied) return false;
         const affected = (id: string) => !datasets || datasets.has(id);
         for (const [key, value] of this.results) {
           if (affected(value.dataset)) this.results.delete(key);
@@ -412,6 +416,7 @@ export class ReportingComponent implements OnInit, OnDestroy {
   }
 
   onWidgetAction(event: { actionName: string; payload: unknown }) {
+    if (!this.showControls) return;
     const match = /^report-result-(\d+)$/.exec(event.actionName);
     if (!match || !isReportingAction(event.payload)) return;
     const tileIndex = Number(match[1]);

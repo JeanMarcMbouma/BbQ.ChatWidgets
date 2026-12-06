@@ -294,7 +294,7 @@ public partial class ReportingWorkspace : IDisposable
     private Task OnSnapshotAction(IReadOnlyList<ReportTile> sourceTiles, (string Action, object? Payload) value)
     {
         const string prefix = "report-result-";
-        if (!ReferenceEquals(sourceTiles, renderedTiles) || !value.Action.StartsWith(prefix, StringComparison.Ordinal) ||
+        if (!ShowControls || !ReferenceEquals(sourceTiles, renderedTiles) || !value.Action.StartsWith(prefix, StringComparison.Ordinal) ||
             !int.TryParse(value.Action.AsSpan(prefix.Length), NumberStyles.None, CultureInfo.InvariantCulture, out var index) ||
             index >= sourceTiles.Count || value.Payload is not JsonElement element ||
             ReportingInteraction.FromSnapshot(element) is not { } interaction)

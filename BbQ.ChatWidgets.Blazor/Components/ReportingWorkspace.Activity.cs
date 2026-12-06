@@ -9,6 +9,10 @@ namespace BbQ.ChatWidgets.Blazor.Components;
 
 public partial class ReportingWorkspace
 {
+    [Parameter] public bool LiveRefresh { get; set; } = true;
+    [Parameter] public bool ShowActivity { get; set; } = true;
+    [Parameter] public bool ShowDiagnostics { get; set; }
+    [Parameter] public bool ShowControls { get; set; } = true;
     /// <summary>Set to 2000 for the default two-second feed, or null to opt out.</summary>
     [Parameter] public int? ActivityInterval { get; set; }
     private int? configuredInterval;
@@ -104,7 +108,7 @@ public partial class ReportingWorkspace
 
     private async Task<bool> RefreshActivityAsync(IReadOnlySet<string>? dirty, CancellationToken ct)
     {
-        if (editing || busy || applied is not { } definition || catalog is null) return false;
+        if (!LiveRefresh || editing || busy || applied is not { } definition || catalog is null) return false;
         var visible = activeLayout?.Placements.SelectMany(p => p.TileIndices).ToHashSet();
         bool Affected(string id) => dirty is null || dirty.Contains(id);
         if (!definition.Tiles.Where((_, i) => visible is null || visible.Contains(i)).Any(t => Affected(t.Query.Dataset))) return true;

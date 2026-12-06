@@ -16,6 +16,7 @@ export interface PagedReportingGridProps {
   title: string;
   query: ReportingQuery;
   dimension: ReportingField;
+  showControls?: boolean;
   refreshVersion?: number;
   activitySignal?: AbortSignal;
   onRowActivate?: (activation: ReportingGridRowActivation) => void;
@@ -59,7 +60,7 @@ export function PagedReportingGrid(props: PagedReportingGridProps) {
 }
 
 function PagedGrid({
-  client, title, query, dimension, refreshVersion, activitySignal, onRowActivate, onSelectionChange,
+  client, title, query, dimension, refreshVersion, activitySignal, showControls = true, onRowActivate, onSelectionChange,
 }: PagedReportingGridProps) {
   const [request, setRequest] = useState<ReportingGridPageRequest>({ query, offset: 0, limit: 25 });
   const [completed, setCompleted] = useState<{
@@ -164,12 +165,12 @@ function PagedGrid({
     <section className="bbq-paged-reporting-grid" aria-label={title} aria-busy={loading}>
       <header style={controls}>
         <h3>{title}</h3>
-        {selected.size > 0 && <>
+        {showControls && selected.size > 0 && <>
           <span role="status">{formatCount(selected.size)} selected</span>
           <button type="button" onClick={() => updateSelection([...selected], false)}>Clear selection</button>
         </>}
       </header>
-      {(canSearch || filterColumns.length > 0) && (
+      {showControls && (canSearch || filterColumns.length > 0) && (
         <form className="bbq-paged-reporting-grid__controls" style={controls} onSubmit={apply}>
           {canSearch && <label>Search <input type="search" maxLength={160} value={search}
             onChange={event => setSearch(event.target.value)} /></label>}
@@ -183,7 +184,7 @@ function PagedGrid({
           <button type="submit" disabled={loading}>Apply</button>
         </form>
       )}
-      {loading && <p role="status">Loading rows.</p>}
+      {loading && (!page || activityRequest.current?.request !== request) && <p role="status">Loading rows.</p>}
       {error && <>
         <p role="alert">{error}</p>
         <button type="button" onClick={() => setRequest({ ...request })}>Retry</button>
@@ -193,11 +194,11 @@ function PagedGrid({
           tabIndex={0} role="region" aria-label={title + " table"}>
           <table style={{ width: "100%", textAlign: "start" }}>
             <thead><tr>
-              <th scope="col"><input type="checkbox" aria-label="Select this page" checked={pageSelected}
+              <th hidden={!showControls} scope="col"><input type="checkbox" aria-label="Select this page" checked={pageSelected}
                 disabled={loading || !page.rows.length} onChange={event => updateSelection(page.rows.map(entry => entry.key), event.target.checked)} /></th>
               {columns.map(column => <th key={column.field} scope="col"
                 aria-sort={visibleRequest.sortField === column.field ? (visibleRequest.descending ? "descending" : "ascending") : undefined}>
-                {dimension.grid?.sortFields.includes(column.field)
+                {showControls && dimension.grid?.sortFields.includes(column.field)
                   ? <button type="button" disabled={loading} onClick={() => sort(column.field)}>{column.label}</button>
                   : column.label}
               </th>)}
@@ -207,7 +208,7 @@ function PagedGrid({
               {page.rows.map(entry => <tr key={entry.key}
                 className={selected.has(entry.key) ? "is-selected" : undefined}
                 onClick={onRowActivate ? event => onRowClick(event, entry) : undefined}>
-                <td><input type="checkbox" aria-label={"Select " + entry.row.label} checked={selected.has(entry.key)}
+                <td hidden={!showControls}><input type="checkbox" aria-label={"Select " + entry.row.label} checked={selected.has(entry.key)}
                   disabled={loading} onChange={event => updateSelection([entry.key], event.target.checked)} /></td>
                 {columns.map(column => <td key={column.field}>{cell(entry, column.field)}</td>)}
                 {onRowActivate && <td><button type="button" aria-label={"View " + entry.row.label}
@@ -221,7 +222,7 @@ function PagedGrid({
           <span role="status">{page.rows.length
             ? `${formatCount(visibleRequest.offset + 1)}–${formatCount(visibleRequest.offset + page.rows.length)} of ${formatCount(page.total)}`
             : "0 results"}</span>
-          <nav aria-label="Grid pagination" style={controls}>
+          {showControls && <><nav aria-label="Grid pagination" style={controls}>
             <button type="button" disabled={loading || !request.offset}
               onClick={() => setRequest({ ...request, offset: request.offset - request.limit })}>Previous</button>
             {page.total > 0 && <span>Page {formatCount(Math.floor(visibleRequest.offset / visibleRequest.limit) + 1)} of {formatCount(Math.ceil(page.total / visibleRequest.limit))}</span>}
@@ -231,7 +232,7 @@ function PagedGrid({
           <label>Rows per page <select value={request.limit} disabled={loading}
             onChange={event => setRequest({ ...request, limit: Number(event.target.value), offset: 0 })}>
             {[10, 25, 50, 100].map(size => <option key={size} value={size}>{size}</option>)}
-          </select></label>
+          </select></label></>}
         </footer>
       </>}
     </section>

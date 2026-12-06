@@ -18,7 +18,8 @@ builder.Services.AddSingleton<IReportingStore, MemoryStore>();
 var live = builder.Configuration.GetValue<bool>("LiveReporting");
 if (live)
 {
-    var orders = new LocalOrderDatabase(Path.Combine(builder.Environment.ContentRootPath, "bin", "live-orders.sqlite"));
+    var fulfillment = builder.Configuration.GetValue<bool>("Fulfillment");
+    var orders = new LocalOrderDatabase(Path.Combine(builder.Environment.ContentRootPath, "bin", fulfillment ? "fulfillment.sqlite" : "live-orders.sqlite"), fulfillment);
     orders.Initialize();
     builder.Services.AddDataProtection();
     builder.Services.AddRazorComponents().AddInteractiveServerComponents();

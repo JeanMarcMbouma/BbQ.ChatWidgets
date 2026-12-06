@@ -1,6 +1,6 @@
 import { DecimalPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ChangeDetectorRef, Component, EventEmitter, inject, Input, OnChanges, OnDestroy, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, inject, Input, type SimpleChanges, OnChanges, OnDestroy, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import type {
   ReportingCell, ReportingColumn, ReportingField, ReportingGridPage, ReportingGridRow, ReportingGridRowActivation,
@@ -34,6 +34,8 @@ export class PagedReportingGridComponent implements OnChanges, OnDestroy {
 
   readonly selected = new Set<string>();
   page: ReportingGridPage | null = null;
+  @Input() showControls = true;
+  background = false;
   loading = false;
   error = '';
   search = '';
@@ -54,7 +56,8 @@ export class PagedReportingGridComponent implements OnChanges, OnDestroy {
     return Math.ceil((this.page?.total ?? 0) / this.visibleLimit);
   }
 
-  ngOnChanges(): void {
+  ngOnChanges(changes?: SimpleChanges): void {
+    if (changes && !changes['query'] && !changes['dimension'] && !changes['title']) return;
     this.offset = 0;
     this.page = null;
     this.selected.clear();
@@ -153,6 +156,7 @@ export class PagedReportingGridComponent implements OnChanges, OnDestroy {
   load(signal?: AbortSignal, finished?: () => void): void {
     this.request?.unsubscribe();
     this.loading = true;
+    this.background = !!signal;
     this.error = '';
     const pageRequest = this.api.page({
       query: this.query, offset: this.offset, limit: this.limit,

@@ -14,7 +14,8 @@
             "tsConfig": "tsconfig.json",
             "preserveSymlinks": true,
             "outputHashing": "all",
-            "styles": ["src/styles.css"],
+            "assets": [{ "glob": "**/*", "input": "public", "output": "/" }],
+            "styles": ["src/styles.css", "public/fulfillment.css"],
             "outputPath": { "base": "../wwwroot", "browser": "" }
           }
         }

@@ -41,6 +41,10 @@ export interface ReportingWorkspaceProps {
   client?: ReportingWorkspaceClient;
   initialPresetId?: string;
   activityInterval?: number;
+  liveRefresh?: boolean;
+  showActivity?: boolean;
+  showDiagnostics?: boolean;
+  showControls?: boolean;
   resolveAction?: ReportingActionResolver;
   onReportingAction?: (event: ReportingWorkspaceAction) => void;
 }
@@ -131,7 +135,7 @@ export function ReportingWorkspace({ client: suppliedClient, ...props }: Reporti
   return <ReportingSession key={scope.generation} client={client} {...props} />;
 }
 
-function ReportingSession({ client, activityInterval, initialPresetId, resolveAction, onReportingAction }:
+function ReportingSession({ client, activityInterval, liveRefresh = true, showActivity = true, showDiagnostics = false, showControls = true, initialPresetId, resolveAction, onReportingAction }:
   ReportingWorkspaceProps & { client: ReportingWorkspaceClient }) {
   const [catalog, setCatalog] = useState<ReportingCatalog>();
   const [saved, setSaved] = useState<SavedReportingDefinition[]>([]);
@@ -160,7 +164,7 @@ function ReportingSession({ client, activityInterval, initialPresetId, resolveAc
     return watchReportingActivity((cursor, signal) => client.activity!(cursor, signal),
       (events, status) => setFeed({ events, status }), async (affected, signal) => {
         const view = activeView.current;
-        if (!view.preview || !view.catalog || view.editing || view.busy) return false;
+        if (!liveRefresh || !view.preview || !view.catalog || view.editing || view.busy) return false;
         const doc = view.preview.document;
         const visible = resolveReportingLayout(doc, view.layoutState)?.placements.flatMap(card => card.tileIndices);
         if (affected && !doc.tiles.some((t, i) => (!visible || visible.includes(i)) && affected.has(t.query.dataset))) return true;
@@ -181,7 +185,7 @@ function ReportingSession({ client, activityInterval, initialPresetId, resolveAc
         setPreview(current => current === view.preview && current ? { ...result, generation: current.generation } : current);
         return true;
       }, activityInterval);
-  }, [client, activityInterval]);
+  }, [client, activityInterval, liveRefresh]);
 
   useEffect(() => {
     setReading(false);
@@ -381,6 +385,7 @@ function ReportingSession({ client, activityInterval, initialPresetId, resolveAc
   }
 
   function emit(tileIndex: number, payload: ReportingWorkspaceAction["payload"]) {
+    if (!showControls) return;
     const tile = preview?.document.tiles[tileIndex];
     if (!tile) return;
     const snapshot = structuredClone(tile);
@@ -395,13 +400,15 @@ function ReportingSession({ client, activityInterval, initialPresetId, resolveAc
   const selectedLayout = draft && resolveReportingLayout(draft, layoutState);
   return (
     <section className="bbq-reporting-workspace" aria-label="Reporting" aria-busy={busy}>
-      {activityInterval !== undefined && client.activity && <section aria-label="Order activity">
+      {activityInterval !== undefined && client.activity && !showActivity && <p role="status">{feed.status}</p>}
+      {showDiagnostics && <p>Recent events: {feed.events.length}</p>}
+      {showActivity && activityInterval !== undefined && client.activity && <section aria-label="Order activity">
         <h2>Activity timeline</h2><p role="status">{feed.status}</p>
         <WidgetRenderer widgets={timeline} />
         <ol>{feed.events.map(event => <li key={event.id} data-event-id={event.id} data-record-id={event.recordId}>
           <time>{event.timestamp}</time> {event.label}</li>)}</ol>
       </section>}
-      <header>
+      <header hidden={!showControls}>
         <h1>Reporting</h1>
         {!!catalog?.datasets.length && <div>
           <button type="button" disabled={busy} onClick={() => start("report")}>New report</button>
@@ -412,7 +419,7 @@ function ReportingSession({ client, activityInterval, initialPresetId, resolveAc
       {(busy || status) && <p role="status">{busy ? "Working." : status}</p>}
       {!catalog && !busy && <button type="button" onClick={() => setReload(value => value + 1)}>Load reports</button>}
       {catalog && <div className="bbq-reporting-workspace__layout">
-        <nav aria-label="Reports and dashboards">
+        <nav hidden={!showControls} aria-label="Reports and dashboards">
           <h2>Built in</h2>
           {catalog.presets.map(report => <button type="button" key={report.id} disabled={busy}
             aria-current={active?.id === report.id && !active.saved} onClick={() => open(report, false)}>{report.definition.title}</button>)}
@@ -425,11 +432,11 @@ function ReportingSession({ client, activityInterval, initialPresetId, resolveAc
         {draft ? <div className="bbq-reporting-workspace__content">
           <header>
             <h2>{(editing ? draft.title : preview?.document.title ?? draft.title) || "Untitled " + draft.kind}</h2>
-            {(!editing || preview) && <button type="button" disabled={busy} onClick={() => setEditing(!editing)}>
+            {showControls && (!editing || preview) && <button type="button" disabled={busy} onClick={() => setEditing(!editing)}>
               {editing ? "Back to results" : "Edit " + draft.kind}
             </button>}
           </header>
-          {editing && <form onSubmit={event => {
+          {showControls && editing && <form onSubmit={event => {
             event.preventDefault();
             const submitter = (event.nativeEvent as SubmitEvent).submitter;
             if (submitter?.getAttribute("value") === "save") save();
@@ -458,15 +465,15 @@ function ReportingSession({ client, activityInterval, initialPresetId, resolveAc
               {active?.saved && <button type="button" onClick={remove}>Delete saved copy</button>}
             </fieldset>
           </form>}
-          {!editing && <button type="button" disabled={busy && !reading} onClick={run}>Refresh</button>}
-          {preview && <section hidden={editing} aria-label="Report results">
-            {selectedLayout && (draft.layout?.modes.length ?? 0) > 1 && <div role="group" aria-label="Display modes">
+          {showControls && !editing && <button type="button" disabled={busy && !reading} onClick={run}>Refresh</button>}
+          {preview && <section hidden={editing && showControls} aria-label="Report results">
+            {showControls && selectedLayout && (draft.layout?.modes.length ?? 0) > 1 && <div role="group" aria-label="Display modes">
               {draft.layout?.modes.map(mode => <button key={mode.id} type="button" disabled={busy}
                 aria-pressed={selectedLayout.mode.id === mode.id} onClick={() => changeLayout({ modeId: mode.id })}>
                 {mode.label}
               </button>)}
             </div>}
-            {selectedLayout?.placements.map(({ placement, variantId }) => placement.variants && <label key={placement.id}>
+            {showControls && selectedLayout?.placements.map(({ placement, variantId }) => placement.variants && <label key={placement.id}>
               Card display
               <select value={variantId} disabled={busy} onChange={event => changeLayout({
                 modeId: selectedLayout.mode.id,
@@ -475,7 +482,7 @@ function ReportingSession({ client, activityInterval, initialPresetId, resolveAc
                 {placement.variants.map(variant => <option key={variant.id} value={variant.id}>{variant.label}</option>)}
               </select>
             </label>)}
-            {preview.controls.length > 0 && <fieldset aria-label="Report filters" disabled={busy && !reading}>
+            {showControls && preview.controls.length > 0 && <fieldset aria-label="Report filters" disabled={busy && !reading}>
               <legend>Report filters</legend>
               <div className="bbq-reporting-workspace__fields">
                 {preview.controls.map(input => {
@@ -500,7 +507,7 @@ function ReportingSession({ client, activityInterval, initialPresetId, resolveAc
             {preview.grids.map(({ tileIndex, dimension }) => {
               const tile = preview.document.tiles[tileIndex];
               return <PagedReportingGrid key={`${preview.generation}-${tileIndex}`} client={client} title={tile.title} query={tile.query}
-                activitySignal={preview.activitySignal} refreshVersion={preview.revisions.get(tile.query.dataset)} dimension={dimension} onRowActivate={onReportingAction || tile.inputBinding ? payload => emit(tileIndex, payload) : undefined} />;
+                showControls={showControls} activitySignal={preview.activitySignal} refreshVersion={preview.revisions.get(tile.query.dataset)} dimension={dimension} onRowActivate={showControls && (onReportingAction || tile.inputBinding) ? payload => emit(tileIndex, payload) : undefined} />;
             })}
           </section>}
         </div> : !busy && <p>{catalog.datasets.length ? "Choose a report or create one." : "No reporting datasets are available."}</p>}

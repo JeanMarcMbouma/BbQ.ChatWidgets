@@ -1,0 +1,49 @@
+body:has(.fulfillment), body.fulfillment { margin: 0; background: #f3f6f8; }
+.fulfillment { font: 15px/1.4 system-ui,sans-serif; color: #173545; }
+.fulfillment [hidden] { display: none !important; }
+.ops-header { display:flex; justify-content:space-between; align-items:center; background:#123749; color:#fff; padding:15px 5vw; border-bottom:4px solid #e0a146; }
+.ops-header strong { font-size:19px; }
+.ops-title, .ops-options, .fulfillment section[aria-label="Reporting"], .fulfillment section[aria-label="Order activity"] { max-width:80rem; margin:12px auto; width:92%; box-sizing:border-box; }
+.ops-title { font-size:32px; margin-top:20px; letter-spacing:-.035em; }
+.ops-options summary { cursor:pointer; color:#166565; width:max-content; font-weight:600; }
+.ops-options label { margin-right:16px; }
+.fulfillment section[aria-label="Reporting"] { padding:0 0 32px; }
+.fulfillment :is(.workspace,.bbq-reporting-workspace__layout) { display:block; margin:0; }
+.fulfillment :is(.page-header,.workspace-header,.bbq-reporting-workspace > header,nav[aria-label="Reports and dashboards"]) { display:none; }
+.fulfillment header:has(> h2), .fulfillment .view-header { display:flex; align-items:center; gap:12px; }
+.fulfillment .view-header p { display:none; }
+.fulfillment h2 { font-size:21px; }
+.fulfillment button,.fulfillment select,.fulfillment input { font:inherit; }
+.fulfillment button,.fulfillment select { border:1px solid #aebec6; background:white; border-radius:5px; color:#193b4b; padding:3px 8px; }
+.fulfillment fieldset { border:0; padding:6px 0; }
+.fulfillment fieldset label { margin-right:15px; }
+.fulfillment .bbq-report-dashboard > h3 { display:none; }
+.fulfillment .bbq-report-dashboard > div { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)) !important; gap:12px !important; }
+.fulfillment .bbq-report-dashboard .bbq-report, .fulfillment section[aria-label="Order register"] { background:#fff; border:1px solid #cfdbdf; border-radius:10px; padding:14px 18px; }
+.fulfillment .bbq-report-dashboard .bbq-report { grid-column:span 3; }
+.fulfillment .bbq-report-dashboard .bbq-report-metric { grid-column:span 2; border-top:3px solid #237a78; }
+.fulfillment .bbq-report h3 { font-size:15px; margin:0 0 8px; }
+.fulfillment .bbq-report-metric strong { font-size:30px; }
+.fulfillment .bbq-report svg { max-height:165px; }
+.fulfillment section[aria-label="Order register"] { margin-top:12px; }
+.fulfillment table { border-collapse:collapse; width:100%; }
+.fulfillment td,.fulfillment th { border-bottom:1px solid #dae3e7; padding:5px 12px; text-align:left; }
+.fulfillment section[aria-label="Order activity"] { max-height:210px; overflow:auto; background:white; padding:12px; }
+.fulfillment section[aria-label="Order activity"] h2 { margin:0; }
+@media(max-width:700px) {
+  .fulfillment .bbq-report-dashboard > div { display:block; }
+  .fulfillment .bbq-report-dashboard .bbq-report { margin-bottom:8px; }
+}
+.fulfillment .bbq-report-metric p { margin:5px 0 0; }
+.fulfillment .bbq-report-metric:nth-child(2) { border-color:#49763a; }
+.fulfillment .bbq-report-metric:nth-child(3) { border-color:#b77a29; }
+.fulfillment .bbq-report-dashboard .bbq-report-line svg { color:#1b6d78; }
+.fulfillment section[aria-label="Order register"] h3 { margin:0 0 8px; }
+.fulfillment section[aria-label="Reporting"] > p[role="status"] { color:#305963; margin:6px 0; font-weight:600; }
+.fulfillment :is(header,.ops-header) h2 { margin:6px 0; }
+.fulfillment :is(fieldset,legend) { margin:0; }
+.fulfillment td,.fulfillment th { padding-block:3px; }
+/* The embedded host uses the accessible event list as its compact activity view. */
+.fulfillment section[aria-label="Order activity"] .bbq-reporting { display:none; }
+.fulfillment section[aria-label="Order activity"] { border-left:3px solid #237a78; }
+.fulfillment section[aria-label="Order activity"] :is(p,ol) { margin-block:4px; }

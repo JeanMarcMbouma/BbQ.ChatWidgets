@@ -1,4 +1,6 @@
-@if (activityEnabled) {
+@if (activityEnabled && !showActivity) { <p role="status">{{ activityStatus }}</p> }
+@if (showDiagnostics) { <p>Recent events: {{ activityEvents.length }}</p> }
+@if (activityEnabled && showActivity) {
   <section aria-label="Order activity"><h2>Activity timeline</h2>
     <p role="status">{{ activityStatus }}</p>
     <bbq-widget-renderer [widgets]="activityTimeline" />
@@ -8,7 +10,7 @@
   </section>
 }
 <section class="reporting-shell" aria-label="Reporting">
-  <header class="page-header">
+  <header class="page-header" [hidden]="!showControls">
     <h1>Reporting</h1>
     @if (canEdit && catalog && catalog.datasets.length) {
       <div class="actions">
@@ -24,7 +26,7 @@
 
   @if (catalog) {
     <div class="workspace">
-      <nav aria-label="Reports and dashboards">
+      <nav [hidden]="!showControls" aria-label="Reports and dashboards">
         <h2>Built in</h2>
         @for (preset of catalog.presets; track preset.id) {
           <button type="button" [disabled]="busy" [attr.aria-current]="presetId === preset.id ? 'true' : null" (click)="open(preset, false); run()">
@@ -47,14 +49,14 @@
               <p>{{ definition.kind }}</p>
               <h2>{{ definition.title || (definition.kind === 'dashboard' ? 'Untitled dashboard' : 'Untitled report') }}</h2>
             </div>
-            @if (!editing) { <button type="button" [disabled]="busy && !reading" (click)="run()">Refresh</button> }
-            @if (canEdit) {
+            @if (showControls && !editing) { <button type="button" [disabled]="busy && !reading" (click)="run()">Refresh</button> }
+            @if (showControls && canEdit) {
               <button type="button" [disabled]="busy" (click)="editing = !editing">
                 {{ editing ? 'Back to results' : 'Edit ' + definition.kind }}
               </button>
             }
           </header>
-          @if (!editing && activeLayout; as active) {
+          @if (showControls && !editing && activeLayout; as active) {
             @if (definition.layout!.modes.length > 1) {
               <div class="display-modes" role="group" aria-label="Display modes">
                 @for (mode of definition.layout!.modes; track mode.id) {
@@ -74,11 +76,11 @@
               }
             }
           }
-          @if (!editing && (inputs.length || calendar)) {
+          @if (showControls && !editing && (inputs.length || calendar)) {
             <bbq-reporting-controls [inputs]="inputs" [state]="state" [calendar]="calendar"
               [defaultDates]="defaultDates" [disabled]="busy && !reading" (stateChange)="updateState($event)" />
           }
-          @if (editing) {
+          @if (showControls && editing) {
           <form #editorForm="ngForm" (ngSubmit)="run()">
             <fieldset [disabled]="busy" [attr.aria-label]="'Edit ' + definition.kind">
               <label>Title
@@ -193,7 +195,7 @@
           </form>
           }
           @if (widgets.length || pagedGrids.length || cards.length) {
-              <section class="results" aria-label="Report results" [hidden]="editing">
+              <section class="results" aria-label="Report results" [hidden]="editing && showControls">
                 @if (selected) { <p class="selected" aria-live="polite">Selected {{ selected }}</p> }
                 @if (widgets.length) {
                   <bbq-widget-renderer [widgets]="widgets" (widgetAction)="onWidgetAction($event)" />
@@ -205,7 +207,7 @@
                         [style.--bbq-column-span]="card.placement.columnSpan ?? 12" [style.--bbq-row-span]="card.placement.rowSpan ?? 1">
                         @for (tile of card.tiles; track tile.tileIndex) {
                           @if (tile.grid; as grid) {
-                            <bbq-paged-reporting-grid [title]="grid.tile.title" [query]="grid.tile.query" [dimension]="grid.dimension"
+                            <bbq-paged-reporting-grid [showControls]="showControls" [title]="grid.tile.title" [query]="grid.tile.query" [dimension]="grid.dimension"
                               (rowActivate)="onPagedRowActivate(grid.tile, grid.tileIndex, $event)" />
                           } @else {
                             @if (tile.missingRenderer) { <p role="status">Renderer {{ tile.missingRenderer }} is unavailable. Showing the native display.</p> }
@@ -217,7 +219,7 @@
                   </div>
                 } @else {
                 @for (grid of pagedGrids; track grid) {
-                  <bbq-paged-reporting-grid [title]="grid.tile.title" [query]="grid.tile.query" [dimension]="grid.dimension"
+                  <bbq-paged-reporting-grid [showControls]="showControls" [title]="grid.tile.title" [query]="grid.tile.query" [dimension]="grid.dimension"
                     (rowActivate)="onPagedRowActivate(grid.tile, grid.tileIndex, $event)" />
                 }
                 }
@@ -225,7 +227,7 @@
           } @else if (!busy && !editing) {
               <div class="empty-results">
                 <p>Run this {{ definition.kind }} to see its results.</p>
-                @if (canEdit) { <button class="primary" type="button" (click)="editing = true">Open editor</button> }
+                @if (showControls && canEdit) { <button class="primary" type="button" (click)="editing = true">Open editor</button> }
               </div>
           }
         } @else {

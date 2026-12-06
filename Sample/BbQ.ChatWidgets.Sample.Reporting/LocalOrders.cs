@@ -1,10 +1,13 @@
 using System.Globalization;
+using System.Text.Json;
 using BbQ.ChatWidgets.Reporting;
 using BbQ.ChatWidgets.Reporting.Live;
 using Microsoft.Data.Sqlite;
 
-sealed partial class LocalOrderDatabase(string path) : IReportingActivitySource
+sealed partial class LocalOrderDatabase(string path, bool fulfillment = false) : IReportingActivitySource
 {
+    public bool Fulfillment => fulfillment;
+
     public SqliteConnection Open(bool writable = false)
     {
         var connection = new SqliteConnection(new SqliteConnectionStringBuilder {
@@ -36,6 +39,14 @@ sealed partial class LocalOrderDatabase(string path) : IReportingActivitySource
                 SELECT tenant,owner,'2026-11-14',CASE WHEN i%2=0 THEN 'Open' ELSE owner||'-'||tenant END
                 FROM n CROSS JOIN (SELECT 'north' tenant,'demo' owner UNION ALL SELECT 'north','colleague' UNION ALL SELECT 'south','demo')
                 """;
+            if (fulfillment)
+                command.CommandText = """
+                    WITH RECURSIVE n(i) AS (VALUES(0) UNION ALL SELECT i+1 FROM n WHERE i<9999)
+                    INSERT INTO orders(tenant,owner,day,status)
+                    SELECT tenant,owner,date('2026-11-08','+'||(CASE WHEN i%28<3 THEN 0 WHEN i%28<7 THEN 1 WHEN i%28<13 THEN 2 WHEN i%28<15 THEN 3 WHEN i%28<20 THEN 4 WHEN i%28<25 THEN 5 ELSE 6 END)||' days'),
+                        CASE WHEN i%11 < (3 + i%3) THEN 'Open' ELSE 'Shipped' END
+                    FROM n CROSS JOIN (SELECT 'north' tenant,'demo' owner UNION ALL SELECT 'north','colleague' UNION ALL SELECT 'south','demo')
+                    """;
             command.ExecuteNonQuery();
         }
         InitializeActivity(db, tx);
@@ -70,10 +81,33 @@ sealed class LocalOrders(LocalOrderDatabase database) : ILiveGridDataset, ILiveI
     private static readonly SavedReport Dashboard = new("local-orders",new("Local order monitor","dashboard",
         [new("Orders by status","bar",Query),new("Order register","grid",Query with { GroupBy = "order" })]));
 
+    private const string Warehouse = "CASE (id / 3) % 3 WHEN 0 THEN 'Bristol' WHEN 1 THEN 'Leeds' ELSE 'Manchester' END";
+    private const string Shift = "CASE (id / 9) % 2 WHEN 0 THEN 'Early' ELSE 'Late' END";
+    private static readonly ReportField Register = Dataset.Dimensions[1] with
+    {
+        Columns = [new("value","Order number"),new("label","Status"),new("warehouse","Warehouse"),new("shift","Shift"),new("day","Booked")]
+    };
+    private static readonly ReportDataset FulfillmentDataset = Dataset with
+    {
+        Label = "Fulfillment operations",
+        Metrics = [new("count","Order count"), new("open","Open orders"), new("shipped","Shipped orders"), new("overdue","Overdue open orders")],
+        Dimensions = [Dataset.Dimensions[0], Register, new("warehouse","Warehouse"), new("day","Booking date") { DateField = "label" }],
+        Inputs = [.. Dataset.Inputs!, new("warehouse","Warehouse",ReportInputRole.Filter,ReportInputType.Text),new("shift","Shift",ReportInputRole.Filter,ReportInputType.Text)]
+    };
+    private static readonly SavedReport FulfillmentDashboard = new("fulfillment", new("Fulfillment overview","dashboard",
+        [
+            new("Open orders","metric",Query with { Metric = "open", GroupBy = null }),
+            new("Shipped orders","metric",Query with { Metric = "shipped", GroupBy = null }),
+            new("Overdue orders","metric",Query with { Metric = "overdue", GroupBy = null }),
+            new("Shipped by booking date","line",Query with { Metric = "shipped", GroupBy = "day" }),
+            new("Backlog by warehouse","bar",Query with { Metric = "open", GroupBy = "warehouse" }),
+            new("Order register","grid",Query with { GroupBy = "order" })
+        ]) { Filters = [new("warehouse"),new("shift"),new("status")] });
+
     public ValueTask<ReportDataset?> GetDatasetAsync(ReportScope scope, CancellationToken cancellation) =>
-        ValueTask.FromResult<ReportDataset?>(Dataset);
+        ValueTask.FromResult<ReportDataset?>(database.Fulfillment ? FulfillmentDataset : Dataset);
     public ValueTask<IReadOnlyList<SavedReport>> GetPresetsAsync(ReportScope scope, CancellationToken cancellation) =>
-        ValueTask.FromResult<IReadOnlyList<SavedReport>>([Dashboard]);
+        ValueTask.FromResult<IReadOnlyList<SavedReport>>(database.Fulfillment ? [FulfillmentDashboard, Dashboard] : [Dashboard]);
 
     private static SqliteCommand Scoped(SqliteConnection db, ReportScope scope, DateOnly from, DateOnly to)
     {
@@ -87,9 +121,22 @@ sealed class LocalOrders(LocalOrderDatabase database) : ILiveGridDataset, ILiveI
 
     private static string Conditions(SqliteCommand command, ReportQuery query)
     {
-        if (query.Inputs?.FirstOrDefault(x => x.Id == "status")?.Value.Text is not { } value) return Where;
-        command.Parameters.AddWithValue("$status", value);
-        return Where + " AND status=$status";
+        var where = Where;
+        foreach (var input in query.Inputs ?? [])
+        {
+            if (input.Value.Text is not { } value) continue;
+            if (input.Id == "status") { where += " AND status=$status"; command.Parameters.AddWithValue("$status", value); }
+            if (input.Id == "shift") { where += " AND " + Shift + "=$shift"; command.Parameters.AddWithValue("$shift", value); }
+            if (input.Id == "warehouse") { where += " AND " + Warehouse + "=$warehouse"; command.Parameters.AddWithValue("$warehouse", value); }
+        }
+        return where + (query.Metric switch
+        {
+            "open" => " AND status='Open'",
+            "shipped" => " AND status='Shipped'",
+            "overdue" => " AND status='Open' AND day < '2026-11-12'",
+            "count" => "",
+            _ => throw new InvalidOperationException("Unknown metric.")
+        });
     }
 
     public async ValueTask<IReadOnlyList<ReportRow>> RunAsync(ReportScope scope, ReportQuery query, int limit, CancellationToken cancellation)
@@ -99,8 +146,10 @@ sealed class LocalOrders(LocalOrderDatabase database) : ILiveGridDataset, ILiveI
         var where = Conditions(command,query);
         command.CommandText = query.GroupBy switch {
             "order" => "SELECT status,id" + where + " ORDER BY id LIMIT $limit",
+            "day" => "SELECT day,count(*)" + where + " GROUP BY day ORDER BY day LIMIT $limit",
+            "warehouse" => "SELECT " + Warehouse + ",count(*)" + where + " GROUP BY 1 ORDER BY 1 LIMIT $limit",
             "status" => "SELECT status,count(*)" + where + " GROUP BY status ORDER BY status LIMIT $limit",
-            null => "SELECT 'All',count(*)" + where + " HAVING count(*)>0 LIMIT $limit",
+            null => "SELECT 'All',count(*)" + where + (database.Fulfillment ? "" : " HAVING count(*)>0") + " LIMIT $limit",
             _ => throw new InvalidOperationException("Unknown grouping.")
         };
         command.Parameters.AddWithValue("$limit",limit);
@@ -130,7 +179,7 @@ sealed class LocalOrders(LocalOrderDatabase database) : ILiveGridDataset, ILiveI
         command.CommandText = "SELECT count(*)" + where;
         var total = checked((int)(long)(await command.ExecuteScalarAsync(cancellation))!);
         var sort = request.SortField switch { "label" => "status", null or "value" => "id", _ => throw new InvalidOperationException("Unknown sort.") };
-        command.CommandText = "SELECT id,status" + where + " ORDER BY " + sort + (request.Descending ? " DESC" : " ASC") + ",id LIMIT $limit OFFSET $offset";
+        command.CommandText = "SELECT id,status," + Warehouse + "," + Shift + ",day" + where + " ORDER BY " + sort + (request.Descending ? " DESC" : " ASC") + ",id LIMIT $limit OFFSET $offset";
         command.Parameters.AddWithValue("$limit",request.Limit);
         command.Parameters.AddWithValue("$offset",request.Offset);
         List<ReportGridRow> rows = [];
@@ -138,7 +187,13 @@ sealed class LocalOrders(LocalOrderDatabase database) : ILiveGridDataset, ILiveI
         while (await reader.ReadAsync(cancellation))
         {
             var id = reader.GetInt64(0);
-            rows.Add(new(id.ToString(CultureInfo.InvariantCulture),new(reader.GetString(1),id)));
+            Dictionary<string, JsonElement>? fields = database.Fulfillment ? new()
+            {
+                ["warehouse"] = JsonSerializer.SerializeToElement(reader.GetString(2)),
+                ["shift"] = JsonSerializer.SerializeToElement(reader.GetString(3)),
+                ["day"] = JsonSerializer.SerializeToElement(reader.GetString(4))
+            } : null;
+            rows.Add(new(id.ToString(CultureInfo.InvariantCulture),new(reader.GetString(1),id,fields)));
         }
         return new(total,rows);
     }
@@ -148,7 +203,7 @@ sealed class LocalOrders(LocalOrderDatabase database) : ILiveGridDataset, ILiveI
     {
         using var db = database.Open();
         using var command = Scoped(db,scope,request.From,request.To);
-        command.CommandText = "SELECT DISTINCT status" + Where + " ORDER BY status LIMIT $limit";
+        command.CommandText = "SELECT DISTINCT " + (request.Input switch { "warehouse" => Warehouse, "shift" => Shift, _ => "status" }) + Where + " ORDER BY 1 LIMIT $limit";
         command.Parameters.AddWithValue("$limit",limit);
         List<ReportInputOption> options = [];
         using var reader = await command.ExecuteReaderAsync(cancellation);

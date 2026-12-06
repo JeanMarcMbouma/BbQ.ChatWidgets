@@ -12,4 +12,4 @@ await require('esbuild').build({
   alias: { '@bbq-chat/widgets-react': path('../../../js-react/dist/index.js') },
   define: { 'process.env.NODE_ENV': '"production"' },
 });
-await writeFile(out + 'index.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Live order reporting</title><div id="orders"></div><script src="./orders.js"></script></html>');
+await writeFile(out + 'index.html', '<!doctype html><html lang="en"><meta charset="utf-8"><link rel="stylesheet" href="/fulfillment.css"><title>Live order reporting</title><div id="orders"></div><script src="./orders.js"></script></html>');

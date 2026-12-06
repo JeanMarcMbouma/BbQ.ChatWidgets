@@ -8,12 +8,28 @@
 @implements IDisposable
 @inject IServer Server
 
-<label><input type="checkbox" @bind="enabled" /> Live order activity</label>
-<ReportingWorkspace Client="client" OnReportingAction="Select" InitialPreset="local-orders" ActivityInterval="@(enabled ? 2000 : null)" />
+<main class="@(Embedded ? "fulfillment" : null)">
+@if (Embedded) {
+    <header class="ops-header"><strong>Northline Operations</strong><span>Distribution / Fulfillment</span></header>
+    <h1 class="ops-title">Dispatch desk</h1>
+    <details class="ops-options" hidden="@(Display == "wallboard")"><summary>Display settings</summary>
+        <label><input type="checkbox" @bind="activity" /> Show activity</label>
+        <label><input type="checkbox" @bind="diagnostics" /> Show diagnostics</label>
+        <label><input type="checkbox" @bind="controls" /> Interactive controls</label>
+        <label><input type="checkbox" @bind="enabled" /> Live refresh</label>
+    </details>
+} else { <label><input type="checkbox" @bind="enabled" /> Live order activity</label> }
+<ReportingWorkspace Client="client" OnReportingAction="Select" InitialPreset="@(Embedded ? "fulfillment" : "local-orders")" ShowActivity="@(!Embedded || activity)" ShowDiagnostics="diagnostics" ShowControls="controls" LiveRefresh="enabled" ActivityInterval="@(enabled || (Embedded && activity) ? 2000 : null)" />
 
 @if (selection is not null) { <output aria-label="Selected result">@selection</output> }
 
+</main>
 @code {
+    [SupplyParameterFromQuery(Name = "fulfillment")] public string? Mode { get; set; }
+    [SupplyParameterFromQuery(Name = "display")] public string? Display { get; set; }
+    private bool Embedded => Mode is not null;
+    private bool activity, diagnostics;
+    private bool controls = true;
     private string? selection;
     private void Select(ReportingWorkspaceAction action)
     {
@@ -25,6 +41,8 @@
     private ReportingHttpClient client = default!;
     protected override void OnInitialized()
     {
+        controls = Display != "wallboard";
+        activity = Display == "operator";
         var listen = Server.Features.Get<IServerAddressesFeature>()!.Addresses.Select(value => new Uri(value)).First(uri => uri.IsLoopback);
         http.BaseAddress = listen;
         http.DefaultRequestHeaders.Add("X-Demo-Account", "demo");

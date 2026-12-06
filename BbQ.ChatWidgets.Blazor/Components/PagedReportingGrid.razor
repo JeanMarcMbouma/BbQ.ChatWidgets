@@ -6,7 +6,7 @@
 <section class="paged-reporting-grid" aria-label="@Title" aria-busy="@(_loading ? "true" : "false")">
     <header>
         <h3>@Title</h3>
-        @if (_selected.Count > 0)
+        @if (ShowControls && _selected.Count > 0)
         {
             <div class="selection">
                 <span role="status">@FormatCount(_selected.Count) selected</span>
@@ -15,7 +15,7 @@
         }
     </header>
 
-    @if (Dimension.Grid is not null && (CanSearch || FilterColumns.Any()))
+    @if (ShowControls && Dimension.Grid is not null && (CanSearch || FilterColumns.Any()))
     {
         <form class="controls" @onsubmit="ApplyAsync" @onsubmit:preventDefault>
             @if (CanSearch)
@@ -43,7 +43,7 @@
         </form>
     }
 
-    @if (_loading)
+    @if (_loading && (!background || _visible is null))
     {
         <p role="status">Loading rows.</p>
     }
@@ -64,7 +64,7 @@
             <table>
                 <thead>
                     <tr>
-                        <th scope="col">
+                        <th hidden="@(!ShowControls)" scope="col">
                             <input type="checkbox" aria-label="Select this page"
                                    checked="@(visible.Page.Rows.Count > 0 && visible.Page.Rows.All(entry => _selected.Contains(entry.Key)))"
                                    disabled="@(_loading || visible.Page.Rows.Count == 0)" @onchange="SelectPageAsync" />
@@ -72,7 +72,7 @@
                         @foreach (var column in Columns)
                         {
                             <th scope="col" aria-sort="@SortDirection(column.Field)">
-                                @if (CanSort(column.Field))
+                                @if (ShowControls && CanSort(column.Field))
                                 {
                                     <button type="button" disabled="@_loading" @onclick="() => SortAsync(column.Field)">
                                         @column.Label
@@ -88,7 +88,7 @@
                                 }
                             </th>
                         }
-                        @if (OnRowActivate.HasDelegate)
+                        @if (ShowControls && OnRowActivate.HasDelegate)
                         {
                             <th scope="col">Actions</th>
                         }
@@ -97,8 +97,8 @@
                 <tbody>
                     @foreach (var entry in visible.Page.Rows)
                     {
-                        <tr @key="entry.Key" class="@RowClass(entry.Key)" @onclick="() => ActivateAsync(entry)">
-                            <td @onclick:stopPropagation="true">
+                        <tr @key="entry.Key" class="@RowClass(entry.Key)" @onclick="() => ShowControls ? ActivateAsync(entry) : Task.CompletedTask">
+                            <td hidden="@(!ShowControls)" @onclick:stopPropagation="true">
                                 <input type="checkbox" aria-label="@("Select " + entry.Row.Label)"
                                        checked="@_selected.Contains(entry.Key)" disabled="@_loading"
                                        @onchange="args => SelectAsync(entry.Key, args)" />
@@ -107,11 +107,11 @@
                             {
                                 <td>@Cell(entry.Row, column.Field)</td>
                             }
-                            @if (OnRowActivate.HasDelegate)
+                            @if (ShowControls && OnRowActivate.HasDelegate)
                             {
-                                <td @onclick:stopPropagation="true">
+                                <td hidden="@(!ShowControls)" @onclick:stopPropagation="true">
                                     <button class="row-action" type="button" aria-label="@("View " + entry.Row.Label)"
-                                            disabled="@_loading" @onclick="() => ActivateAsync(entry)">View</button>
+                                            disabled="@_loading" @onclick="() => ShowControls ? ActivateAsync(entry) : Task.CompletedTask">View</button>
                                 </td>
                             }
                         </tr>
@@ -134,7 +134,7 @@
                     <text>0 results</text>
                 }
             </span>
-            <nav aria-label="Grid pagination">
+            <nav hidden="@(!ShowControls)" aria-label="Grid pagination">
                 <button type="button" disabled="@(_loading || _offset == 0)" @onclick="() => StepAsync(-1)">
                     <span aria-hidden="true">‹</span> Previous
                 </button>
@@ -147,7 +147,7 @@
                     Next <span aria-hidden="true">›</span>
                 </button>
             </nav>
-            <label class="page-size">
+            <label hidden="@(!ShowControls)" class="page-size">
                 Rows per page
                 <select value="@_size" @onchange="ResizeAsync" disabled="@_loading">
                     @foreach (var size in PageSizes)
@@ -161,6 +161,8 @@
 </section>
 
 @code {
+    [Parameter] public bool ShowControls { get; set; } = true;
+    private bool background;
     /// <summary>The host-provided reporting client.</summary>
     [Parameter, EditorRequired]
     public IReportingWorkspaceClient Client { get; set; } = default!;
@@ -315,6 +317,7 @@
         using var request = CancellationTokenSource.CreateLinkedTokenSource(activity);
         _activeRequest = request;
         _loading = true;
+        background = activity.CanBeCanceled;
         var client = Client;
         var query = new ReportGridPageRequest(Query, _offset, _size, _appliedSearch, _sortField, _descending,
             _appliedFilter is { } filter ? [filter] : null);

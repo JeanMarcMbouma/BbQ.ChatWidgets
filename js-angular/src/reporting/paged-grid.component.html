@@ -1,14 +1,14 @@
 <section [attr.aria-label]="title" [attr.aria-busy]="loading">
   <header>
     <h3>{{ title }}</h3>
-    @if (selected.size) {
+    @if (showControls && selected.size) {
       <div class="selection">
         <span role="status">{{ selected.size }} selected</span>
         <button type="button" (click)="clearSelection()">Clear selection</button>
       </div>
     }
   </header>
-  <form class="controls" (ngSubmit)="apply()">
+  <form [hidden]="!showControls" class="controls" (ngSubmit)="apply()">
     @if (dimension.grid?.searchFields?.length) {
       <label>Search <input name="search" type="search" maxlength="160" [(ngModel)]="search" /></label>
     }
@@ -29,7 +29,7 @@
       <button type="submit" [disabled]="loading">Apply</button>
     }
   </form>
-  @if (loading) { <p role="status">Loading rows…</p> }
+  @if (loading && (!background || !page)) { <p role="status">Loading rows…</p> }
   @if (error) {
     <p role="alert">{{ error }}</p>
     <button type="button" (click)="load()">Retry</button>
@@ -39,12 +39,12 @@
       <table>
         <thead>
           <tr>
-            <th scope="col"><input #pageSelection type="checkbox" aria-label="Select this page"
+            <th [hidden]="!showControls" scope="col"><input #pageSelection type="checkbox" aria-label="Select this page"
               [checked]="isPageSelected" [disabled]="loading || !result.rows.length"
               (change)="selectPage(pageSelection.checked)" /></th>
             @for (column of columns; track column.field) {
               <th scope="col" [attr.aria-sort]="sortField === column.field ? (descending ? 'descending' : 'ascending') : null">
-                @if (canSort(column.field)) {
+                @if (showControls && canSort(column.field)) {
                   <button type="button" [disabled]="loading" (click)="sort(column.field)">
                     {{ column.label }}
                     @if (sortField === column.field) { <span aria-hidden="true">{{ descending ? '↓' : '↑' }}</span> }
@@ -52,16 +52,16 @@
                 } @else { {{ column.label }} }
               </th>
             }
-            <th scope="col">Actions</th>
+            <th [hidden]="!showControls" scope="col">Actions</th>
           </tr>
         </thead>
         <tbody>
           @for (entry of result.rows; track entry.key) {
-            <tr [class.selected]="selected.has(entry.key)" [class.actionable]="!loading" (click)="onRowClick(entry, $event)">
-              <td><input #rowSelection type="checkbox" [checked]="selected.has(entry.key)" [disabled]="loading"
+            <tr [class.selected]="selected.has(entry.key)" [class.actionable]="!loading" (click)="showControls && onRowClick(entry, $event)">
+              <td [hidden]="!showControls"><input #rowSelection type="checkbox" [checked]="selected.has(entry.key)" [disabled]="loading"
                 [attr.aria-label]="'Select ' + entry.row.label" (change)="select(entry.key, rowSelection.checked)" /></td>
               @for (column of columns; track column.field) { <td>{{ cell(entry, column.field) }}</td> }
-              <td>
+              <td [hidden]="!showControls">
                 <button class="row-action" type="button" [disabled]="loading"
                   [attr.aria-label]="'View ' + entry.row.label" (click)="activateRow(entry)">View</button>
               </td>
@@ -78,7 +78,7 @@
           <strong>{{ visibleOffset + 1 | number }}–{{ visibleOffset + result.rows.length | number }}</strong> of {{ result.total | number }}
         } @else { 0 results }
       </span>
-      <nav aria-label="Grid pagination">
+      <nav [hidden]="!showControls" aria-label="Grid pagination">
         <button type="button" [disabled]="loading || !offset" (click)="step(-1)">
           <span aria-hidden="true">‹</span> Previous
         </button>
@@ -87,7 +87,7 @@
           Next <span aria-hidden="true">›</span>
         </button>
       </nav>
-      <label class="page-size">Rows per page
+      <label [hidden]="!showControls" class="page-size">Rows per page
         <select [ngModel]="limit" [disabled]="loading" (ngModelChange)="resize($event)">
           <option [ngValue]="10">10</option><option [ngValue]="25">25</option>
           <option [ngValue]="50">50</option><option [ngValue]="100">100</option>

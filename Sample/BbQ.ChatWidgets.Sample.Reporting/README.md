@@ -206,6 +206,8 @@ The issue 173 walkthrough ran all three views against one SQLite host. Each show
 
 ## Embed the fulfillment dashboard in an application
 
+[Watch the embedded live reporting demo (13-second GIF)](media/embedded-live-reporting.gif). A simulated shipment updates the KPIs, charts and order grid automatically while activity and diagnostics are hidden. The activity panel opens at the end.
+
 The **Dispatch desk** sample embeds a live reporting workspace in a distribution application. Three warehouses book orders across early and late shifts over a fixed seven-day period. The KPIs count open, shipped and overdue open orders. An open order booked before November 12 is overdue in this synthetic scenario. The line groups shipped orders by their booking date, the bars show warehouse backlog, and the register pages through individual scoped orders. Warehouse, shift and status filters apply across the dashboard.
 
 Build the clients as described above, then start the Development host from this directory:

@@ -25,6 +25,10 @@ BbQ.ChatWidgets bridges the gap between static AI text responses and interactive
 
 Follow the [ASP.NET Core and browser quickstart](GETTING_STARTED.md) or choose a [client integration](INTEGRATION_PATHS.md). The [GitHub wiki](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/wiki) has the short guides; this site also hosts the complete generated API references.
 
+### Shipping an approval flow?
+
+The optional [ChatWidgets Approval Kit](https://kits.mbouma.com/) is for teams applying ChatWidgets to a real approval workflow. You can request the kit without checking out. The library, quickstart, and examples remain available separately.
+
 ## Navigation
 
 ### Getting Started

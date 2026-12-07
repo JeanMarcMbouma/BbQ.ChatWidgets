@@ -12,6 +12,8 @@ Let the assistant create a branching workflow during chat, or define approval st
 
 Build on .NET, TypeScript, React, Angular or Blazor. Keep your application logic and AI provider; ChatWidgets supplies the interactive layer.
 
+Shipping an approval flow? Take a look at the optional [ChatWidgets Approval Kit](https://kits.mbouma.com/). You can build with the library and examples without it.
+
 This repository contains these packages:
 
 - NuGet: [`BbQ.ChatWidgets`](BbQ.ChatWidgets/README.md) for ASP.NET Core services, renderers and endpoints

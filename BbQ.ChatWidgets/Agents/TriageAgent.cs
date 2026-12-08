@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using BbQ.ChatWidgets.Abstractions;
 using BbQ.ChatWidgets.Agents.Abstractions;
 using BbQ.ChatWidgets.Models;
@@ -63,19 +64,25 @@ public sealed class TriageAgent<TCategory> : IAgent
     /// </summary>
     public async Task<Outcome<ChatTurn>> InvokeAsync(ChatRequest request, CancellationToken cancellationToken)
     {
+        using var activity = TriageDiagnostics.Source.StartActivity("triage");
+        var stage = "input";
+        activity?.SetTag("triage.execution", "not_started");
         try
         {
             // Extract user message from metadata or request context
             var userMessage = InterAgentCommunicationContext.GetUserMessage(request);
             if (string.IsNullOrWhiteSpace(userMessage))
             {
+                activity?.SetTag("triage.outcome", "no_message");
                 return Outcome<ChatTurn>.FromError("NoMessage", "No user message found in request context");
             }
 
+            stage = "triaging_event";
             if (_eventDispatcher is not null)
                 await _eventDispatcher.DispatchAsync(new AgentEvent(AgentEventType.Triaging, request.ThreadId), cancellationToken);
 
             // Classify the request
+            stage = "classification";
             var category = await _classifier.ClassifyAsync(userMessage, cancellationToken);
 
             // Store classification result in metadata for agent-to-agent communication
@@ -83,15 +90,18 @@ public sealed class TriageAgent<TCategory> : IAgent
             InterAgentCommunicationContext.SetUserMessage(request, userMessage);
 
             // Route to appropriate agent
+            stage = "resolution";
             var agentName = _routingMapping(category);
-            var targetAgent = GetTargetAgent(agentName);
+            var targetAgent = GetTargetAgent(agentName, activity);
 
             if (targetAgent == null)
             {
+                activity?.SetTag("triage.outcome", "no_agent");
                 return Outcome<ChatTurn>.FromError("NoAgent", $"No agent found for routing key: {agentName}");
             }
 
             // Store routing information for diagnostics
+            stage = "pre_dispatch";
             InterAgentCommunicationContext.SetRoutedAgent(request, agentName ?? "unknown");
             if (_threadService is not null)
                 if (request.ThreadId is null || !_threadService.ThreadExists(request.ThreadId))
@@ -101,33 +111,61 @@ public sealed class TriageAgent<TCategory> : IAgent
                 await _eventDispatcher.DispatchAsync(new AgentEvent(AgentEventType.TriageCompleted, request.ThreadId, agentName), cancellationToken);
 
             // Invoke the routed agent
-            return await targetAgent.InvokeAsync(request, cancellationToken);
+            stage = "execution";
+            var outcome = await targetAgent.InvokeAsync(request, cancellationToken);
+            activity?.SetTag("triage.execution", outcome.IsSuccess ? "success" : "returned_error");
+            activity?.SetTag("triage.outcome", outcome.IsSuccess ? "success" : "agent_error");
+            return outcome;
         }
         catch (OperationCanceledException)
         {
+            activity?.SetTag("triage.stage", stage);
+            activity?.SetTag("triage.outcome", "cancelled");
+            if (stage == "execution")
+                activity?.SetTag("triage.execution", "cancelled");
             throw;
         }
         catch (Exception ex)
         {
+            activity?.SetTag("triage.stage", stage);
+            activity?.SetTag("triage.outcome", "exception");
+            if (stage == "execution")
+                activity?.SetTag("triage.execution", "exception");
             return Outcome<ChatTurn>.FromError("TriageFailed", $"Triage routing failed: {ex.Message}");
         }
     }
 
-    private IAgent? GetTargetAgent(string? agentName)
+    private IAgent? GetTargetAgent(string? agentName, Activity? activity)
     {
+        activity?.SetTag("triage.requested_key", agentName);
         if (!string.IsNullOrEmpty(agentName))
         {
             var agent = _agentRegistry.GetAgent(agentName);
             if (agent != null)
+            {
+                activity?.SetTag("triage.reason", "matched");
+                activity?.SetTag("triage.effective_key", agentName);
                 return agent;
+            }
         }
 
-        // Use fallback agent if available
+        activity?.SetTag("triage.reason", string.IsNullOrEmpty(agentName) ? "no_mapping" : "unregistered_key");
+        // A configured fallback name takes precedence even when it cannot be resolved.
         if (!string.IsNullOrEmpty(_fallbackAgentName))
         {
-            return _agentRegistry.GetAgent(_fallbackAgentName);
+            var fallback = _agentRegistry.GetAgent(_fallbackAgentName);
+            activity?.SetTag("triage.fallback", fallback is null ? "missing_named" : "named");
+            if (fallback is not null)
+                activity?.SetTag("triage.effective_key", _fallbackAgentName);
+            return fallback;
         }
 
+        activity?.SetTag("triage.fallback", _fallbackAgent is null ? "none" : "concrete");
         return _fallbackAgent;
     }
+}
+
+internal static class TriageDiagnostics
+{
+    internal static readonly ActivitySource Source = new("BbQ.ChatWidgets.Triage");
 }

@@ -420,3 +420,21 @@ Shared triage setup (agents + classifier + DI wiring) lives in `Sample/BbQ.ChatW
 - [Agent Pipeline Builder](../api/BbQ.ChatWidgets.Agents.AgentPipelineBuilder.html) — advanced middleware composition
 - [Use Cases](../examples/USE_CASES.md) — end-to-end triage bot walkthrough
 - [Architecture Overview](../ARCHITECTURE.md) — where agents fit in the broader system
+
+## Server-side routing diagnostics
+
+Subscribe a .NET ActivityListener or OpenTelemetry tracer provider to the
+`BbQ.ChatWidgets.Triage` source. Each sampled `triage` activity covers one
+classifier-to-handler invocation. Tags are set as their values become known:
+
+| Tag | Meaning |
+| --- | --- |
+| `triage.requested_key`, `triage.effective_key` | Mapping result and the registered key actually resolved. A concrete fallback has no registered key. |
+| `triage.reason` | `matched`, `no_mapping`, or `unregistered_key`. |
+| `triage.fallback` | On a route miss: `named`, `concrete`, `missing_named`, or `none`. A configured but missing named fallback ends resolution. |
+| `triage.execution` | `not_started`, `success`, `returned_error`, `exception`, or `cancelled` for the handler. |
+| `triage.outcome` | Overall result: `success`, `agent_error`, `no_message`, `no_agent`, `exception`, or `cancelled`. |
+| `triage.stage` | Stage at exception or cancellation. |
+
+The existing routed-agent metadata and completion event retain their original
+requested-key semantics. The activity adds no message text, payload, or exception detail.

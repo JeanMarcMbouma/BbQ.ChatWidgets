@@ -68,6 +68,16 @@ public class ChatWidgetServiceTests
     }
 
     [Fact]
+    public async Task UnknownActionUsesConversationByDefault()
+    {
+        SetupBasicConversationFlow();
+        mockChat.ResponseText = "legacy response";
+        mockWidgetHintParser.Setup(p => p.Parse(It.IsAny<string>()), () => ("legacy response", []));
+        await chatWidgetService.HandleActionAsync("old-action", new Dictionary<string, object?>(), "thread", null!);
+        Assert.Equal(1, mockChat.ResponseCalls);
+    }
+
+    [Fact]
     public async Task RespondAsync_CreatesThreadIfNotExists()
     {
         // Arrange
@@ -297,6 +307,7 @@ public class ChatWidgetServiceTests
         var form = step.Choices[1];
         Assert.Null(approve.InputLabel);
         Assert.Equal("Reason", form.InputLabel);
+        options.RejectUnknownWidgetActions = true;
         var actions = CreateService(catalogue, threads, sessions);
         var other = await actions.HandleActionAsync(approve.Action, new Dictionary<string, object?>(), threads.CreateThread(), null!);
         Assert.Empty(Assert.Single(other.Workflows!).Choices);

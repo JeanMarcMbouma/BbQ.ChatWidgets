@@ -28,6 +28,6 @@ dotnet publish tests/Triage.NativeAot -c Release -r linux-x64 -o /tmp/triage-nat
 /tmp/triage-native/Triage.NativeAot
 ```
 
-The executable checks .NET activity tags, handler selection, cancellation and
-failure outcomes. The xUnit suite runs the same fixtures. The labelled follow-up
+The executable checks .NET activity tags, handler selection, cancellation,
+structured clarification, strict explicit-action dispatch and typed payload binding. The xUnit suite runs the same fixtures. The labelled follow-up
 cases document the limits of latest-message-only routing; they measure no model accuracy.

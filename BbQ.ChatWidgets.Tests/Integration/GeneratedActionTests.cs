@@ -14,12 +14,14 @@ namespace BbQ.ChatWidgets.Tests.Integration;
 
 public class GeneratedActionTests
 {
-    [Fact]
-    public async Task EndpointBindsGeneratedPayloadAndInvokesExplicitInterfaceHandler()
+    [Theory]
+    [InlineData("count", "17")]
+    [InlineData("unknown", "This action is unavailable. Choose a current action.")]
+    public async Task StrictEndpointDispatchesKnownActionAndRejectsUnknown(string action, string expected)
     {
         var services = new ServiceCollection();
         services.AddLogging();
-        services.AddBbQChatWidgets(options => options.ChatClientFactory = _ => new UnusedChatClient());
+        services.AddBbQChatWidgets(options => { options.ChatClientFactory = _ => new UnusedChatClient(); options.RejectUnknownWidgetActions = true; });
         services.AddWidgetActionHandler<CountAction, GeneratedCountPayload, CountHandler>(
             ServiceLifetime.Scoped, GeneratedActionTestContext.Default.GeneratedCountPayload);
         using var provider = services.BuildServiceProvider();
@@ -31,7 +33,7 @@ public class GeneratedActionTests
         context.Request.Method = HttpMethods.Post;
         context.Request.Path = "/api/chat/action";
         context.Request.Body = new MemoryStream(Encoding.UTF8.GetBytes(
-            $$$"""{"action":"count","threadId":"{{{threadId}}}","payload":{"total":"17"}}"""));
+            $$$"""{"action":"{{{action}}}","threadId":"{{{threadId}}}","payload":{"total":"17"}}"""));
         context.Response.Body = new MemoryStream();
         var app = new ApplicationBuilder(provider);
         app.MapBbQChatEndpoints();
@@ -41,8 +43,11 @@ public class GeneratedActionTests
         Assert.Equal(StatusCodes.Status200OK, context.Response.StatusCode);
         context.Response.Body.Position = 0;
         using var response = await JsonDocument.ParseAsync(context.Response.Body);
-        Assert.Equal("17", response.RootElement.GetProperty("content").GetString());
-        Assert.Equal("17", Assert.Single(history.GetMessage(threadId).Turns).Content);
+        Assert.Equal(expected, response.RootElement.GetProperty("content").GetString());
+        if (action == "unknown")
+            Assert.Empty(history.GetMessage(threadId).Turns);
+        else
+            Assert.Equal("17", Assert.Single(history.GetMessage(threadId).Turns).Content);
     }
 
     private sealed class CountAction : IWidgetAction<GeneratedCountPayload>

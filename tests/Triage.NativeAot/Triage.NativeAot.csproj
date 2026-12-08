@@ -9,6 +9,7 @@
     <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../Sample/OfflineRouting/RoutingSample.cs" Link="RoutingSample.cs" />
     <ProjectReference Include="../../BbQ.ChatWidgets/BbQ.ChatWidgets.csproj" />
   </ItemGroup>
 </Project>

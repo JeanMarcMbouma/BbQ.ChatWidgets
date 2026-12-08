@@ -438,3 +438,9 @@ classifier-to-handler invocation. Tags are set as their values become known:
 
 The existing routed-agent metadata and completion event retain their original
 requested-key semantics. The activity adds no message text, payload, or exception detail.
+
+For opt-in route-or-clarify, use `TriageAgent<TCategory>.CreateStructured`.
+The [offline routing sample](../../Sample/OfflineRouting/README.md) covers registration,
+trusted context, strict action dispatch and migration. Additional activity outcomes
+are `clarified`, `invalid_decision`, `provider_error` and `configuration_error`.
+Each leaves handler execution at `not_started`.

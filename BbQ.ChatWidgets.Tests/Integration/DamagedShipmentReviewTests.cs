@@ -97,6 +97,10 @@ public sealed class DamagedShipmentReviewTests
         Assert.Contains("supervisor", refund.Hint);
         var completed = Choose(review, refund, "Confirm", thread);
 
+        var duplicate = Choose(review, refund, "Confirm", thread);
+        Assert.Equal(completed.StepNumber, duplicate.StepNumber);
+        Assert.NotNull(duplicate.Error);
+
         Assert.Equal(start.Id, completed.Id);
         Assert.Empty(completed.Choices);
         Assert.Contains("£62.00 sent to supervisor review", completed.Content);

@@ -569,6 +569,9 @@ public sealed class ChatWidgetService(
         var actionMetadata = actionRegistry.GetAction(action);
         if (actionMetadata is null)
         {
+            if (options.RejectUnknownWidgetActions)
+                return new ChatTurn(ChatRole.Assistant, "This action is unavailable. Choose a current action.", ThreadId: threadId ?? "");
+
             payload ??= jsonPayload.Deserialize(WidgetJsonContext.Default.DictionaryStringObject);
             var content = $"Action '{action}' received with payload: {JsonSerializer.Serialize(payload!, GetActionInputContract())}";
             return await RespondAsync(content, threadId, ct);
@@ -580,9 +583,13 @@ public sealed class ChatWidgetService(
         var utf8Payload = payload is null ? null : JsonSerializer.SerializeToUtf8Bytes(payload, GetActionInputContract());
 
         var invocation = (actionMetadata as WidgetActionMetadata)?.InvokeHandler?.Invoke(handler, jsonPayload, utf8Payload, actionThreadId, serviceProvider);
-        var result = invocation is not null
-            ? await invocation
-            : await InvokeLegacyHandler(action, actionMetadata, handler, jsonPayload, utf8Payload, actionThreadId, serviceProvider);
+        if (invocation is null)
+        {
+            if (!RuntimeFeature.IsDynamicCodeSupported || !JsonSerializer.IsReflectionEnabledByDefault)
+                throw new InvalidOperationException($"Register action '{action}' with a typed action handler when reflection is disabled.");
+            invocation = InvokeLegacyHandler(action, actionMetadata, handler, jsonPayload, utf8Payload, actionThreadId, serviceProvider);
+        }
+        var result = await invocation;
 
         if (result.Workflows is not { Count: > 0 } || !string.IsNullOrEmpty(result.Content) || result.Widgets is { Count: > 0 })
             threadService.AppendMessageToThread(actionThreadId, result.Workflows is null ? result : result with { Workflows = null });
@@ -590,9 +597,12 @@ public sealed class ChatWidgetService(
     }
 
     private static JsonTypeInfo<IReadOnlyDictionary<string, object?>> GetActionInputContract() =>
-        JsonSerializer.IsReflectionEnabledByDefault
-            ? (JsonTypeInfo<IReadOnlyDictionary<string, object?>>)JsonSerializerOptions.Default.GetTypeInfo(typeof(IReadOnlyDictionary<string, object?>))
+        RuntimeFeature.IsDynamicCodeSupported && JsonSerializer.IsReflectionEnabledByDefault
+            ? GetReflectionInputContract()
             : Serialization.GetContract<IReadOnlyDictionary<string, object?>>();
+
+    private static JsonTypeInfo<IReadOnlyDictionary<string, object?>> GetReflectionInputContract() =>
+        (JsonTypeInfo<IReadOnlyDictionary<string, object?>>)JsonSerializerOptions.Default.GetTypeInfo(typeof(IReadOnlyDictionary<string, object?>));
 
     private static Task<ChatTurn> InvokeLegacyHandler(
         string action,
@@ -603,9 +613,6 @@ public sealed class ChatWidgetService(
         string threadId,
         IServiceProvider serviceProvider)
     {
-        if (!JsonSerializer.IsReflectionEnabledByDefault)
-            throw new InvalidOperationException($"Register action '{action}' with a typed action handler when reflection is disabled.");
-
         object? typedPayload;
         try
         {

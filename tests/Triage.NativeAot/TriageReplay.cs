@@ -10,7 +10,7 @@ namespace BbQ.ChatWidgets.Tests.Agents;
 
 internal static class TriageReplay
 {
-    internal static async Task<int> RunAsync()
+    internal static async Task<int> RunAsync(Action<string>? report = null)
     {
         using var replay = new Activity("offline replay").Start();
         Activity? trace = null;
@@ -44,6 +44,7 @@ internal static class TriageReplay
                 PriorQuestion: "Which help topic?", DesiredIntent: Intent.Help),
             new("classifier throws", "test", Intent.Data, null, null, null, Fault: "classifier", Execution: "not_started", Outcome: "exception"),
             new("classifier cancels", "test", Intent.Data, null, null, null, Fault: "classifier", Execution: "not_started", Outcome: "cancelled"),
+            new("pre-dispatch event fails", "test", Intent.Data, "data", "data", "matched", Fault: "pre_dispatch", Execution: "not_started", Outcome: "exception"),
             new("handler error", "test", Intent.Data, "data", "data", "matched", Execution: "returned_error", Outcome: "agent_error"),
             new("handler throws", "test", Intent.Data, "data", "data", "matched", Execution: "exception", Outcome: "exception"),
             new("handler cancels", "test", Intent.Data, "data", "data", "matched", Execution: "cancelled", Outcome: "cancelled"),
@@ -55,7 +56,8 @@ internal static class TriageReplay
             var registry = new Registry(row);
             var concrete = new Handler(row, "concrete");
             var classifier = new Classifier(row);
-            var router = new TriageAgent<Intent>(classifier, registry, _ => row.Requested, row.Named, row.Concrete ? concrete : null);
+            var router = new TriageAgent<Intent>(classifier, registry, _ => row.Requested, row.Named, row.Concrete ? concrete : null,
+                eventDispatcher: row.Fault == "pre_dispatch" ? new FailingDispatcher() : null);
             var request = new ChatRequest("offline", services);
             InterAgentCommunicationContext.SetUserMessage(request, row.Message);
             if (row.PriorQuestion is not null)
@@ -83,7 +85,9 @@ internal static class TriageReplay
             Tag("execution", row.Execution);
             Tag("outcome", row.Outcome);
             if (row.Outcome is "exception" or "cancelled")
-                Tag("stage", row.Fault == "classifier" ? "classification" : "execution");
+                Tag("stage", row.Fault == "classifier" ? "classification" : row.Fault ?? "execution");
+            if (row.Name == "unregistered")
+                report?.Invoke($"requested={trace!.GetTagItem("triage.requested_key")} effective={trace.GetTagItem("triage.effective_key")} reason={trace.GetTagItem("triage.reason")}");
             var calls = registry.Data.Calls + registry.Help.Calls + concrete.Calls;
             Check(calls == (row.Execution == "not_started" ? 0 : 1), row, "handler call count");
             if (row.Execution != "not_started")
@@ -98,6 +102,12 @@ internal static class TriageReplay
     {
         if (!condition)
             throw new InvalidOperationException($"{row.Name}: unexpected {field}");
+    }
+
+    sealed class FailingDispatcher : IAgentEventDispatcher
+    {
+        public Task DispatchAsync(AgentEvent agentEvent, CancellationToken ct) =>
+            agentEvent.EventType == AgentEventType.TriageCompleted ? Task.FromException(new InvalidOperationException()) : Task.CompletedTask;
     }
 
     enum Intent { Unknown, Data, Help }

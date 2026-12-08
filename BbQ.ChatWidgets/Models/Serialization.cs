@@ -77,8 +77,8 @@ public static class Serialization
         IJsonTypeInfoResolver resolver = WidgetJsonContext.Default;
         if (customResolver is not null)
             resolver = JsonTypeInfoResolver.Combine(customResolver, resolver);
-        if (JsonSerializer.IsReflectionEnabledByDefault)
-            resolver = JsonTypeInfoResolver.Combine(resolver, new DefaultJsonTypeInfoResolver());
+        if (System.Runtime.CompilerServices.RuntimeFeature.IsDynamicCodeSupported && JsonSerializer.IsReflectionEnabledByDefault)
+            resolver = AddReflectionResolver(resolver);
 
         var options = new JsonSerializerOptions
         {
@@ -89,6 +89,9 @@ public static class Serialization
         options.Converters.Add(new ChatWidgetConverter(registry));
         return options;
     }
+
+    private static IJsonTypeInfoResolver AddReflectionResolver(IJsonTypeInfoResolver resolver) =>
+        JsonTypeInfoResolver.Combine(resolver, new DefaultJsonTypeInfoResolver());
 
     private static JsonSerializerOptions CreateSharedOptions(IWidgetRegistry registry, IJsonTypeInfoResolver? customResolver)
     {

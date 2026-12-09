@@ -87,6 +87,15 @@
 <li>Publish the intended Native AOT host for its real runtime identifier with <code>dotnet publish -c Release -r &lt;RID&gt; -p:PublishAot=true</code> (replace <code>&lt;RID&gt;</code>, for example with <code>linux-x64</code>). Review any trim or AOT warnings from both the application and its dependencies.</li>
 <li>Run the published binary and repeat the chat and action checks with your chosen provider and endpoints. Test SSE and custom workflow presentation separately if you ship them.</li>
 </ol>
+<h3 id="offline-triage-smoke-test">Offline triage smoke test</h3>
+<p>From the repository root on Linux x64, publish and run the routing replay against
+the real triage agent with fake classifiers and handlers:</p>
+<pre><code class="lang-sh">dotnet publish tests/Triage.NativeAot -c Release -r linux-x64 -o /tmp/triage-native
+/tmp/triage-native/Triage.NativeAot
+</code></pre>
+<p>The executable checks .NET activity tags, handler selection, cancellation,
+structured clarification, strict explicit-action dispatch and typed payload binding. The xUnit suite runs the same fixtures. The labelled follow-up
+cases document the limits of latest-message-only routing; they measure no model accuracy.</p>
 
 </article>
           </div>

@@ -72,20 +72,66 @@
             <article class="content wrap" id="_content" data-uid="">
 <h1 id="triage-agent-system">Triage Agent System</h1>
 
-<p>The triage agent system provides intelligent request routing based on user intent classification. It enables multi-agent architectures where an AI classifier decides which specialized agent handles each user request.</p>
+<p>A triage agent routes a free-text message to a registered specialist. Use conventional routing when each message can be classified on its own. Choose structured routing when a follow-up needs conversation context or the user needs to clarify.</p>
 <h2 id="overview">Overview</h2>
-<pre><code>User Message
-    │
-[TriageAgent&lt;TCategory&gt;]
-    │
-[IClassifier&lt;TCategory&gt;] ──► Classify intent
-    │
-[IAgentRegistry] ──► Look up specialized agent by name
-    │
-[Specialized Agent] ──► Process request
-    │
-ChatTurn response (with optional widgets)
+<h3 id="classify-a-message-and-route-to-a-specialist">Classify a message and route to a specialist</h3>
+<p>The conventional constructor passes the latest message to <code>IClassifier&lt;UserIntent&gt;</code>. This example routes a data query to its specialist and uses the help agent as the fallback.</p>
+<pre><code class="lang-csharp">var triageAgent = new TriageAgent&lt;UserIntent&gt;(
+    classifier: serviceProvider.GetRequiredService&lt;IClassifier&lt;UserIntent&gt;&gt;(),
+    agentRegistry: serviceProvider.GetRequiredService&lt;IAgentRegistry&gt;(),
+    routingMapping: category =&gt; category switch
+    {
+        UserIntent.HelpRequest    =&gt; &quot;help-agent&quot;,
+        UserIntent.DataQuery      =&gt; &quot;data-query-agent&quot;,
+        UserIntent.ActionRequest  =&gt; &quot;action-agent&quot;,
+        UserIntent.Feedback       =&gt; &quot;feedback-agent&quot;,
+        _                         =&gt; null            // use fallback
+    },
+    fallbackAgentName: &quot;help-agent&quot;
+);
 </code></pre>
+<h3 id="route-or-clarify-a-follow-up">Route or clarify a follow-up</h3>
+<p>Opt in with <code>CreateStructured</code>. Supply the allowed category-to-agent mappings, a question to return on ambiguity, and a reader for the current caller’s authorized thread. The decision function receives the latest message and up to 512 UTF-16 code units of host-supplied context.</p>
+<pre><code class="lang-csharp">var router = TriageAgent&lt;Topic&gt;.CreateStructured(
+    decide: Decide,
+    registry: registry,
+    allowedRoutes: new Dictionary&lt;Topic, string&gt;
+    {
+        [Topic.Data] = &quot;data&quot;,
+        [Topic.Help] = &quot;help&quot;
+    },
+    clarificationQuestion: &quot;Which dataset or help topic do you mean?&quot;,
+    readContext: (thread, _) =&gt; Task.FromResult(history.GetValueOrDefault(thread ?? &quot;&quot;)));
+</code></pre>
+<p>Here <code>Decide</code> is the sample’s classifier, <code>registry</code> contains the two named specialists, and <code>history</code> is a server-owned dictionary of pending questions. For the same message, <strong>“second”</strong>, the sample makes three different decisions:</p>
+<table>
+<thead>
+<tr>
+<th>Pending question in the authorized thread</th>
+<th>Decision</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Which dataset?”</td>
+<td><code>Route(Topic.Data)</code></td>
+<td>The data specialist runs.</td>
+</tr>
+<tr>
+<td>“Which help topic?”</td>
+<td><code>Route(Topic.Help)</code></td>
+<td>The help specialist runs.</td>
+</tr>
+<tr>
+<td>No pending question</td>
+<td><code>Clarify()</code></td>
+<td>The user receives the configured question as one ordinary assistant turn. Zero handlers run.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Run the example without credentials</strong> from the repository root with <code>dotnet run --project tests/Triage.NativeAot -c Release</code>. The <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/fc16992ade67b8a86b5c67ba3d4103859df401c8/Sample/OfflineRouting/README.md">offline routing sample and expected output</a> also show an explicit topic change and how to enable <code>RejectUnknownWidgetActions</code> so an obsolete click returns before any model call.</p>
+<p>To see which specialist actually ran after a fallback, compare the requested and effective keys in the <a href="#server-side-routing-diagnostics">server-side routing diagnostics</a>. The <a href="NATIVE_AOT.html#offline-triage-smoke-test">Linux x64 Native AOT smoke test</a> exercises these sample paths with JSON reflection disabled.</p>
 <h2 id="core-components">Core Components</h2>
 <h3 id="iagent">IAgent</h3>
 <p>The fundamental unit of the agent pipeline. Every agent — including <code>TriageAgent</code> itself — implements this interface.</p>
@@ -123,20 +169,6 @@ The <code>IAgentRegistry</code> implementation reads directly from the DI contai
 </blockquote>
 <h3 id="triageagenttcategory">TriageAgent&lt;TCategory&gt;</h3>
 <p>Routes requests to specialized agents based on a classification result.</p>
-<pre><code class="lang-csharp">var triageAgent = new TriageAgent&lt;UserIntent&gt;(
-    classifier: serviceProvider.GetRequiredService&lt;IClassifier&lt;UserIntent&gt;&gt;(),
-    agentRegistry: serviceProvider.GetRequiredService&lt;IAgentRegistry&gt;(),
-    routingMapping: category =&gt; category switch
-    {
-        UserIntent.HelpRequest    =&gt; &quot;help-agent&quot;,
-        UserIntent.DataQuery      =&gt; &quot;data-query-agent&quot;,
-        UserIntent.ActionRequest  =&gt; &quot;action-agent&quot;,
-        UserIntent.Feedback       =&gt; &quot;feedback-agent&quot;,
-        _                         =&gt; null            // use fallback
-    },
-    fallbackAgentName: &quot;help-agent&quot;
-);
-</code></pre>
 <p>Constructor parameters:</p>
 <table>
 <thead>
@@ -510,6 +542,46 @@ Func&lt;UserIntent, string?&gt; routingMapping = intent =&gt; intent switch
 <li><a href="../examples/USE_CASES.html">Use Cases</a> — end-to-end triage bot walkthrough</li>
 <li><a href="../ARCHITECTURE.html">Architecture Overview</a> — where agents fit in the broader system</li>
 </ul>
+<h2 id="server-side-routing-diagnostics">Server-side routing diagnostics</h2>
+<p>Subscribe a .NET ActivityListener or OpenTelemetry tracer provider to the
+<code>BbQ.ChatWidgets.Triage</code> source. Each sampled <code>triage</code> activity covers one
+classifier-to-handler invocation. Tags are set as their values become known:</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>triage.requested_key</code>, <code>triage.effective_key</code></td>
+<td>Mapping result and the registered key actually resolved. A concrete fallback has no registered key.</td>
+</tr>
+<tr>
+<td><code>triage.reason</code></td>
+<td><code>matched</code>, <code>no_mapping</code>, or <code>unregistered_key</code>.</td>
+</tr>
+<tr>
+<td><code>triage.fallback</code></td>
+<td>On a route miss: <code>named</code>, <code>concrete</code>, <code>missing_named</code>, or <code>none</code>. A configured but missing named fallback ends resolution.</td>
+</tr>
+<tr>
+<td><code>triage.execution</code></td>
+<td><code>not_started</code>, <code>success</code>, <code>returned_error</code>, <code>exception</code>, or <code>cancelled</code> for the handler.</td>
+</tr>
+<tr>
+<td><code>triage.outcome</code></td>
+<td>Overall result: <code>success</code>, <code>agent_error</code>, <code>no_message</code>, <code>no_agent</code>, <code>exception</code>, or <code>cancelled</code>. Structured routing also reports <code>clarified</code>, <code>invalid_decision</code>, <code>provider_error</code>, and <code>configuration_error</code>, all with execution <code>not_started</code>.</td>
+</tr>
+<tr>
+<td><code>triage.stage</code></td>
+<td>Stage at exception or cancellation.</td>
+</tr>
+</tbody>
+</table>
+<p>The existing routed-agent metadata and completion event retain their original
+requested-key semantics. The activity adds no message text, payload, or exception detail.</p>
 
 </article>
           </div>

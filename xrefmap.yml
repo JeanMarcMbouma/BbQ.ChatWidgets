@@ -2981,6 +2981,663 @@ references:
   commentId: Overload:BbQ.ChatWidgets.Agents.MultiTurnAgentOrchestratorOptions.MaxTotalRounds
   fullName: BbQ.ChatWidgets.Agents.MultiTurnAgentOrchestratorOptions.MaxTotalRounds
   nameWithType: MultiTurnAgentOrchestratorOptions.MaxTotalRounds
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1
+  name: RouteDecision<TCategory>
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.html
+  commentId: T:BbQ.ChatWidgets.Agents.RouteDecision`1
+  name.vb: RouteDecision(Of TCategory)
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory)
+  nameWithType: RouteDecision<TCategory>
+  nameWithType.vb: RouteDecision(Of TCategory)
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.#ctor(BbQ.ChatWidgets.Agents.RouteDecision{`0})
+  name: RouteDecision(RouteDecision<TCategory>)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.html#BbQ_ChatWidgets_Agents_RouteDecision_1__ctor_BbQ_ChatWidgets_Agents_RouteDecision__0__
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.#ctor(BbQ.ChatWidgets.Agents.RouteDecision{`0})
+  name.vb: New(RouteDecision(Of TCategory))
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.RouteDecision(BbQ.ChatWidgets.Agents.RouteDecision<TCategory>)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).New(BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory))
+  nameWithType: RouteDecision<TCategory>.RouteDecision(RouteDecision<TCategory>)
+  nameWithType.vb: RouteDecision(Of TCategory).New(RouteDecision(Of TCategory))
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.#ctor*
+  name: RouteDecision
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.html#BbQ_ChatWidgets_Agents_RouteDecision_1__ctor_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.#ctor
+  name.vb: New
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.RouteDecision
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).New
+  nameWithType: RouteDecision<TCategory>.RouteDecision
+  nameWithType.vb: RouteDecision(Of TCategory).New
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify
+  name: RouteDecision<TCategory>.Clarify
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html
+  commentId: T:BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify
+  name.vb: RouteDecision(Of TCategory).Clarify
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify
+  nameWithType: RouteDecision<TCategory>.Clarify
+  nameWithType.vb: RouteDecision(Of TCategory).Clarify
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.#ctor
+  name: Clarify()
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Clarify__ctor
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.#ctor
+  name.vb: New()
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify.Clarify()
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify.New()
+  nameWithType: RouteDecision<TCategory>.Clarify.Clarify()
+  nameWithType.vb: RouteDecision(Of TCategory).Clarify.New()
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.#ctor*
+  name: Clarify
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Clarify__ctor_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.#ctor
+  name.vb: New
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify.Clarify
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify.New
+  nameWithType: RouteDecision<TCategory>.Clarify.Clarify
+  nameWithType.vb: RouteDecision(Of TCategory).Clarify.New
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.EqualityContract
+  name: EqualityContract
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Clarify_EqualityContract
+  commentId: P:BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.EqualityContract
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify.EqualityContract
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify.EqualityContract
+  nameWithType: RouteDecision<TCategory>.Clarify.EqualityContract
+  nameWithType.vb: RouteDecision(Of TCategory).Clarify.EqualityContract
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.EqualityContract*
+  name: EqualityContract
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Clarify_EqualityContract_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.EqualityContract
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify.EqualityContract
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify.EqualityContract
+  nameWithType: RouteDecision<TCategory>.Clarify.EqualityContract
+  nameWithType.vb: RouteDecision(Of TCategory).Clarify.EqualityContract
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.Equals(BbQ.ChatWidgets.Agents.RouteDecision{`0})
+  name: Equals(RouteDecision<TCategory>?)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Clarify_Equals_BbQ_ChatWidgets_Agents_RouteDecision__0__
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.Equals(BbQ.ChatWidgets.Agents.RouteDecision{`0})
+  name.vb: Equals(RouteDecision(Of TCategory))
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify.Equals(BbQ.ChatWidgets.Agents.RouteDecision<TCategory>?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify.Equals(BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory))
+  nameWithType: RouteDecision<TCategory>.Clarify.Equals(RouteDecision<TCategory>?)
+  nameWithType.vb: RouteDecision(Of TCategory).Clarify.Equals(RouteDecision(Of TCategory))
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.Equals(BbQ.ChatWidgets.Agents.RouteDecision{`0}.Clarify)
+  name: Equals(Clarify?)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Clarify_Equals_BbQ_ChatWidgets_Agents_RouteDecision__0__Clarify_
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.Equals(BbQ.ChatWidgets.Agents.RouteDecision{`0}.Clarify)
+  name.vb: Equals(Clarify)
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify.Equals(BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify.Equals(BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify)
+  nameWithType: RouteDecision<TCategory>.Clarify.Equals(RouteDecision<TCategory>.Clarify?)
+  nameWithType.vb: RouteDecision(Of TCategory).Clarify.Equals(RouteDecision(Of TCategory).Clarify)
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.Equals(System.Object)
+  name: Equals(object?)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Clarify_Equals_System_Object_
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.Equals(System.Object)
+  name.vb: Equals(Object)
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify.Equals(object?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify.Equals(Object)
+  nameWithType: RouteDecision<TCategory>.Clarify.Equals(object?)
+  nameWithType.vb: RouteDecision(Of TCategory).Clarify.Equals(Object)
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.Equals*
+  name: Equals
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Clarify_Equals_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.Equals
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify.Equals
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify.Equals
+  nameWithType: RouteDecision<TCategory>.Clarify.Equals
+  nameWithType.vb: RouteDecision(Of TCategory).Clarify.Equals
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.GetHashCode
+  name: GetHashCode()
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Clarify_GetHashCode
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.GetHashCode
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify.GetHashCode()
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify.GetHashCode()
+  nameWithType: RouteDecision<TCategory>.Clarify.GetHashCode()
+  nameWithType.vb: RouteDecision(Of TCategory).Clarify.GetHashCode()
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.GetHashCode*
+  name: GetHashCode
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Clarify_GetHashCode_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.GetHashCode
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify.GetHashCode
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify.GetHashCode
+  nameWithType: RouteDecision<TCategory>.Clarify.GetHashCode
+  nameWithType.vb: RouteDecision(Of TCategory).Clarify.GetHashCode
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.PrintMembers(System.Text.StringBuilder)
+  name: PrintMembers(StringBuilder)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Clarify_PrintMembers_System_Text_StringBuilder_
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.PrintMembers(System.Text.StringBuilder)
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify.PrintMembers(System.Text.StringBuilder)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify.PrintMembers(System.Text.StringBuilder)
+  nameWithType: RouteDecision<TCategory>.Clarify.PrintMembers(StringBuilder)
+  nameWithType.vb: RouteDecision(Of TCategory).Clarify.PrintMembers(StringBuilder)
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.PrintMembers*
+  name: PrintMembers
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Clarify_PrintMembers_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.PrintMembers
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify.PrintMembers
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify.PrintMembers
+  nameWithType: RouteDecision<TCategory>.Clarify.PrintMembers
+  nameWithType.vb: RouteDecision(Of TCategory).Clarify.PrintMembers
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.ToString
+  name: ToString()
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Clarify_ToString
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.ToString
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify.ToString()
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify.ToString()
+  nameWithType: RouteDecision<TCategory>.Clarify.ToString()
+  nameWithType.vb: RouteDecision(Of TCategory).Clarify.ToString()
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.ToString*
+  name: ToString
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Clarify_ToString_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.ToString
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify.ToString
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify.ToString
+  nameWithType: RouteDecision<TCategory>.Clarify.ToString
+  nameWithType.vb: RouteDecision(Of TCategory).Clarify.ToString
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.op_Equality(BbQ.ChatWidgets.Agents.RouteDecision{`0}.Clarify,BbQ.ChatWidgets.Agents.RouteDecision{`0}.Clarify)
+  name: operator ==(Clarify?, Clarify?)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Clarify_op_Equality_BbQ_ChatWidgets_Agents_RouteDecision__0__Clarify_BbQ_ChatWidgets_Agents_RouteDecision__0__Clarify_
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.op_Equality(BbQ.ChatWidgets.Agents.RouteDecision{`0}.Clarify,BbQ.ChatWidgets.Agents.RouteDecision{`0}.Clarify)
+  name.vb: =(Clarify, Clarify)
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify.operator ==(BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify?, BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify.=(BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify, BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify)
+  nameWithType: RouteDecision<TCategory>.Clarify.operator ==(RouteDecision<TCategory>.Clarify?, RouteDecision<TCategory>.Clarify?)
+  nameWithType.vb: RouteDecision(Of TCategory).Clarify.=(RouteDecision(Of TCategory).Clarify, RouteDecision(Of TCategory).Clarify)
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.op_Equality*
+  name: operator ==
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Clarify_op_Equality_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.op_Equality
+  name.vb: =
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify.operator ==
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify.=
+  nameWithType: RouteDecision<TCategory>.Clarify.operator ==
+  nameWithType.vb: RouteDecision(Of TCategory).Clarify.=
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.op_Inequality(BbQ.ChatWidgets.Agents.RouteDecision{`0}.Clarify,BbQ.ChatWidgets.Agents.RouteDecision{`0}.Clarify)
+  name: operator !=(Clarify?, Clarify?)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Clarify_op_Inequality_BbQ_ChatWidgets_Agents_RouteDecision__0__Clarify_BbQ_ChatWidgets_Agents_RouteDecision__0__Clarify_
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.op_Inequality(BbQ.ChatWidgets.Agents.RouteDecision{`0}.Clarify,BbQ.ChatWidgets.Agents.RouteDecision{`0}.Clarify)
+  name.vb: <>(Clarify, Clarify)
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify.operator !=(BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify?, BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify.<>(BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify, BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify)
+  nameWithType: RouteDecision<TCategory>.Clarify.operator !=(RouteDecision<TCategory>.Clarify?, RouteDecision<TCategory>.Clarify?)
+  nameWithType.vb: RouteDecision(Of TCategory).Clarify.<>(RouteDecision(Of TCategory).Clarify, RouteDecision(Of TCategory).Clarify)
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.op_Inequality*
+  name: operator !=
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Clarify_op_Inequality_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.Clarify.op_Inequality
+  name.vb: <>
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify.operator !=
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Clarify.<>
+  nameWithType: RouteDecision<TCategory>.Clarify.operator !=
+  nameWithType.vb: RouteDecision(Of TCategory).Clarify.<>
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.EqualityContract
+  name: EqualityContract
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.html#BbQ_ChatWidgets_Agents_RouteDecision_1_EqualityContract
+  commentId: P:BbQ.ChatWidgets.Agents.RouteDecision`1.EqualityContract
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.EqualityContract
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).EqualityContract
+  nameWithType: RouteDecision<TCategory>.EqualityContract
+  nameWithType.vb: RouteDecision(Of TCategory).EqualityContract
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.EqualityContract*
+  name: EqualityContract
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.html#BbQ_ChatWidgets_Agents_RouteDecision_1_EqualityContract_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.EqualityContract
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.EqualityContract
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).EqualityContract
+  nameWithType: RouteDecision<TCategory>.EqualityContract
+  nameWithType.vb: RouteDecision(Of TCategory).EqualityContract
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Equals(BbQ.ChatWidgets.Agents.RouteDecision{`0})
+  name: Equals(RouteDecision<TCategory>?)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Equals_BbQ_ChatWidgets_Agents_RouteDecision__0__
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Equals(BbQ.ChatWidgets.Agents.RouteDecision{`0})
+  name.vb: Equals(RouteDecision(Of TCategory))
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Equals(BbQ.ChatWidgets.Agents.RouteDecision<TCategory>?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Equals(BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory))
+  nameWithType: RouteDecision<TCategory>.Equals(RouteDecision<TCategory>?)
+  nameWithType.vb: RouteDecision(Of TCategory).Equals(RouteDecision(Of TCategory))
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Equals(System.Object)
+  name: Equals(object?)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Equals_System_Object_
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Equals(System.Object)
+  name.vb: Equals(Object)
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Equals(object?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Equals(Object)
+  nameWithType: RouteDecision<TCategory>.Equals(object?)
+  nameWithType.vb: RouteDecision(Of TCategory).Equals(Object)
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Equals*
+  name: Equals
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Equals_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.Equals
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Equals
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Equals
+  nameWithType: RouteDecision<TCategory>.Equals
+  nameWithType.vb: RouteDecision(Of TCategory).Equals
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.GetHashCode
+  name: GetHashCode()
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.html#BbQ_ChatWidgets_Agents_RouteDecision_1_GetHashCode
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.GetHashCode
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.GetHashCode()
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).GetHashCode()
+  nameWithType: RouteDecision<TCategory>.GetHashCode()
+  nameWithType.vb: RouteDecision(Of TCategory).GetHashCode()
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.GetHashCode*
+  name: GetHashCode
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.html#BbQ_ChatWidgets_Agents_RouteDecision_1_GetHashCode_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.GetHashCode
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.GetHashCode
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).GetHashCode
+  nameWithType: RouteDecision<TCategory>.GetHashCode
+  nameWithType.vb: RouteDecision(Of TCategory).GetHashCode
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.PrintMembers(System.Text.StringBuilder)
+  name: PrintMembers(StringBuilder)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.html#BbQ_ChatWidgets_Agents_RouteDecision_1_PrintMembers_System_Text_StringBuilder_
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.PrintMembers(System.Text.StringBuilder)
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.PrintMembers(System.Text.StringBuilder)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).PrintMembers(System.Text.StringBuilder)
+  nameWithType: RouteDecision<TCategory>.PrintMembers(StringBuilder)
+  nameWithType.vb: RouteDecision(Of TCategory).PrintMembers(StringBuilder)
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.PrintMembers*
+  name: PrintMembers
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.html#BbQ_ChatWidgets_Agents_RouteDecision_1_PrintMembers_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.PrintMembers
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.PrintMembers
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).PrintMembers
+  nameWithType: RouteDecision<TCategory>.PrintMembers
+  nameWithType.vb: RouteDecision(Of TCategory).PrintMembers
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route
+  name: RouteDecision<TCategory>.Route
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html
+  commentId: T:BbQ.ChatWidgets.Agents.RouteDecision`1.Route
+  name.vb: RouteDecision(Of TCategory).Route
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route
+  nameWithType: RouteDecision<TCategory>.Route
+  nameWithType.vb: RouteDecision(Of TCategory).Route
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.#ctor(`0)
+  name: Route(TCategory)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route__ctor__0_
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.#ctor(`0)
+  name.vb: New(TCategory)
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.Route(TCategory)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.New(TCategory)
+  nameWithType: RouteDecision<TCategory>.Route.Route(TCategory)
+  nameWithType.vb: RouteDecision(Of TCategory).Route.New(TCategory)
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.#ctor*
+  name: Route
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route__ctor_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.#ctor
+  name.vb: New
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.Route
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.New
+  nameWithType: RouteDecision<TCategory>.Route.Route
+  nameWithType.vb: RouteDecision(Of TCategory).Route.New
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.Category
+  name: Category
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_Category
+  commentId: P:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.Category
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.Category
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.Category
+  nameWithType: RouteDecision<TCategory>.Route.Category
+  nameWithType.vb: RouteDecision(Of TCategory).Route.Category
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.Category*
+  name: Category
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_Category_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.Category
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.Category
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.Category
+  nameWithType: RouteDecision<TCategory>.Route.Category
+  nameWithType.vb: RouteDecision(Of TCategory).Route.Category
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.Deconstruct(`0@)
+  name: Deconstruct(out TCategory)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_Deconstruct__0__
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.Deconstruct(`0@)
+  name.vb: Deconstruct(TCategory)
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.Deconstruct(out TCategory)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.Deconstruct(TCategory)
+  nameWithType: RouteDecision<TCategory>.Route.Deconstruct(out TCategory)
+  nameWithType.vb: RouteDecision(Of TCategory).Route.Deconstruct(TCategory)
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.Deconstruct*
+  name: Deconstruct
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_Deconstruct_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.Deconstruct
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.Deconstruct
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.Deconstruct
+  nameWithType: RouteDecision<TCategory>.Route.Deconstruct
+  nameWithType.vb: RouteDecision(Of TCategory).Route.Deconstruct
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.EqualityContract
+  name: EqualityContract
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_EqualityContract
+  commentId: P:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.EqualityContract
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.EqualityContract
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.EqualityContract
+  nameWithType: RouteDecision<TCategory>.Route.EqualityContract
+  nameWithType.vb: RouteDecision(Of TCategory).Route.EqualityContract
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.EqualityContract*
+  name: EqualityContract
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_EqualityContract_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.EqualityContract
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.EqualityContract
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.EqualityContract
+  nameWithType: RouteDecision<TCategory>.Route.EqualityContract
+  nameWithType.vb: RouteDecision(Of TCategory).Route.EqualityContract
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.Equals(BbQ.ChatWidgets.Agents.RouteDecision{`0})
+  name: Equals(RouteDecision<TCategory>?)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_Equals_BbQ_ChatWidgets_Agents_RouteDecision__0__
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.Equals(BbQ.ChatWidgets.Agents.RouteDecision{`0})
+  name.vb: Equals(RouteDecision(Of TCategory))
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.Equals(BbQ.ChatWidgets.Agents.RouteDecision<TCategory>?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.Equals(BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory))
+  nameWithType: RouteDecision<TCategory>.Route.Equals(RouteDecision<TCategory>?)
+  nameWithType.vb: RouteDecision(Of TCategory).Route.Equals(RouteDecision(Of TCategory))
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.Equals(BbQ.ChatWidgets.Agents.RouteDecision{`0}.Route)
+  name: Equals(Route?)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_Equals_BbQ_ChatWidgets_Agents_RouteDecision__0__Route_
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.Equals(BbQ.ChatWidgets.Agents.RouteDecision{`0}.Route)
+  name.vb: Equals(Route)
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.Equals(BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.Equals(BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route)
+  nameWithType: RouteDecision<TCategory>.Route.Equals(RouteDecision<TCategory>.Route?)
+  nameWithType.vb: RouteDecision(Of TCategory).Route.Equals(RouteDecision(Of TCategory).Route)
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.Equals(System.Object)
+  name: Equals(object?)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_Equals_System_Object_
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.Equals(System.Object)
+  name.vb: Equals(Object)
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.Equals(object?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.Equals(Object)
+  nameWithType: RouteDecision<TCategory>.Route.Equals(object?)
+  nameWithType.vb: RouteDecision(Of TCategory).Route.Equals(Object)
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.Equals*
+  name: Equals
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_Equals_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.Equals
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.Equals
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.Equals
+  nameWithType: RouteDecision<TCategory>.Route.Equals
+  nameWithType.vb: RouteDecision(Of TCategory).Route.Equals
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.GetHashCode
+  name: GetHashCode()
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_GetHashCode
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.GetHashCode
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.GetHashCode()
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.GetHashCode()
+  nameWithType: RouteDecision<TCategory>.Route.GetHashCode()
+  nameWithType.vb: RouteDecision(Of TCategory).Route.GetHashCode()
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.GetHashCode*
+  name: GetHashCode
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_GetHashCode_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.GetHashCode
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.GetHashCode
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.GetHashCode
+  nameWithType: RouteDecision<TCategory>.Route.GetHashCode
+  nameWithType.vb: RouteDecision(Of TCategory).Route.GetHashCode
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.PrintMembers(System.Text.StringBuilder)
+  name: PrintMembers(StringBuilder)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_PrintMembers_System_Text_StringBuilder_
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.PrintMembers(System.Text.StringBuilder)
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.PrintMembers(System.Text.StringBuilder)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.PrintMembers(System.Text.StringBuilder)
+  nameWithType: RouteDecision<TCategory>.Route.PrintMembers(StringBuilder)
+  nameWithType.vb: RouteDecision(Of TCategory).Route.PrintMembers(StringBuilder)
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.PrintMembers*
+  name: PrintMembers
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_PrintMembers_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.PrintMembers
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.PrintMembers
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.PrintMembers
+  nameWithType: RouteDecision<TCategory>.Route.PrintMembers
+  nameWithType.vb: RouteDecision(Of TCategory).Route.PrintMembers
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.ToString
+  name: ToString()
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_ToString
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.ToString
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.ToString()
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.ToString()
+  nameWithType: RouteDecision<TCategory>.Route.ToString()
+  nameWithType.vb: RouteDecision(Of TCategory).Route.ToString()
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.ToString*
+  name: ToString
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_ToString_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.ToString
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.ToString
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.ToString
+  nameWithType: RouteDecision<TCategory>.Route.ToString
+  nameWithType.vb: RouteDecision(Of TCategory).Route.ToString
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.op_Equality(BbQ.ChatWidgets.Agents.RouteDecision{`0}.Route,BbQ.ChatWidgets.Agents.RouteDecision{`0}.Route)
+  name: operator ==(Route?, Route?)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_op_Equality_BbQ_ChatWidgets_Agents_RouteDecision__0__Route_BbQ_ChatWidgets_Agents_RouteDecision__0__Route_
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.op_Equality(BbQ.ChatWidgets.Agents.RouteDecision{`0}.Route,BbQ.ChatWidgets.Agents.RouteDecision{`0}.Route)
+  name.vb: =(Route, Route)
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.operator ==(BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route?, BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.=(BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route, BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route)
+  nameWithType: RouteDecision<TCategory>.Route.operator ==(RouteDecision<TCategory>.Route?, RouteDecision<TCategory>.Route?)
+  nameWithType.vb: RouteDecision(Of TCategory).Route.=(RouteDecision(Of TCategory).Route, RouteDecision(Of TCategory).Route)
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.op_Equality*
+  name: operator ==
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_op_Equality_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.op_Equality
+  name.vb: =
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.operator ==
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.=
+  nameWithType: RouteDecision<TCategory>.Route.operator ==
+  nameWithType.vb: RouteDecision(Of TCategory).Route.=
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.op_Inequality(BbQ.ChatWidgets.Agents.RouteDecision{`0}.Route,BbQ.ChatWidgets.Agents.RouteDecision{`0}.Route)
+  name: operator !=(Route?, Route?)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_op_Inequality_BbQ_ChatWidgets_Agents_RouteDecision__0__Route_BbQ_ChatWidgets_Agents_RouteDecision__0__Route_
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.op_Inequality(BbQ.ChatWidgets.Agents.RouteDecision{`0}.Route,BbQ.ChatWidgets.Agents.RouteDecision{`0}.Route)
+  name.vb: <>(Route, Route)
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.operator !=(BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route?, BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.<>(BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route, BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route)
+  nameWithType: RouteDecision<TCategory>.Route.operator !=(RouteDecision<TCategory>.Route?, RouteDecision<TCategory>.Route?)
+  nameWithType.vb: RouteDecision(Of TCategory).Route.<>(RouteDecision(Of TCategory).Route, RouteDecision(Of TCategory).Route)
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.Route.op_Inequality*
+  name: operator !=
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html#BbQ_ChatWidgets_Agents_RouteDecision_1_Route_op_Inequality_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.Route.op_Inequality
+  name.vb: <>
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route.operator !=
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).Route.<>
+  nameWithType: RouteDecision<TCategory>.Route.operator !=
+  nameWithType.vb: RouteDecision(Of TCategory).Route.<>
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.ToString
+  name: ToString()
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.html#BbQ_ChatWidgets_Agents_RouteDecision_1_ToString
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.ToString
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.ToString()
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).ToString()
+  nameWithType: RouteDecision<TCategory>.ToString()
+  nameWithType.vb: RouteDecision(Of TCategory).ToString()
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.ToString*
+  name: ToString
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.html#BbQ_ChatWidgets_Agents_RouteDecision_1_ToString_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.ToString
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.ToString
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).ToString
+  nameWithType: RouteDecision<TCategory>.ToString
+  nameWithType.vb: RouteDecision(Of TCategory).ToString
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.op_Equality(BbQ.ChatWidgets.Agents.RouteDecision{`0},BbQ.ChatWidgets.Agents.RouteDecision{`0})
+  name: operator ==(RouteDecision<TCategory>?, RouteDecision<TCategory>?)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.html#BbQ_ChatWidgets_Agents_RouteDecision_1_op_Equality_BbQ_ChatWidgets_Agents_RouteDecision__0__BbQ_ChatWidgets_Agents_RouteDecision__0__
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.op_Equality(BbQ.ChatWidgets.Agents.RouteDecision{`0},BbQ.ChatWidgets.Agents.RouteDecision{`0})
+  name.vb: =(RouteDecision(Of TCategory), RouteDecision(Of TCategory))
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.operator ==(BbQ.ChatWidgets.Agents.RouteDecision<TCategory>?, BbQ.ChatWidgets.Agents.RouteDecision<TCategory>?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).=(BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory), BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory))
+  nameWithType: RouteDecision<TCategory>.operator ==(RouteDecision<TCategory>?, RouteDecision<TCategory>?)
+  nameWithType.vb: RouteDecision(Of TCategory).=(RouteDecision(Of TCategory), RouteDecision(Of TCategory))
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.op_Equality*
+  name: operator ==
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.html#BbQ_ChatWidgets_Agents_RouteDecision_1_op_Equality_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.op_Equality
+  name.vb: =
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.operator ==
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).=
+  nameWithType: RouteDecision<TCategory>.operator ==
+  nameWithType.vb: RouteDecision(Of TCategory).=
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.op_Inequality(BbQ.ChatWidgets.Agents.RouteDecision{`0},BbQ.ChatWidgets.Agents.RouteDecision{`0})
+  name: operator !=(RouteDecision<TCategory>?, RouteDecision<TCategory>?)
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.html#BbQ_ChatWidgets_Agents_RouteDecision_1_op_Inequality_BbQ_ChatWidgets_Agents_RouteDecision__0__BbQ_ChatWidgets_Agents_RouteDecision__0__
+  commentId: M:BbQ.ChatWidgets.Agents.RouteDecision`1.op_Inequality(BbQ.ChatWidgets.Agents.RouteDecision{`0},BbQ.ChatWidgets.Agents.RouteDecision{`0})
+  name.vb: <>(RouteDecision(Of TCategory), RouteDecision(Of TCategory))
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.operator !=(BbQ.ChatWidgets.Agents.RouteDecision<TCategory>?, BbQ.ChatWidgets.Agents.RouteDecision<TCategory>?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).<>(BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory), BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory))
+  nameWithType: RouteDecision<TCategory>.operator !=(RouteDecision<TCategory>?, RouteDecision<TCategory>?)
+  nameWithType.vb: RouteDecision(Of TCategory).<>(RouteDecision(Of TCategory), RouteDecision(Of TCategory))
+- uid: BbQ.ChatWidgets.Agents.RouteDecision`1.op_Inequality*
+  name: operator !=
+  href: api/BbQ.ChatWidgets.Agents.RouteDecision-1.html#BbQ_ChatWidgets_Agents_RouteDecision_1_op_Inequality_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RouteDecision`1.op_Inequality
+  name.vb: <>
+  fullName: BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.operator !=
+  fullName.vb: BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory).<>
+  nameWithType: RouteDecision<TCategory>.operator !=
+  nameWithType.vb: RouteDecision(Of TCategory).<>
+- uid: BbQ.ChatWidgets.Agents.RoutingInput
+  name: RoutingInput
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html
+  commentId: T:BbQ.ChatWidgets.Agents.RoutingInput
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput
+  nameWithType: RoutingInput
+- uid: BbQ.ChatWidgets.Agents.RoutingInput.#ctor(System.String,System.String)
+  name: RoutingInput(string, string?)
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html#BbQ_ChatWidgets_Agents_RoutingInput__ctor_System_String_System_String_
+  commentId: M:BbQ.ChatWidgets.Agents.RoutingInput.#ctor(System.String,System.String)
+  name.vb: New(String, String)
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput.RoutingInput(string, string?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RoutingInput.New(String, String)
+  nameWithType: RoutingInput.RoutingInput(string, string?)
+  nameWithType.vb: RoutingInput.New(String, String)
+- uid: BbQ.ChatWidgets.Agents.RoutingInput.#ctor*
+  name: RoutingInput
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html#BbQ_ChatWidgets_Agents_RoutingInput__ctor_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RoutingInput.#ctor
+  name.vb: New
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput.RoutingInput
+  fullName.vb: BbQ.ChatWidgets.Agents.RoutingInput.New
+  nameWithType: RoutingInput.RoutingInput
+  nameWithType.vb: RoutingInput.New
+- uid: BbQ.ChatWidgets.Agents.RoutingInput.Context
+  name: Context
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html#BbQ_ChatWidgets_Agents_RoutingInput_Context
+  commentId: P:BbQ.ChatWidgets.Agents.RoutingInput.Context
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput.Context
+  nameWithType: RoutingInput.Context
+- uid: BbQ.ChatWidgets.Agents.RoutingInput.Context*
+  name: Context
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html#BbQ_ChatWidgets_Agents_RoutingInput_Context_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RoutingInput.Context
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput.Context
+  nameWithType: RoutingInput.Context
+- uid: BbQ.ChatWidgets.Agents.RoutingInput.Deconstruct(System.String@,System.String@)
+  name: Deconstruct(out string, out string?)
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html#BbQ_ChatWidgets_Agents_RoutingInput_Deconstruct_System_String__System_String__
+  commentId: M:BbQ.ChatWidgets.Agents.RoutingInput.Deconstruct(System.String@,System.String@)
+  name.vb: Deconstruct(String, String)
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput.Deconstruct(out string, out string?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RoutingInput.Deconstruct(String, String)
+  nameWithType: RoutingInput.Deconstruct(out string, out string?)
+  nameWithType.vb: RoutingInput.Deconstruct(String, String)
+- uid: BbQ.ChatWidgets.Agents.RoutingInput.Deconstruct*
+  name: Deconstruct
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html#BbQ_ChatWidgets_Agents_RoutingInput_Deconstruct_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RoutingInput.Deconstruct
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput.Deconstruct
+  nameWithType: RoutingInput.Deconstruct
+- uid: BbQ.ChatWidgets.Agents.RoutingInput.Equals(BbQ.ChatWidgets.Agents.RoutingInput)
+  name: Equals(RoutingInput?)
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html#BbQ_ChatWidgets_Agents_RoutingInput_Equals_BbQ_ChatWidgets_Agents_RoutingInput_
+  commentId: M:BbQ.ChatWidgets.Agents.RoutingInput.Equals(BbQ.ChatWidgets.Agents.RoutingInput)
+  name.vb: Equals(RoutingInput)
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput.Equals(BbQ.ChatWidgets.Agents.RoutingInput?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RoutingInput.Equals(BbQ.ChatWidgets.Agents.RoutingInput)
+  nameWithType: RoutingInput.Equals(RoutingInput?)
+  nameWithType.vb: RoutingInput.Equals(RoutingInput)
+- uid: BbQ.ChatWidgets.Agents.RoutingInput.Equals(System.Object)
+  name: Equals(object?)
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html#BbQ_ChatWidgets_Agents_RoutingInput_Equals_System_Object_
+  commentId: M:BbQ.ChatWidgets.Agents.RoutingInput.Equals(System.Object)
+  name.vb: Equals(Object)
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput.Equals(object?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RoutingInput.Equals(Object)
+  nameWithType: RoutingInput.Equals(object?)
+  nameWithType.vb: RoutingInput.Equals(Object)
+- uid: BbQ.ChatWidgets.Agents.RoutingInput.Equals*
+  name: Equals
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html#BbQ_ChatWidgets_Agents_RoutingInput_Equals_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RoutingInput.Equals
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput.Equals
+  nameWithType: RoutingInput.Equals
+- uid: BbQ.ChatWidgets.Agents.RoutingInput.GetHashCode
+  name: GetHashCode()
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html#BbQ_ChatWidgets_Agents_RoutingInput_GetHashCode
+  commentId: M:BbQ.ChatWidgets.Agents.RoutingInput.GetHashCode
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput.GetHashCode()
+  nameWithType: RoutingInput.GetHashCode()
+- uid: BbQ.ChatWidgets.Agents.RoutingInput.GetHashCode*
+  name: GetHashCode
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html#BbQ_ChatWidgets_Agents_RoutingInput_GetHashCode_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RoutingInput.GetHashCode
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput.GetHashCode
+  nameWithType: RoutingInput.GetHashCode
+- uid: BbQ.ChatWidgets.Agents.RoutingInput.Message
+  name: Message
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html#BbQ_ChatWidgets_Agents_RoutingInput_Message
+  commentId: P:BbQ.ChatWidgets.Agents.RoutingInput.Message
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput.Message
+  nameWithType: RoutingInput.Message
+- uid: BbQ.ChatWidgets.Agents.RoutingInput.Message*
+  name: Message
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html#BbQ_ChatWidgets_Agents_RoutingInput_Message_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RoutingInput.Message
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput.Message
+  nameWithType: RoutingInput.Message
+- uid: BbQ.ChatWidgets.Agents.RoutingInput.ToString
+  name: ToString()
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html#BbQ_ChatWidgets_Agents_RoutingInput_ToString
+  commentId: M:BbQ.ChatWidgets.Agents.RoutingInput.ToString
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput.ToString()
+  nameWithType: RoutingInput.ToString()
+- uid: BbQ.ChatWidgets.Agents.RoutingInput.ToString*
+  name: ToString
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html#BbQ_ChatWidgets_Agents_RoutingInput_ToString_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RoutingInput.ToString
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput.ToString
+  nameWithType: RoutingInput.ToString
+- uid: BbQ.ChatWidgets.Agents.RoutingInput.op_Equality(BbQ.ChatWidgets.Agents.RoutingInput,BbQ.ChatWidgets.Agents.RoutingInput)
+  name: operator ==(RoutingInput?, RoutingInput?)
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html#BbQ_ChatWidgets_Agents_RoutingInput_op_Equality_BbQ_ChatWidgets_Agents_RoutingInput_BbQ_ChatWidgets_Agents_RoutingInput_
+  commentId: M:BbQ.ChatWidgets.Agents.RoutingInput.op_Equality(BbQ.ChatWidgets.Agents.RoutingInput,BbQ.ChatWidgets.Agents.RoutingInput)
+  name.vb: =(RoutingInput, RoutingInput)
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput.operator ==(BbQ.ChatWidgets.Agents.RoutingInput?, BbQ.ChatWidgets.Agents.RoutingInput?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RoutingInput.=(BbQ.ChatWidgets.Agents.RoutingInput, BbQ.ChatWidgets.Agents.RoutingInput)
+  nameWithType: RoutingInput.operator ==(RoutingInput?, RoutingInput?)
+  nameWithType.vb: RoutingInput.=(RoutingInput, RoutingInput)
+- uid: BbQ.ChatWidgets.Agents.RoutingInput.op_Equality*
+  name: operator ==
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html#BbQ_ChatWidgets_Agents_RoutingInput_op_Equality_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RoutingInput.op_Equality
+  name.vb: =
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput.operator ==
+  fullName.vb: BbQ.ChatWidgets.Agents.RoutingInput.=
+  nameWithType: RoutingInput.operator ==
+  nameWithType.vb: RoutingInput.=
+- uid: BbQ.ChatWidgets.Agents.RoutingInput.op_Inequality(BbQ.ChatWidgets.Agents.RoutingInput,BbQ.ChatWidgets.Agents.RoutingInput)
+  name: operator !=(RoutingInput?, RoutingInput?)
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html#BbQ_ChatWidgets_Agents_RoutingInput_op_Inequality_BbQ_ChatWidgets_Agents_RoutingInput_BbQ_ChatWidgets_Agents_RoutingInput_
+  commentId: M:BbQ.ChatWidgets.Agents.RoutingInput.op_Inequality(BbQ.ChatWidgets.Agents.RoutingInput,BbQ.ChatWidgets.Agents.RoutingInput)
+  name.vb: <>(RoutingInput, RoutingInput)
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput.operator !=(BbQ.ChatWidgets.Agents.RoutingInput?, BbQ.ChatWidgets.Agents.RoutingInput?)
+  fullName.vb: BbQ.ChatWidgets.Agents.RoutingInput.<>(BbQ.ChatWidgets.Agents.RoutingInput, BbQ.ChatWidgets.Agents.RoutingInput)
+  nameWithType: RoutingInput.operator !=(RoutingInput?, RoutingInput?)
+  nameWithType.vb: RoutingInput.<>(RoutingInput, RoutingInput)
+- uid: BbQ.ChatWidgets.Agents.RoutingInput.op_Inequality*
+  name: operator !=
+  href: api/BbQ.ChatWidgets.Agents.RoutingInput.html#BbQ_ChatWidgets_Agents_RoutingInput_op_Inequality_
+  commentId: Overload:BbQ.ChatWidgets.Agents.RoutingInput.op_Inequality
+  name.vb: <>
+  fullName: BbQ.ChatWidgets.Agents.RoutingInput.operator !=
+  fullName.vb: BbQ.ChatWidgets.Agents.RoutingInput.<>
+  nameWithType: RoutingInput.operator !=
+  nameWithType.vb: RoutingInput.<>
 - uid: BbQ.ChatWidgets.Agents.TriageAgent`1
   name: TriageAgent<TCategory>
   href: api/BbQ.ChatWidgets.Agents.TriageAgent-1.html
@@ -3008,6 +3665,23 @@ references:
   fullName.vb: BbQ.ChatWidgets.Agents.TriageAgent(Of TCategory).New
   nameWithType: TriageAgent<TCategory>.TriageAgent
   nameWithType.vb: TriageAgent(Of TCategory).New
+- uid: BbQ.ChatWidgets.Agents.TriageAgent`1.CreateStructured(System.Func{BbQ.ChatWidgets.Agents.RoutingInput,System.Threading.CancellationToken,System.Threading.Tasks.Task{BbQ.ChatWidgets.Agents.RouteDecision{`0}}},BbQ.ChatWidgets.Agents.Abstractions.IAgentRegistry,System.Collections.Generic.IReadOnlyDictionary{`0,System.String},System.String,System.Func{System.String,System.Threading.CancellationToken,System.Threading.Tasks.Task{System.String}},BbQ.ChatWidgets.Abstractions.IThreadService,BbQ.ChatWidgets.Agents.Abstractions.IAgentEventDispatcher)
+  name: CreateStructured(Func<RoutingInput, CancellationToken, Task<RouteDecision<TCategory>>>, IAgentRegistry, IReadOnlyDictionary<TCategory, string>, string, Func<string?, CancellationToken, Task<string?>>?, IThreadService?, IAgentEventDispatcher?)
+  href: api/BbQ.ChatWidgets.Agents.TriageAgent-1.html#BbQ_ChatWidgets_Agents_TriageAgent_1_CreateStructured_System_Func_BbQ_ChatWidgets_Agents_RoutingInput_System_Threading_CancellationToken_System_Threading_Tasks_Task_BbQ_ChatWidgets_Agents_RouteDecision__0____BbQ_ChatWidgets_Agents_Abstractions_IAgentRegistry_System_Collections_Generic_IReadOnlyDictionary__0_System_String__System_String_System_Func_System_String_System_Threading_CancellationToken_System_Threading_Tasks_Task_System_String___BbQ_ChatWidgets_Abstractions_IThreadService_BbQ_ChatWidgets_Agents_Abstractions_IAgentEventDispatcher_
+  commentId: M:BbQ.ChatWidgets.Agents.TriageAgent`1.CreateStructured(System.Func{BbQ.ChatWidgets.Agents.RoutingInput,System.Threading.CancellationToken,System.Threading.Tasks.Task{BbQ.ChatWidgets.Agents.RouteDecision{`0}}},BbQ.ChatWidgets.Agents.Abstractions.IAgentRegistry,System.Collections.Generic.IReadOnlyDictionary{`0,System.String},System.String,System.Func{System.String,System.Threading.CancellationToken,System.Threading.Tasks.Task{System.String}},BbQ.ChatWidgets.Abstractions.IThreadService,BbQ.ChatWidgets.Agents.Abstractions.IAgentEventDispatcher)
+  name.vb: CreateStructured(Func(Of RoutingInput, CancellationToken, Task(Of RouteDecision(Of TCategory))), IAgentRegistry, IReadOnlyDictionary(Of TCategory, String), String, Func(Of String, CancellationToken, Task(Of String)), IThreadService, IAgentEventDispatcher)
+  fullName: BbQ.ChatWidgets.Agents.TriageAgent<TCategory>.CreateStructured(System.Func<BbQ.ChatWidgets.Agents.RoutingInput, System.Threading.CancellationToken, System.Threading.Tasks.Task<BbQ.ChatWidgets.Agents.RouteDecision<TCategory>>>, BbQ.ChatWidgets.Agents.Abstractions.IAgentRegistry, System.Collections.Generic.IReadOnlyDictionary<TCategory, string>, string, System.Func<string?, System.Threading.CancellationToken, System.Threading.Tasks.Task<string?>>?, BbQ.ChatWidgets.Abstractions.IThreadService?, BbQ.ChatWidgets.Agents.Abstractions.IAgentEventDispatcher?)
+  fullName.vb: BbQ.ChatWidgets.Agents.TriageAgent(Of TCategory).CreateStructured(System.Func(Of BbQ.ChatWidgets.Agents.RoutingInput, System.Threading.CancellationToken, System.Threading.Tasks.Task(Of BbQ.ChatWidgets.Agents.RouteDecision(Of TCategory))), BbQ.ChatWidgets.Agents.Abstractions.IAgentRegistry, System.Collections.Generic.IReadOnlyDictionary(Of TCategory, String), String, System.Func(Of String, System.Threading.CancellationToken, System.Threading.Tasks.Task(Of String)), BbQ.ChatWidgets.Abstractions.IThreadService, BbQ.ChatWidgets.Agents.Abstractions.IAgentEventDispatcher)
+  nameWithType: TriageAgent<TCategory>.CreateStructured(Func<RoutingInput, CancellationToken, Task<RouteDecision<TCategory>>>, IAgentRegistry, IReadOnlyDictionary<TCategory, string>, string, Func<string?, CancellationToken, Task<string?>>?, IThreadService?, IAgentEventDispatcher?)
+  nameWithType.vb: TriageAgent(Of TCategory).CreateStructured(Func(Of RoutingInput, CancellationToken, Task(Of RouteDecision(Of TCategory))), IAgentRegistry, IReadOnlyDictionary(Of TCategory, String), String, Func(Of String, CancellationToken, Task(Of String)), IThreadService, IAgentEventDispatcher)
+- uid: BbQ.ChatWidgets.Agents.TriageAgent`1.CreateStructured*
+  name: CreateStructured
+  href: api/BbQ.ChatWidgets.Agents.TriageAgent-1.html#BbQ_ChatWidgets_Agents_TriageAgent_1_CreateStructured_
+  commentId: Overload:BbQ.ChatWidgets.Agents.TriageAgent`1.CreateStructured
+  fullName: BbQ.ChatWidgets.Agents.TriageAgent<TCategory>.CreateStructured
+  fullName.vb: BbQ.ChatWidgets.Agents.TriageAgent(Of TCategory).CreateStructured
+  nameWithType: TriageAgent<TCategory>.CreateStructured
+  nameWithType.vb: TriageAgent(Of TCategory).CreateStructured
 - uid: BbQ.ChatWidgets.Agents.TriageAgent`1.InvokeAsync(BbQ.ChatWidgets.Agents.ChatRequest,System.Threading.CancellationToken)
   name: InvokeAsync(ChatRequest, CancellationToken)
   href: api/BbQ.ChatWidgets.Agents.TriageAgent-1.html#BbQ_ChatWidgets_Agents_TriageAgent_1_InvokeAsync_BbQ_ChatWidgets_Agents_ChatRequest_System_Threading_CancellationToken_

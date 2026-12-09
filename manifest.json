@@ -788,6 +788,62 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Clarify",
+      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Agents.RouteDecision-1.Clarify.yml\" sourcestartlinenumber=\"1\">Return one ordinary clarification turn without invoking an agent.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BbQ.ChatWidgets.Agents.RouteDecision<TCategory>.Route",
+      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Agents.RouteDecision-1.Route.yml\" sourcestartlinenumber=\"1\">Select a category allowed by the host's routing map.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BbQ.ChatWidgets.Agents.RouteDecision-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BbQ.ChatWidgets.Agents.RouteDecision-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BbQ.ChatWidgets.Agents.RouteDecision<TCategory>",
+      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Agents.RouteDecision-1.yml\" sourcestartlinenumber=\"1\">A provider-independent decision for free-text routing.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BbQ.ChatWidgets.Agents.RoutingInput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BbQ.ChatWidgets.Agents.RoutingInput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BbQ.ChatWidgets.Agents.RoutingInput",
+      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Agents.RoutingInput.yml\" sourcestartlinenumber=\"1\">The current message and up to 512 UTF-16 code units of host-supplied conversation context.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/BbQ.ChatWidgets.Agents.TriageAgent-1.yml",
       "output": {
         ".html": {
@@ -2904,11 +2960,11 @@
       "type": "Toc",
       "source_relative_path": "api/toc.yml",
       "output": {
-        ".json": {
-          "relative_path": "api/toc.json"
-        },
         ".html": {
           "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
         }
       },
       "version": ""
@@ -3357,11 +3413,11 @@
       "type": "Toc",
       "source_relative_path": "docs_src/toc.yml",
       "output": {
-        ".json": {
-          "relative_path": "toc.json"
-        },
         ".html": {
           "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
         }
       },
       "version": ""

@@ -1,22 +1,57 @@
 # Triage Agent System
 
-The triage agent system provides intelligent request routing based on user intent classification. It enables multi-agent architectures where an AI classifier decides which specialized agent handles each user request.
+A triage agent routes a free-text message to a registered specialist. Use conventional routing when each message can be classified on its own. Choose structured routing when a follow-up needs conversation context or the user needs to clarify.
 
 ## Overview
 
+### Classify a message and route to a specialist
+
+The conventional constructor passes the latest message to `IClassifier<UserIntent>`. This example routes a data query to its specialist and uses the help agent as the fallback.
+
+```csharp
+var triageAgent = new TriageAgent<UserIntent>(
+    classifier: serviceProvider.GetRequiredService<IClassifier<UserIntent>>(),
+    agentRegistry: serviceProvider.GetRequiredService<IAgentRegistry>(),
+    routingMapping: category => category switch
+    {
+        UserIntent.HelpRequest    => "help-agent",
+        UserIntent.DataQuery      => "data-query-agent",
+        UserIntent.ActionRequest  => "action-agent",
+        UserIntent.Feedback       => "feedback-agent",
+        _                         => null            // use fallback
+    },
+    fallbackAgentName: "help-agent"
+);
 ```
-User Message
-    │
-[TriageAgent<TCategory>]
-    │
-[IClassifier<TCategory>] ──► Classify intent
-    │
-[IAgentRegistry] ──► Look up specialized agent by name
-    │
-[Specialized Agent] ──► Process request
-    │
-ChatTurn response (with optional widgets)
+
+### Route or clarify a follow-up
+
+Opt in with `CreateStructured`. Supply the allowed category-to-agent mappings, a question to return on ambiguity, and a reader for the current caller’s authorized thread. The decision function receives the latest message and up to 512 UTF-16 code units of host-supplied context.
+
+```csharp
+var router = TriageAgent<Topic>.CreateStructured(
+    decide: Decide,
+    registry: registry,
+    allowedRoutes: new Dictionary<Topic, string>
+    {
+        [Topic.Data] = "data",
+        [Topic.Help] = "help"
+    },
+    clarificationQuestion: "Which dataset or help topic do you mean?",
+    readContext: (thread, _) => Task.FromResult(history.GetValueOrDefault(thread ?? "")));
 ```
+
+Here `Decide` is the sample’s classifier, `registry` contains the two named specialists, and `history` is a server-owned dictionary of pending questions. For the same message, **“second”**, the sample makes three different decisions:
+
+| Pending question in the authorized thread | Decision | Result |
+| --- | --- | --- |
+| “Which dataset?” | `Route(Topic.Data)` | The data specialist runs. |
+| “Which help topic?” | `Route(Topic.Help)` | The help specialist runs. |
+| No pending question | `Clarify()` | The user receives the configured question as one ordinary assistant turn. Zero handlers run. |
+
+**Run the example without credentials** from the repository root with `dotnet run --project tests/Triage.NativeAot -c Release`. The [offline routing sample and expected output](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/fc16992ade67b8a86b5c67ba3d4103859df401c8/Sample/OfflineRouting/README.md) also show an explicit topic change and how to enable `RejectUnknownWidgetActions` so an obsolete click returns before any model call.
+
+To see which specialist actually ran after a fallback, compare the requested and effective keys in the [server-side routing diagnostics](#server-side-routing-diagnostics). The [Linux x64 Native AOT smoke test](NATIVE_AOT.md#offline-triage-smoke-test) exercises these sample paths with JSON reflection disabled.
 
 ## Core Components
 
@@ -72,22 +107,6 @@ public interface IAgentRegistry
 ### TriageAgent&lt;TCategory&gt;
 
 Routes requests to specialized agents based on a classification result.
-
-```csharp
-var triageAgent = new TriageAgent<UserIntent>(
-    classifier: serviceProvider.GetRequiredService<IClassifier<UserIntent>>(),
-    agentRegistry: serviceProvider.GetRequiredService<IAgentRegistry>(),
-    routingMapping: category => category switch
-    {
-        UserIntent.HelpRequest    => "help-agent",
-        UserIntent.DataQuery      => "data-query-agent",
-        UserIntent.ActionRequest  => "action-agent",
-        UserIntent.Feedback       => "feedback-agent",
-        _                         => null            // use fallback
-    },
-    fallbackAgentName: "help-agent"
-);
-```
 
 Constructor parameters:
 
@@ -433,14 +452,8 @@ classifier-to-handler invocation. Tags are set as their values become known:
 | `triage.reason` | `matched`, `no_mapping`, or `unregistered_key`. |
 | `triage.fallback` | On a route miss: `named`, `concrete`, `missing_named`, or `none`. A configured but missing named fallback ends resolution. |
 | `triage.execution` | `not_started`, `success`, `returned_error`, `exception`, or `cancelled` for the handler. |
-| `triage.outcome` | Overall result: `success`, `agent_error`, `no_message`, `no_agent`, `exception`, or `cancelled`. |
+| `triage.outcome` | Overall result: `success`, `agent_error`, `no_message`, `no_agent`, `exception`, or `cancelled`. Structured routing also reports `clarified`, `invalid_decision`, `provider_error`, and `configuration_error`, all with execution `not_started`. |
 | `triage.stage` | Stage at exception or cancellation. |
 
 The existing routed-agent metadata and completion event retain their original
 requested-key semantics. The activity adds no message text, payload, or exception detail.
-
-For opt-in route-or-clarify, use `TriageAgent<TCategory>.CreateStructured`.
-The [offline routing sample](../../Sample/OfflineRouting/README.md) covers registration,
-trusted context, strict action dispatch and migration. Additional activity outcomes
-are `clarified`, `invalid_decision`, `provider_error` and `configuration_error`.
-Each leaves handler execution at `not_started`.

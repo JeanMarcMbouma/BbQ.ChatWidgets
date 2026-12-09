@@ -18,7 +18,7 @@ BbQ.ChatWidgets bridges the gap between static AI text responses and interactive
 - **.NET 8 Backend**: Seamless integration with ASP.NET Core and `Microsoft.Extensions.AI`.
 - **Rich Widget Catalog**: Built-in support for buttons, cards, forms, file uploads, and more.
 - **Streaming Support**: Real-time response streaming via Server-Sent Events (SSE).
-- **Triage Agent**: Intelligent request routing and intent classification.
+- [Triage agent routing](guides/TRIAGE_AGENT.md#overview) — classify a message or [route or clarify a follow-up](guides/TRIAGE_AGENT.md#route-or-clarify-a-follow-up) using trusted thread context.
 - **Extensible**: Easily create and register your own custom widgets and action handlers.
 
 ## Quickstart

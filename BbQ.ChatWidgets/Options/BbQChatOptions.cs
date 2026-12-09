@@ -42,6 +42,9 @@ public sealed class BbQChatOptions
     /// </remarks>
     public bool RequireRegisteredWidgetActions { get; set; } = true;
 
+    /// <summary>Return a recoverable turn for unknown explicit actions before model invocation.</summary>
+    public bool RejectUnknownWidgetActions { get; set; }
+
     /// <summary>
     /// In strict mode, require an emit_widgets decision before a text reply.
     /// An empty array explicitly means no widget is appropriate. Requires a provider

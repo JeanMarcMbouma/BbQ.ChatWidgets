@@ -39,3 +39,11 @@ jobs:
 
     - name: Test
       run: dotnet test BbQ.ChatWidgets.slnx --no-build --configuration Release --verbosity normal
+
+    - name: Publish and run offline Native AOT routing checks
+      timeout-minutes: 10
+      run: |
+        set -eo pipefail
+        dotnet publish tests/Triage.NativeAot -c Release -r linux-x64 -p:TrimmerSingleWarn=false -o "$RUNNER_TEMP/triage-native" 2>&1 | tee "$RUNNER_TEMP/triage-publish.log"
+        if grep -Ei 'warning IL[0-9]+' "$RUNNER_TEMP/triage-publish.log"; then exit 1; fi
+        "$RUNNER_TEMP/triage-native/Triage.NativeAot"

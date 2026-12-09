@@ -17,3 +17,17 @@ A source-generated contract is not a blanket guarantee that every AI provider, f
 1. Turn off JSON reflection in the host with `<JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>`. Test the built-in and custom widget round trips and submit a typed action.
 2. Publish the intended Native AOT host for its real runtime identifier with `dotnet publish -c Release -r <RID> -p:PublishAot=true` (replace `<RID>`, for example with `linux-x64`). Review any trim or AOT warnings from both the application and its dependencies.
 3. Run the published binary and repeat the chat and action checks with your chosen provider and endpoints. Test SSE and custom workflow presentation separately if you ship them.
+
+### Offline triage smoke test
+
+From the repository root on Linux x64, publish and run the routing replay against
+the real triage agent with fake classifiers and handlers:
+
+```sh
+dotnet publish tests/Triage.NativeAot -c Release -r linux-x64 -o /tmp/triage-native
+/tmp/triage-native/Triage.NativeAot
+```
+
+The executable checks .NET activity tags, handler selection, cancellation,
+structured clarification, strict explicit-action dispatch and typed payload binding. The xUnit suite runs the same fixtures. The labelled follow-up
+cases document the limits of latest-message-only routing; they measure no model accuracy.

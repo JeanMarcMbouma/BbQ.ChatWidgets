@@ -9,6 +9,58 @@ Use a decision workflow when the next control depends on a choice the user makes
 | Who owns progress? | The chat service advances its in-process session through the action endpoint. | The host stores the current step and calls `TryAdvance`. |
 | What happens at approval? | The conversation moves to the selected step. | The host records the decision and owns any separate execution. |
 
+## Rehearse a decision before submitting
+
+Two routes can lead to the same outcome and ask for different information. In the offline demo, replacing a damaged lamp takes one choice if you type a delivery address. Reusing the order address takes three choices and asks for no new text.
+
+Build the standalone demo from the repository root with Node and npm.
+
+```sh
+cd js
+npm ci
+npm run demo:rehearsal
+```
+
+Open `artifacts/Decision-Rehearsal.html` from the repository root. It works offline with fictional data and the library's JavaScript wizard.
+
+1. Choose **Replace now** and **Pin and compare**.
+2. Open **Find a route by outcome** and choose **Fewest inputs** for the replacement. Both paths end at the same node. The comparison shows the difference in choices and required answers.
+3. Select **Start over**, then **Request refund** to compare a different outcome. The submission counter stays at zero.
+4. Use **Return to live step** to submit a simulated choice. The demo includes a preview for its opening step only.
+
+![Two routes for replacing a damaged lamp. One asks for the delivery address, the other reuses the original address.](../assets/decision-rehearsal.png)
+
+### Enable previews on generated workflows
+
+In the existing `AddBbQChatWidgets` configuration, set `options.EnableWorkflowPreviews = true`. It defaults to false. The React, Angular and Blazor samples enable it for model-authored workflows. A custom renderer can compose the default wizard or use the preview data directly.
+
+**Check what the viewer may see.** Enabling previews sends all reachable future prompts, hints, field labels and outcomes to the client. Previously delivered snapshots can remain in history. Only enable this when the viewer may read every branch. The text describes the generated graph. The host must still check permissions, business rules and current data before any real operation.
+
+The wizard lets people rewind, pin and compare without providing answers, invoking a model or calling the action handler. Returning to the live step preserves an unfinished answer. A new server snapshot resets the rehearsal. Each live choice still uses the current server-issued action and the normal validation rules. The server recalculates the remaining routes after advancing and omits the preview at completion. Arbitrary host predicates and external side effects are outside the simulation.
+
+### Use the route data in your own UI
+
+Call `WorkflowPreview.Create(workflowWidget)` in .NET to analyse a generated graph without starting a session. It uses the same validation rules as chat. Each terminal node is a distinct outcome, even if two have identical wording. Each choice is a distinct route segment, even when two choices have the same destination.
+
+The optional `step.preview` contains `nodes` starting at the current step and `outcomes` with an exact decimal string `pathCount`. Each route is a list of zero-based choice positions local to consecutive nodes. `shortest` minimises choices, then required answers. `fewestInputs` prioritises required answers, then choices. The server counts paths in one forward pass and keeps two example routes per node. It never expands every combination.
+
+```ts
+import { traceWorkflowRoute, type WorkflowStepState } from '@bbq-chat/widgets';
+
+function compareRoutes(step: WorkflowStepState) {
+  const preview = step.preview;
+  if (!preview) return [];
+  return preview.outcomes.map(outcome => ({
+    result: preview.nodes[outcome.destination].content,
+    routes: outcome.pathCount,
+    fastest: traceWorkflowRoute(preview, outcome.shortest),
+    leastInput: traceWorkflowRoute(preview, outcome.fewestInputs),
+  }));
+}
+```
+
+Pass `{ startInRehearsal: true }` as the fourth argument to `renderWorkflowWizard` to open directly in preview mode. Steps with validation errors open on the live form so the user can correct them. Preview routes carry no action identifiers. Never post their ordinals to the action endpoint.
+
 ## Try order cancellation and refund review
 
 Open **Basic Chat** in the React, Angular, or Blazor sample and select **Order cancellation and refund review**. The sample asks the model to generate a workflow for a fictional unshipped order with a £48 refund. **Keep order** ends the workflow. **Review refund** opens a confirmation step where the reviewer supplies a reason before confirming. All outcomes use sample data.

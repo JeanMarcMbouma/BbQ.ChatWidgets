@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Rehearsal · BbQ.ChatWidgets</title>
+<style>
+  * {box-sizing:border-box}
+  body {margin:0; color:#172d31; background:#f3f6f3; font:16px/1.5 system-ui,sans-serif}
+  main {max-width:1160px; margin:auto; padding:0 clamp(16px,4vw,48px) 48px}
+  header,footer {display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap}
+  header {padding:24px 0; border-bottom:1px solid #cddbd6}
+  header b {display:flex; align-items:center; gap:10px; letter-spacing:-.04em; font-size:18px}
+  header span {color:#126656; font-size:14px; font-weight:600}
+  header span::before {content:''; display:inline-block; border-radius:50%; background:#148970; width:8px; height:8px; margin-right:7px}
+  .layout {display:grid; grid-template-columns: .85fr 1.5fr; gap:clamp(22px,5vw,70px); margin-top:clamp(26px,5vw,64px)}
+  h1 {font-size:clamp(38px,5vw,65px); line-height:1.02; letter-spacing:-.065em; margin:18px 0 24px}
+  h1 em {font-style:normal; color:#09735f}
+  .intro>p {font-size:18px; color:#41575b}
+  aside {margin:28px 0; border-left:3px solid #9360b4; padding:0 0 0 16px; color:#405058}
+  aside b {color:#613977}
+  aside p {margin:5px 0}
+  #wizard {--color-bg-secondary:white; --color-accent:#096552; --color-border-light:#c6d7d1; min-width:0;
+    border-radius:12px; box-shadow:0 14px 36px #1b4c4010}
+  .demo {min-width:0}
+  footer {font-size:14px; margin:16px 2px}
+  footer button {color:#0b6455;background:transparent;border:none;font:inherit;font-weight:600;cursor:pointer;padding:10px 0}
+  footer button:hover {text-decoration:underline}
+  @media(max-width:800px){
+    .layout {display:block}
+    h1 {margin:10px 0 15px}
+    .intro>p {font-size:16px}
+    aside {margin:20px 0}
+    header {padding:16px 0}
+  }
+</style>
+<main>
+  <header>
+    <b><svg aria-hidden="true" viewBox="0 0 36 36" width="32" height="32" fill="none">
+      <rect width="36" height="36" rx="10" fill="#0b6755"/>
+      <path d="M10 9v5q0 4 4 4h8q4 0 4 4v5M10 27v-5q0-4 4-4h8q4 0 4-4V9" stroke="white" stroke-width="2.8"/>
+      <circle cx="10" cy="9" r="3" fill="#b8f497"/><circle cx="26" cy="9" r="3" fill="#e6c5ff"/>
+    </svg>BbQ.ChatWidgets</b>
+    <span>Offline demo</span>
+  </header>
+  <div class="layout">
+    <div class="intro">
+      <h1>Decision <em>Rehearsal</em></h1>
+      <p>Can you get a replacement without sharing your address again?</p>
+      <aside><b>Try two routes</b>
+        <p>Choose <strong>Replace now</strong>, then <strong>Pin and compare</strong>. Open <strong>Find a route by outcome</strong> and select <strong>Fewest inputs</strong>.</p>
+      </aside>
+      <p>Watch the submission count. It only changes when you return to the live step and submit a choice.</p>
+      <small>This is a simulation. Use fictional details. Nothing leaves this page.</small>
+    </div>
+    <div class="demo">
+      <div id="wizard"></div>
+      <footer><span role="status">Simulated submissions &nbsp; <b id="counter">0</b></span><button id="reset" type="button">Restart demo</button></footer>
+    </div>
+  </div>
+</main>
+<script>/* bundle */</script>
+</html>

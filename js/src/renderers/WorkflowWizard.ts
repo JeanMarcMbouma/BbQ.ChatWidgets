@@ -1,6 +1,9 @@
+import { attachRehearsal, rehearsalStyles } from './WorkflowRehearsal';
 import type { WorkflowStepState } from '../models/WorkflowStepState';
 
-const styles = `
+const styles =
+  rehearsalStyles +
+  `
   :host { display: block; min-width: 0; }
   section { box-sizing: border-box; border: 1px solid var(--color-border-light, #a5aaa8);
     border-radius: .75rem; padding: 1rem; margin: .5rem 0; color: inherit;
@@ -38,6 +41,8 @@ export interface WorkflowWizardRenderContext {
 
 /** Optional author-supplied workflow layouts. Returning no node uses the default. */
 export interface WorkflowRendererOptions {
+  /** Open eligible steps in preview mode. Live choices still require a separate submission. */
+  startInRehearsal?: boolean;
   renderStep?: (step: WorkflowStepState) => Node | null | undefined;
   renderWizard?: (context: WorkflowWizardRenderContext) => Node | null | undefined;
 }
@@ -122,14 +127,18 @@ export function renderWorkflowWizard(
     );
     status.setAttribute('role', 'status');
     header.append(title, status);
-    panel.append(header, options.renderStep?.(step) ?? createElement(document, 'p', step.content));
-    if (step.hint) panel.append(createElement(document, 'p', step.hint));
+    panel.append(header);
+    const live = step.preview ? createElement(document, 'div') : panel;
+    if (live !== panel) panel.append(live);
+    live.append(options.renderStep?.(step) ?? createElement(document, 'p', step.content));
+    if (step.hint) live.append(createElement(document, 'p', step.hint));
     if (step.error) {
       const error = createElement(document, 'p', step.error);
       error.setAttribute('role', 'alert');
-      panel.append(error);
+      live.append(error);
     }
-    renderChoices(panel, step, submit);
+    renderChoices(live, step, submit);
+    if (step.preview) attachRehearsal(panel, live, step, options.startInRehearsal);
     return panel;
   }
 

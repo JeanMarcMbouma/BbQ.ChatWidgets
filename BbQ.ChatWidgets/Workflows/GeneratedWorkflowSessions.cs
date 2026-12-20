@@ -12,7 +12,7 @@ public sealed class GeneratedWorkflowSessions : IDisposable
     internal const string Prefix = "bbq.workflow/";
     private readonly MemoryCache sessions = new(new MemoryCacheOptions { SizeLimit = 4096 });
 
-    private sealed class Session(WorkflowWidget definition)
+    private sealed class Session(WorkflowWidget definition, bool preview)
     {
         public WorkflowWidget Definition { get; } = definition;
         public int StepIndex { get; set; }
@@ -28,11 +28,16 @@ public sealed class GeneratedWorkflowSessions : IDisposable
                 FormattableString.Invariant($"{id}/{stepIndex}/{ordinal}"),
                 choice.Label,
                 string.IsNullOrWhiteSpace(choice.InputLabel) ? null : choice.InputLabel)).ToArray();
-            return new(id, Definition.Label, stepNumber, step.Content, step.Hint, choices, error);
+            return new(id, Definition.Label, stepNumber, step.Content, step.Hint, choices, error)
+            {
+                Preview = preview && choices.Length > 0
+                    ? WorkflowPreview.FromValidated(Definition.Steps, stepIndex)
+                    : null
+            };
         }
     }
 
-    internal ChatTurn Start(ChatTurn turn)
+    internal ChatTurn Start(ChatTurn turn, bool preview = false)
     {
         if (turn.Widgets is null || !turn.Widgets.Any(widget => widget is WorkflowWidget))
             return turn;
@@ -55,7 +60,7 @@ public sealed class GeneratedWorkflowSessions : IDisposable
             }
 
             var id = Prefix + Guid.NewGuid().ToString("N");
-            var session = new Session(definition);
+            var session = new Session(definition, preview);
             sessions.Set((turn.ThreadId, id), session, new MemoryCacheEntryOptions()
                 .SetSlidingExpiration(TimeSpan.FromHours(1)).SetSize(1));
             workflows.Add(session.Snapshot(id));

@@ -11,6 +11,10 @@ using Microsoft.Extensions.AI;
 /// </remarks>
 public sealed class BbQChatOptions
 {
+    /// <summary>Expose reachable future steps for read-only rehearsal of generated workflows. Off by default.</summary>
+    /// <remarks>Enable only when all possible prompts, hints and outcomes can be disclosed to the viewer.</remarks>
+    public bool EnableWorkflowPreviews { get; set; }
+
     /// <summary>Gets or sets the maximum JSON request size in bytes, including chunked bodies.</summary>
     public int MaxRequestBodyBytes { get; set; } = 1024 * 1024;
 

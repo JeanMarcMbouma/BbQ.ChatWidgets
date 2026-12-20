@@ -35,6 +35,7 @@
     <Compile Include="../Sample/OfflineRouting/RoutingSample.cs" Link="Agents/RoutingSample.cs" />
     <Compile Include="../tests/Triage.NativeAot/TriageReplay.cs" Link="Agents/TriageReplay.cs" />
     <None Include="..\test-fixtures\invoice-form-layout.json" Link="test-fixtures\invoice-form-layout.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\test-fixtures\workflow-preview.json" Link="test-fixtures\workflow-preview.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\test-fixtures\schema-first-lifecycle.json" Link="test-fixtures\schema-first-lifecycle.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

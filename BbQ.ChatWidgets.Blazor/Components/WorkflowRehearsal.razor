@@ -1,0 +1,155 @@
+@using BbQ.ChatWidgets.Workflows
+
+<div class="live" hidden="@active">@ChildContent</div>
+<button type="button" disabled="@Busy" aria-expanded="@(active ? "true" : "false")" @onclick="Toggle">
+    @(active ? "Return to live step" : $"Rehearse choices · {Count(Preview.Outcomes.Count, "outcome")}")
+</button>
+@if (active)
+{
+    <div class="rehearsal">
+        <h3 role="status">Rehearsal · @(Done ? "Possible outcome" : "Try a choice")</h3>
+        <p>Preview only. No answers are collected or actions submitted.</p>
+        <div class="routes">
+            @if (pinned is not null)
+            {
+                @Card(pinned, "Pinned route", false)
+            }
+            @Card(current, pinned is null ? "Current route" : "Comparison", true)
+        </div>
+        @if (pinned is not null && Done)
+        {
+            <p role="status">@(pinned.Index == current.Index ? "Both routes reach the same outcome." : "These routes reach different outcomes.")</p>
+            <strong>@Changes(pinned)</strong>
+        }
+        <div class="actions">
+            @if (Done)
+            {
+                <button type="button" @onclick="Pin">@(pinned is null ? "Pin and compare" : "Replace pin")</button>
+            }
+            @if (current.Path.Count > 0)
+            {
+                <button type="button" @onclick="Back">Back one choice</button>
+            }
+            @if (current.Path.Count > 1)
+            {
+                <button type="button" @onclick="Reset">Start over</button>
+            }
+            @if (pinned is not null)
+            {
+                <button type="button" @onclick="() => pinned = null">Unpin</button>
+            }
+        </div>
+        <details>
+            <summary>Find a route by outcome</summary>
+            @foreach (var outcome in Preview.Outcomes)
+            {
+                <div class="outcome">
+                    <strong>@Preview.Nodes[outcome.Destination].Content</strong>
+                    <small>@outcome.PathCount @(outcome.PathCount == "1" ? "route" : "routes")</small>
+                    @Shortcut("Shortest", outcome.Shortest)
+                    @if (outcome.FewestInputs.Count != outcome.Shortest.Count)
+                    {
+                        @Shortcut("Fewest inputs", outcome.FewestInputs)
+                    }
+                </div>
+            }
+        </details>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public WorkflowPreview Preview { get; set; } = default!;
+    [Parameter, EditorRequired] public RenderFragment ChildContent { get; set; } = default!;
+    [Parameter] public bool Busy { get; set; }
+
+    private sealed record Route(IReadOnlyList<int> Path, int Index, List<(WorkflowNode Node, WorkflowChoice Choice)> Steps)
+    {
+        public int Inputs => Steps.Count(s => s.Choice.InputLabel is not null);
+    }
+
+    private bool active;
+    private Route current = new([], 0, []);
+    private Route? pinned;
+    private bool Done => Preview.Nodes[current.Index].Choices.Count == 0;
+    private static string Count(int count, string word) => $"{count} {word}{(count == 1 ? "" : "s")}";
+
+    private string Changes(Route baseline)
+    {
+        var changes = new List<string>();
+        void Add(int delta, string unit)
+        {
+            if (delta != 0)
+                changes.Add(Count(Math.Abs(delta), (delta > 0 ? "more " : "fewer ") + unit));
+        }
+        Add(current.Path.Count - baseline.Path.Count, "choice");
+        Add(current.Inputs - baseline.Inputs, "required answer");
+        return string.Join(" · ", changes);
+    }
+
+    private Route Trace(IReadOnlyList<int> path)
+    {
+        var index = 0;
+        var steps = new List<(WorkflowNode, WorkflowChoice)>();
+        foreach (var ordinal in path)
+        {
+            var node = Preview.Nodes[index];
+            var choice = node.Choices[ordinal];
+            steps.Add((node, choice));
+            index = choice.Next;
+        }
+        return new(path, index, steps);
+    }
+
+    private void Toggle()
+    {
+        active = !active;
+        pinned = null;
+        Reset();
+    }
+
+    private void Pin()
+    {
+        pinned = current;
+        Reset();
+    }
+
+    private void Reset() => current = Trace([]);
+    private void Back() => current = Trace(current.Path.SkipLast(1).ToArray());
+    private void Choose(int ordinal) => current = Trace([.. current.Path, ordinal]);
+
+    private RenderFragment Shortcut(string name, IReadOnlyList<int> path) => @<button type="button"
+        @onclick="() => current = Trace(path)">@name · @Count(path.Count, "choice") · @Count(Trace(path).Inputs, "answer")</button>;
+
+    private RenderFragment Card(Route route, string title, bool interactive) => @<article>
+        <strong>@title</strong>
+        <small>@Count(route.Path.Count, "choice") · @Count(route.Inputs, "required answer")</small>
+        @if (route.Steps.Count > 0)
+        {
+            <ol>
+                @foreach (var step in route.Steps)
+                {
+                    <li>
+                        <small>@step.Node.Content</small>
+                        <strong>@step.Choice.Label</strong>
+                        @if (step.Node.Hint is { } hint) { <small>@hint</small> }
+                        @if (step.Choice.InputLabel is { } label) { <small>Requires @label</small> }
+                    </li>
+                }
+            </ol>
+        }
+        <p>@Preview.Nodes[route.Index].Content</p>
+        @if (Preview.Nodes[route.Index].Hint is { } note) { <small>@note</small> }
+        @if (interactive)
+        {
+            @for (var i = 0; i < Preview.Nodes[route.Index].Choices.Count; i++)
+            {
+                var ordinal = i;
+                var choice = Preview.Nodes[route.Index].Choices[i];
+                <button type="button" @onclick="() => Choose(ordinal)">
+                    @choice.Label
+                    @if (choice.InputLabel is { } field) { <small>Requires @field</small> }
+                </button>
+            }
+        }
+    </article>;
+}

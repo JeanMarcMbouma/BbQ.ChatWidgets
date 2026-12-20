@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Decision Rehearsal for generated workflows. Set `EnableWorkflowPreviews` to expose reachable future steps, compare routes and inspect input requirements in the JavaScript and Blazor wizards. Previews are off by default. The [offline demo](docs_src/guides/DECISION_WORKFLOWS.md#rehearse-a-decision-before-submitting) uses a shared test fixture.
+
 ## [1.3.0] - 2026-12-02
 
 ### Added

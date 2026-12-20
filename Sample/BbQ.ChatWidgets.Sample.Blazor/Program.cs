@@ -71,6 +71,7 @@ IChatClient chatClient = new ChatClientBuilder(openaiClient)
 services.AddDamagedShipmentSample();
 services.AddBbQChatWidgets(bbqOptions =>
 {
+    bbqOptions.EnableWorkflowPreviews = true;
     bbqOptions.RoutePrefix = "/api/chat";
     bbqOptions.WidgetGenerationMode = (configuration.GetValue<bool?>("OpenAI:UseStructuredResponses")
         ?? (Uri.TryCreate(configuration["OpenAI:Endpoint"], UriKind.Absolute, out var endpoint) && endpoint.IsLoopback))

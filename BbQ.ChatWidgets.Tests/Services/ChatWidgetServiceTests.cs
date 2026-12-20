@@ -268,9 +268,11 @@ public class ChatWidgetServiceTests
     }
 
     [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task ModelAuthoredWorkflow_StartsAndEvaluatesActionsAcrossRequests(bool stream)
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public async Task ModelAuthoredWorkflow_StartsAndEvaluatesActionsAcrossRequests(bool stream, bool preview)
     {
         SetupBasicConversationFlow();
         const string graph = """
@@ -280,6 +282,7 @@ public class ChatWidgetServiceTests
               {"content":"Approved.","choices":[]},{"content":"Returned.","choices":[]}]}]
             """;
         options.WidgetGenerationMode = stream ? WidgetGenerationMode.StructuredResponse : WidgetGenerationMode.StrictToolCall;
+        options.EnableWorkflowPreviews = preview;
         mockChat.EmissionJson = graph;
         mockChat.ResponseText = """{"content":"Review requested.","widgets":""" + graph + "}";
         using var sessions = new BbQ.ChatWidgets.Workflows.GeneratedWorkflowSessions();
@@ -300,6 +303,7 @@ public class ChatWidgetServiceTests
         Assert.Equal("emitted", first.WidgetGeneration!.Status);
         Assert.Empty(first.Widgets!);
         var step = Assert.Single(first.Workflows!);
+        Assert.Equal(preview, step.Preview is not null);
         Assert.Equal("Review the wording first.", step.Hint);
         Assert.Equal(1, step.StepNumber);
         Assert.Equal(2, step.Choices.Count);

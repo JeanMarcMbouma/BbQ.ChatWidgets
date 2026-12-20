@@ -8,6 +8,8 @@ Render interactive chat widgets and reporting dashboards in a .NET 8 Blazor appl
 dotnet add package BbQ.ChatWidgets.Blazor
 ```
 
+[Decision Rehearsal](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/docs_src/guides/DECISION_WORKFLOWS.md#rehearse-a-decision-before-submitting) lets people explore generated workflows before committing to a choice. The default `WorkflowWizard` lets users rehearse and compare routes when a generated step includes a preview. The server opts in with `EnableWorkflowPreviews`.
+
 ## Render chat widgets
 
 Import `BbQ.ChatWidgets.Blazor.Components` and pass a widget to `WidgetRenderer`. Host the component in an interactive render mode for callbacks. In `Program.cs`, call `AddBbQChatWidgetsBlazor` from the `BbQ.ChatWidgets.Blazor` namespace to configure host component overrides.

@@ -20,6 +20,10 @@ public sealed record WorkflowStepState(
     IReadOnlyList<WorkflowStepChoice> Choices,
     string? Error = null)
 {
+    /// <summary>Optional display-only graph for rehearsing choices before a live submission.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public WorkflowPreview? Preview { get; init; }
+
     /// <summary>Optional host-selected key for choosing a full wizard renderer.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? RendererKey { get; init; }

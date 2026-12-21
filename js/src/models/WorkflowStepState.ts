@@ -12,6 +12,7 @@ export interface WorkflowStepState {
   rendererKey?: string | null;
   stepKey?: string | null;
   presentation?: unknown;
+  preview?: WorkflowPreview | null;
 }
 
 /** An available action and the field required only for that choice. */
@@ -47,4 +48,58 @@ export async function submitWorkflowChoice(
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response.json();
+}
+
+/** Reachable future steps, with no live actions or user answers. */
+export interface WorkflowPreview {
+  nodes: WorkflowPreviewNode[];
+  outcomes: {
+    destination: number;
+    pathCount: string;
+    shortest: number[];
+    fewestInputs: number[];
+  }[];
+}
+
+export interface WorkflowPreviewNode {
+  content: string;
+  hint?: string | null;
+  choices: { label: string; next: number; inputLabel?: string | null }[];
+}
+
+/** Follow local choice ordinals. No interaction with the live workflow or network. */
+export function traceWorkflowRoute(preview: WorkflowPreview, path: readonly number[]) {
+  const { nodes } = preview;
+  if (
+    !Array.isArray(nodes) ||
+    !nodes.length ||
+    nodes.length > 32 ||
+    !Array.isArray(path) ||
+    path.length >= nodes.length
+  ) {
+    throw new RangeError('Invalid workflow preview or path length.');
+  }
+  let index = 0;
+  const steps = [];
+  for (const ordinal of path) {
+    const node = nodes[index];
+    const choice = node.choices[ordinal];
+    if (
+      !Number.isInteger(ordinal) ||
+      !choice ||
+      !Number.isInteger(choice.next) ||
+      choice.next <= index ||
+      choice.next >= nodes.length
+    ) {
+      throw new RangeError('Invalid workflow preview choice.');
+    }
+    steps.push({ node, choice });
+    index = choice.next;
+  }
+  return {
+    steps,
+    index,
+    current: nodes[index],
+    inputs: steps.filter((step) => step.choice.inputLabel).length,
+  };
 }

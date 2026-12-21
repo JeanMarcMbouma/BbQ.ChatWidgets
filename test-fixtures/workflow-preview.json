@@ -1,0 +1,30 @@
+{
+  "nodes": [
+    {
+      "content": "How should we resolve the damaged lamp?",
+      "hint": "The order is eligible for a replacement or a £62 refund.",
+      "choices": [
+        { "label": "Replace now", "next": 5, "inputLabel": "Delivery address" },
+        { "label": "Use order details", "next": 1, "inputLabel": null },
+        { "label": "Request refund", "next": 2, "inputLabel": "Reason for refund" }
+      ]
+    },
+    {
+      "content": "Use the original shipping address?",
+      "choices": [
+        { "label": "Keep original address", "next": 3, "inputLabel": null },
+        { "label": "Ask for help", "next": 4, "inputLabel": null }
+      ],
+      "hint": "Only choose this if the address is still valid."
+    },
+    { "content": "The £62 refund would go to a supervisor for approval.", "choices": [], "hint": null },
+    { "content": "Confirm the replacement?", "choices": [{ "label": "Confirm replacement", "next": 5, "inputLabel": null }], "hint": null },
+    { "content": "A support specialist would contact you.", "choices": [], "hint": null },
+    { "content": "A replacement would be sent at no cost.", "choices": [], "hint": null }
+  ],
+  "outcomes": [
+    { "destination": 2, "pathCount": "1", "shortest": [2], "fewestInputs": [2] },
+    { "destination": 4, "pathCount": "1", "shortest": [1, 1], "fewestInputs": [1, 1] },
+    { "destination": 5, "pathCount": "2", "shortest": [0], "fewestInputs": [1, 0, 0] }
+  ]
+}

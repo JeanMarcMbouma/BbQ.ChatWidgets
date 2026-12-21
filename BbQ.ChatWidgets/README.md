@@ -12,6 +12,8 @@ dotnet add package BbQ.ChatWidgets
 
 Register `AddBbQChatWidgets` with an application-provided `IChatClient`, then map `MapBbQChatEndpoints` in your ASP.NET Core host. Configure authentication, conversation storage, and the widget actions your application supports. See the [ASP.NET Core integration example](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/docs_src/INTEGRATION_PATHS.md) and the [widget catalog](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/docs_src/widgets/README.md).
 
+[Decision Rehearsal](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/docs_src/guides/DECISION_WORKFLOWS.md#rehearse-a-decision-before-submitting) lets people explore generated workflows before committing to a choice. Set `EnableWorkflowPreviews` on the chat options to include reachable future steps in generated workflow snapshots. Enable only when the viewer may read every branch. Use `WorkflowPreview.Create` for standalone analysis.
+
 ## Supply JSON contracts for custom widgets and actions
 
 The built-in widgets, chat turns, and widget stream events use source-generated JSON metadata. For application-defined types, declare a context and pass it to the chat service and typed action registration.

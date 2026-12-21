@@ -136,7 +136,7 @@ public sealed class ChatWidgetService(
         messages = threadService.AppendMessageToThread(threadId, workflows.Start(new ChatTurn(ChatRole.Assistant, content, widgets, threadId)
         {
             WidgetGeneration = GetWidgetOutcome(emissionTool, emittedWidgets.Count, threadId)
-        }));
+        }, options.EnableWorkflowPreviews));
 
         return messages.Turns[messages.Turns.Count - 1];
     }
@@ -227,7 +227,7 @@ public sealed class ChatWidgetService(
         messages = threadService.AppendMessageToThread(threadId, workflows.Start(new ChatTurn(ChatRole.Assistant, displayText, finalWidgets, threadId)
         {
             WidgetGeneration = GetWidgetOutcome(emissionTool, emittedWidgets.Count, threadId)
-        }));
+        }, options.EnableWorkflowPreviews));
 
         yield return messages.Turns[messages.Turns.Count - 1];
     }

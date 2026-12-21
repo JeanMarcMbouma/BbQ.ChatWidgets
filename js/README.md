@@ -2,6 +2,8 @@
 
 Turn AI conversations into forms, choices and useful actions. A framework-independent TypeScript library with built-in renderers, custom widget support and live SSE updates. Pair it with `BbQ.ChatWidgets` on .NET or your own backend.
 
+[Decision Rehearsal](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/docs_src/guides/DECISION_WORKFLOWS.md#rehearse-a-decision-before-submitting) lets people explore generated workflows before committing to a choice. Use `renderWorkflowWizard` with a preview-enabled step to compare routes before submitting. Custom renderers can inspect a sequence of choice positions with `traceWorkflowRoute(preview, path)`.
+
 ```sh
 npm install @bbq-chat/widgets
 ```

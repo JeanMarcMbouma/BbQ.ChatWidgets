@@ -5,6 +5,8 @@
 
 **Turn AI conversations into useful actions.** Give your assistant forms, choices and cards so people can book, decide and resolve problems inside the conversation.
 
+**Can I get the same result without sharing my address again?** [Decision Rehearsal](docs_src/guides/DECISION_WORKFLOWS.md#rehearse-a-decision-before-submitting) lets people try a generated workflow, pin an outcome and compare the shortest route with the one that asks for the fewest answers. Try it offline with `cd js && npm ci && npm run demo:rehearsal`, then open `artifacts/Decision-Rehearsal.html` from the repository root.
+
 Try the [local playground](docs_src/guides/PRODUCTION.md#try-the-product-without-an-ai-account): booking, customer support and approval flows run with the real widget library and sample responses, without an API key.
 Try the same simulated refund review in an [MCP Apps client](Sample/BbQ.ChatWidgets.Sample.Mcp/) with the existing React wizard.
 

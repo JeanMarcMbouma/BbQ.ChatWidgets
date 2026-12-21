@@ -60,6 +60,7 @@
   ],
   "scripts": {
     "build": "node scripts/clean.mjs && tsc && node scripts/build.mjs",
+    "demo:rehearsal": "node scripts/build-rehearsal.mjs",
     "docs:js": "npx typedoc --out ../docs/js src --tsconfig tsconfig.json --options typedoc.json",
     "build:watch": "tsc --watch",
     "test": "vitest run",

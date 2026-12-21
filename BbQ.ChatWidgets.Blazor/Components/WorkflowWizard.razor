@@ -36,6 +36,17 @@ else
         <h2>@Step.Title</h2>
         <span class="wizard-status" role="status">@(Step.Choices.Count > 0 ? $"Step {Step.StepNumber}" : Step.StepNumber > 0 ? "Complete" : "Unavailable")</span>
     </header>
+    @if (Step.Preview is { } preview && Step.Choices.Count > 0)
+    {
+        <WorkflowRehearsal @key="Step" Preview="preview" Busy="IsBusy">@LiveStep</WorkflowRehearsal>
+    }
+    else
+    {
+        @LiveStep
+    }
+</section>;
+
+    private RenderFragment LiveStep => @<text>
     @if (StepRenderer?.Invoke(Step) is { } body)
     {
         @body
@@ -88,7 +99,7 @@ else
             </fieldset>
         </form>
     }
-</section>;
+</text>;
 
     protected override void OnParametersSet()
     {

@@ -1,6 +1,12 @@
 # @bbq-chat/widgets-mcp
 
-This source preview bundles an MCP Apps view and a command-line client for the [ChatWidgets MCP server](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/tree/master/BbQ.ChatWidgets.Mcp). It requires Node 22.12 or newer and the core `@bbq-chat/widgets` 1.4.x or compatible 1.x package.
+This package bundles an MCP Apps view and a command-line client for the [ChatWidgets MCP server](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/tree/master/BbQ.ChatWidgets.Mcp). It requires Node 22.12 or newer and the core `@bbq-chat/widgets` 1.4.x or compatible 1.x package.
+
+## Install the preview
+
+```sh
+npm install @bbq-chat/widgets @bbq-chat/widgets-mcp@next
+```
 
 ## Use the view
 

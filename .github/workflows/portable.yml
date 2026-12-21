@@ -1,6 +1,7 @@
 name: Portable interactions
 
 on:
+  workflow_call:
   pull_request:
     branches: [master]
     paths: &paths
@@ -11,6 +12,8 @@ on:
       - 'tests/**'
       - 'skills/chatwidgets-*/**'
       - '.github/workflows/portable.yml'
+      - '.github/workflows/npm-mcp-publish.yml'
+      - '.github/workflows/npm-publish.yml'
       - 'Directory.Build.props'
       - 'BbQ.ChatWidgets.slnx'
   push:
@@ -52,9 +55,24 @@ jobs:
           done
           dotnet pack BbQ.ChatWidgets --no-build -c Release --output "$RUNNER_TEMP/packages"
           dotnet publish Sample/BbQ.ChatWidgets.Sample.Portable --no-build -c Release -o "$RUNNER_TEMP/portable"
-          cd js-mcp
-          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/packages"
-          node bin/chatwidgets.mjs --server "$RUNNER_TEMP/portable/BbQ.ChatWidgets.Sample.Portable.dll" doctor
+      - name: Install and check the MCP release tarball
+        working-directory: js-mcp
+        run: |
+          core=$(cd ../js && npm pack --silent --ignore-scripts --pack-destination "$RUNNER_TEMP")
+          mcp=$(npm pack --silent --ignore-scripts --pack-destination "$RUNNER_TEMP/packages")
+          cd "$(mktemp -d)"
+          echo '{"private":true}' > package.json
+          npm install --ignore-scripts --strict-peer-deps --no-audit --no-fund "$RUNNER_TEMP/$core" "$RUNNER_TEMP/packages/$mcp"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          import { createInteractionView, interactionSchema } from '@bbq-chat/widgets-mcp';
+          assert.equal(typeof createInteractionView, 'function');
+          assert.equal(typeof interactionSchema.parse, 'function');
+          const html = import.meta.resolve('@bbq-chat/widgets-mcp/interaction.html');
+          assert.match(readFileSync(new URL(html), 'utf8'), /<script>/);
+          JS
+          ./node_modules/.bin/chatwidgets --server "$RUNNER_TEMP/portable/BbQ.ChatWidgets.Sample.Portable.dll" doctor
       - name: Verify real MCP clients, browser sandbox, AG-UI, A2UI and Blazor handoff
         working-directory: js-mcp
         run: |

@@ -1,0 +1,42 @@
+name: NPM Publish MCP
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: ./.github/workflows/portable.yml
+
+  publish-mcp:
+    needs: verify
+    runs-on: ubuntu-24.04
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: portable-interactions-preview
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          registry-url: 'https://registry.npmjs.org'
+      - name: Publish the verified MCP tarball
+        run: |
+          set -euo pipefail
+          files=(./packages/bbq-chat-widgets-mcp-*.tgz)
+          [[ ${#files[@]} == 1 && -f "${files[0]}" ]]
+          tar -xOf "${files[0]}" package/package.json > mcp.json
+          tag=$(node -e '
+            const { name, version } = require("./mcp.json");
+            if (name !== "@bbq-chat/widgets-mcp") throw new Error("Unexpected package " + name);
+            console.log(version.split("+")[0].includes("-") ? "next" : "latest");
+          ')
+          npm publish "${files[0]}" --tag "$tag" --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

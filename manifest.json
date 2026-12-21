@@ -2902,6 +2902,34 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowOutcome.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowOutcome.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BbQ.ChatWidgets.Workflows.WorkflowOutcome",
+      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Workflows.WorkflowOutcome.yml\" sourcestartlinenumber=\"1\">One reachable terminal step and two ways to get there, expressed as zero-based choice ordinals.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowPreview.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowPreview.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BbQ.ChatWidgets.Workflows.WorkflowPreview",
+      "Summary": "<p sourcefile=\"api/BbQ.ChatWidgets.Workflows.WorkflowPreview.yml\" sourcestartlinenumber=\"1\">Read-only rehearsal data. Nodes are relative to the current step and carry no action identifiers.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/BbQ.ChatWidgets.Workflows.WorkflowStepChoice.yml",
       "output": {
         ".html": {
@@ -3105,6 +3133,16 @@
       "output": {
         "resource": {
           "relative_path": "assets/chatwidgets-mark.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "docs_src/assets/decision-rehearsal.png",
+      "output": {
+        "resource": {
+          "relative_path": "assets/decision-rehearsal.png"
         }
       },
       "version": ""

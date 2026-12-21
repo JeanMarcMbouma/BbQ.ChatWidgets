@@ -42,6 +42,9 @@ jobs:
     - name: Pack Blazor UI
       run: dotnet pack BbQ.ChatWidgets.Blazor/BbQ.ChatWidgets.Blazor.csproj --no-build --configuration Release --output ./nupkg /p:PackageVersion=${{ steps.version.outputs.version }}
 
+    - name: Pack live reporting
+      run: dotnet pack BbQ.ChatWidgets.Reporting.Live/BbQ.ChatWidgets.Reporting.Live.csproj --no-build --configuration Release --output ./nupkg /p:PackageVersion=${{ steps.version.outputs.version }}
+
     - name: Pack llama.cpp integration
       run: |
         dotnet build BbQ.LlamaCpp/BbQ.LlamaCpp.csproj --configuration Release -warnaserror /p:Version=${{ steps.version.outputs.version }}

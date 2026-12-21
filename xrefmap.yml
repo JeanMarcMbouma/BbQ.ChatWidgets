@@ -20594,6 +20594,15 @@ references:
   commentId: M:BbQ.ChatWidgets.Workflows.WorkflowPreview.Create(BbQ.ChatWidgets.Workflows.WorkflowWidget)
   fullName: BbQ.ChatWidgets.Workflows.WorkflowPreview.Create(BbQ.ChatWidgets.Workflows.WorkflowWidget)
   nameWithType: WorkflowPreview.Create(WorkflowWidget)
+- uid: BbQ.ChatWidgets.Workflows.WorkflowPreview.Create(BbQ.ChatWidgets.Workflows.WorkflowWidget,System.Int32)
+  name: Create(WorkflowWidget, int)
+  href: api/BbQ.ChatWidgets.Workflows.WorkflowPreview.html#BbQ_ChatWidgets_Workflows_WorkflowPreview_Create_BbQ_ChatWidgets_Workflows_WorkflowWidget_System_Int32_
+  commentId: M:BbQ.ChatWidgets.Workflows.WorkflowPreview.Create(BbQ.ChatWidgets.Workflows.WorkflowWidget,System.Int32)
+  name.vb: Create(WorkflowWidget, Integer)
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowPreview.Create(BbQ.ChatWidgets.Workflows.WorkflowWidget, int)
+  fullName.vb: BbQ.ChatWidgets.Workflows.WorkflowPreview.Create(BbQ.ChatWidgets.Workflows.WorkflowWidget, Integer)
+  nameWithType: WorkflowPreview.Create(WorkflowWidget, int)
+  nameWithType.vb: WorkflowPreview.Create(WorkflowWidget, Integer)
 - uid: BbQ.ChatWidgets.Workflows.WorkflowPreview.Create*
   name: Create
   href: api/BbQ.ChatWidgets.Workflows.WorkflowPreview.html#BbQ_ChatWidgets_Workflows_WorkflowPreview_Create_
@@ -20834,6 +20843,18 @@ references:
   commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowStepChoice.Label
   fullName: BbQ.ChatWidgets.Workflows.WorkflowStepChoice.Label
   nameWithType: WorkflowStepChoice.Label
+- uid: BbQ.ChatWidgets.Workflows.WorkflowStepChoice.RequiresApproval
+  name: RequiresApproval
+  href: api/BbQ.ChatWidgets.Workflows.WorkflowStepChoice.html#BbQ_ChatWidgets_Workflows_WorkflowStepChoice_RequiresApproval
+  commentId: P:BbQ.ChatWidgets.Workflows.WorkflowStepChoice.RequiresApproval
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowStepChoice.RequiresApproval
+  nameWithType: WorkflowStepChoice.RequiresApproval
+- uid: BbQ.ChatWidgets.Workflows.WorkflowStepChoice.RequiresApproval*
+  name: RequiresApproval
+  href: api/BbQ.ChatWidgets.Workflows.WorkflowStepChoice.html#BbQ_ChatWidgets_Workflows_WorkflowStepChoice_RequiresApproval_
+  commentId: Overload:BbQ.ChatWidgets.Workflows.WorkflowStepChoice.RequiresApproval
+  fullName: BbQ.ChatWidgets.Workflows.WorkflowStepChoice.RequiresApproval
+  nameWithType: WorkflowStepChoice.RequiresApproval
 - uid: BbQ.ChatWidgets.Workflows.WorkflowStepChoice.ToString
   name: ToString()
   href: api/BbQ.ChatWidgets.Workflows.WorkflowStepChoice.html#BbQ_ChatWidgets_Workflows_WorkflowStepChoice_ToString

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Portable interactions | BbQ.ChatWidgets </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Portable interactions | BbQ.ChatWidgets ">
+    
+    
+      <link rel="shortcut icon" href="../assets/chatwidgets-mark.svg">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="../toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              <a class="navbar-brand chatwidgets-brand" href="../index.html">
+                <img src="../assets/chatwidgets-mark.svg" width="28" height="28" alt="">
+                <span>BbQ.ChatWidgets</span>
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        <div class="article row grid">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="portable-interactions">Portable interactions</h1>
+
+<p>Start a decision in an agent, let a person rehearse it, then hand the same decision to a separately authenticated reviewer. The agent can inspect the recorded outcome when the reviewer finishes. <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/tree/master/Sample/BbQ.ChatWidgets.Sample.Portable">Try the local shipment demo</a>.</p>
+<h2 id="choose-the-right-workflow">Choose the right workflow</h2>
+<p><a href="DECISION_WORKFLOWS.html">Decision workflows</a> already support model-authored graphs and application-owned routes in a chat. Use those APIs for a conversation-local wizard. The portable runtime handles host-registered, forward-only decisions that must survive a restart or a switch of client. It does not import a model's suggested action as a privileged operation.</p>
+<p>One host registers an <code>InteractionDefinition</code> with a stable name. Each adapter uses the same <code>IInteractionRuntime</code>. The included SQLite implementation coordinates processes sharing a private file. For geographically separate clients use a common service with authenticated identity. For multiple web replicas implement the runtime over a shared transactional store.</p>
+<table>
+<thead>
+<tr>
+<th>Source preview</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/tree/master/BbQ.ChatWidgets.Interactions">BbQ.ChatWidgets.Interactions</a></td>
+<td>Directed graph, atomic revision checks, journal, approval gates, expiry and receipts</td>
+</tr>
+<tr>
+<td><a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/tree/master/BbQ.ChatWidgets.Mcp">BbQ.ChatWidgets.Mcp</a></td>
+<td>Catalogue discovery, passive previews, workflow tools and opt-in elicitation</td>
+</tr>
+<tr>
+<td><a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/tree/master/js-mcp">@bbq-chat/widgets-mcp</a></td>
+<td>Sandboxed HTML, validated interaction view and text CLI</td>
+</tr>
+<tr>
+<td><a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/tree/master/BbQ.ChatWidgets.AGUi">BbQ.ChatWidgets.AGUi</a></td>
+<td>A dedicated AG-UI run over SSE or state and widget events for an existing producer</td>
+</tr>
+<tr>
+<td><a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/tree/master/BbQ.ChatWidgets.A2UI">BbQ.ChatWidgets.A2UI</a></td>
+<td>A2UI 1.0 Basic Catalog surfaces and server-validated actions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="follow-a-decision-across-clients">Follow a decision across clients</h2>
+<ol>
+<li>Call <code>list_workflows</code>. Its capabilities identify the configured resource, negotiated MCP Apps MIME support, optional form elicitation and preferred presentation. For standalone widgets, use <code>list_widgets</code> followed by <code>describe_widget</code> for the selected type. Only a display card or progress bar can be previewed through <code>render_widget</code>.</li>
+<li>Call <code>start_workflow</code> with a registered name once. Save the returned ID. Repeating start creates a different interaction.</li>
+<li>Call <code>inspect_workflow</code> from any client with access to the same identity and store. Use <code>preview_outcomes</code> for a read-only comparison. Enable previews only when every reachable prompt, choice and outcome can be shared.</li>
+<li>Call <code>resume_workflow</code> with the current ID, revision, ordinary action, a unique request ID and any required answer. Reuse the request ID for an identical retry. If state might have changed, inspect again.</li>
+<li>A <code>requiresApproval</code> choice belongs in the authenticated review application. The server rejects an agent's attempt even when the underlying host identity also has approval permissions. Bind the human decision to the displayed revision and issue a fresh request ID.</li>
+<li>Inspect again. Distinguish completed and cancelled decisions. The receipt identifies a stored terminal decision. Any downstream payment, notification or shipment needs its own authorised and idempotent execution path.</li>
+</ol>
+<h2 id="interaction-contract-10">Interaction contract 1.0</h2>
+<p>This is a shortened example with preview disabled. <strong>Schema version</strong> describes the data shape. <strong>Revision</strong> advances with each committed transition. Do not substitute a client thread ID or AG-UI run ID for the interaction ID.</p>
+<pre><code class="lang-json">{
+  &quot;schemaVersion&quot;: &quot;1.0&quot;,
+  &quot;id&quot;: &quot;example-123&quot;,
+  &quot;revision&quot;: 2,
+  &quot;status&quot;: &quot;awaiting_approval&quot;,
+  &quot;step&quot;: {
+    &quot;id&quot;: &quot;example-123&quot;,
+    &quot;title&quot;: &quot;Damaged shipment review&quot;,
+    &quot;stepNumber&quot;: 2,
+    &quot;content&quot;: &quot;Supervisor review required for a £72 refund.&quot;,
+    &quot;choices&quot;: [
+      { &quot;action&quot;: &quot;approve&quot;, &quot;label&quot;: &quot;Approve simulated refund&quot;, &quot;requiresApproval&quot;: true },
+      { &quot;action&quot;: &quot;cancel&quot;, &quot;label&quot;: &quot;Cancel review&quot; }
+    ]
+  }
+}
+</code></pre>
+<p>MCP returns the snapshot in <code>structuredContent</code> alongside text. AG-UI supplies <code>STATE_SNAPSHOT.snapshot.interaction</code>. An A2UI surface carries the revision in its surface identifier and uses component IDs that the server resolves against the current graph. Unknown input fields cannot grant authority. The JavaScript view checks <code>schemaVersion</code> and uses text for incompatible results.</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Client behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No UI support</td>
+<td>Show the server text. Pass ordinary answers explicitly or respond to an allowed, non-sensitive form prompt.</td>
+</tr>
+<tr>
+<td>Embedded UI without server tool access</td>
+<td>Display the current step and available choices in read-only mode.</td>
+</tr>
+<tr>
+<td><code>stale_revision</code> or <code>request_conflict</code></td>
+<td>Inspect current state. Never replay a different action under the same request ID.</td>
+</tr>
+<tr>
+<td><code>approval_required</code></td>
+<td>Hand the ID to the reviewer without requesting credentials.</td>
+</tr>
+<tr>
+<td><code>not_found</code> or <code>expired</code></td>
+<td>Stop. Check scope and expiry before deliberately starting a new decision.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="verification-boundaries">Verification boundaries</h2>
+<p><a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/.github/workflows/portable.yml">CI</a> exercises SDK clients, an isolated browser bridge, HTTP, an actual Blazor review and process restarts. The AG-UI implementation handles explicit commands on a dedicated thread. The A2UI integration supports a subset of widgets. Neither claims full protocol coverage. A third-party host may limit tools, require different authentication or suppress embedded UI. Use the <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/Sample/BbQ.ChatWidgets.Sample.Portable/HARNESSES.md">host checklist</a> before reporting compatibility with a specific product version.</p>
+<p>The <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/tree/master/skills">portable skills</a> guide agents through development, discovery, reporting, workflow use and testing. Installing instructions does not connect a server or grant access.</p>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/blob/master/docs_src/guides/PORTABLE_INTERACTIONS.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

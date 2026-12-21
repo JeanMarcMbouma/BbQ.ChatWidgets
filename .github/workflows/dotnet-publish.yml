@@ -2,54 +2,70 @@ name: .NET Publish
 
 on:
   push:
-    tags:
-      - 'v*' # Triggers on tags like v1.0.0
+    branches: ['release/nuget-1.5.0-preview.1-repair']
 
 jobs:
   publish:
+    if: github.event.before == '2a9129f457d7adc5f4f59b31314769c6b99790b7'
     runs-on: ubuntu-latest
     environment: production
+    timeout-minutes: 15
     permissions:
       contents: read
-      id-token: write # Required for NuGet Trusted Publishing
-
+      id-token: write
+    env:
+      VERSION: 1.5.0-preview.1
     steps:
-    - uses: actions/checkout@v4
-
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v4
-      with:
-        dotnet-version: |
-          10.0.x
-          8.0.x
-
-    - name: Get release version
-      run: |
-        version=${GITHUB_REF_NAME#v}
-        [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
-        echo "VERSION=$version" >> "$GITHUB_ENV"
-
-    - name: Restore dependencies
-      run: dotnet restore BbQ.ChatWidgets.slnx
-
-    - name: Build
-      run: dotnet build BbQ.ChatWidgets.slnx --no-restore --configuration Release -warnaserror /p:SkipClientBuild=true /p:Version="$VERSION"
-
-    - name: Test
-      run: dotnet test BbQ.ChatWidgets.slnx --no-build --configuration Release --verbosity normal
-
-    - name: Pack and verify all NuGet packages
-      run: python3 scripts/pack-nuget.py "$VERSION"
-
-    - name: NuGet login (OIDC -> temp API key)
-      uses: NuGet/login@v1
-      id: login
-      with:
-        user: ${{ secrets.NUGET_USER }}
-
-    - name: Publish packages and symbols
-      env:
-        NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
-      run: |
-        dotnet nuget push './nupkg/*.nupkg' --no-symbols --skip-duplicate --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json
-        dotnet nuget push './nupkg/*.snupkg' --skip-duplicate --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Use the reviewed pack check with the original tagged source
+        run: |
+          git show 2a9129f457d7adc5f4f59b31314769c6b99790b7:scripts/pack-nuget.py > "$RUNNER_TEMP/pack-nuget.py"
+          commit=$(git rev-parse "refs/tags/v$VERSION^{commit}")
+          [[ "$commit" == '4fc0edb0b155c35575df8399e0e3293dd0c0bfce' ]]
+          git checkout --detach "$commit"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            8.0.x
+      - name: Build, test and verify all release packages
+        run: |
+          dotnet restore BbQ.ChatWidgets.slnx
+          dotnet build BbQ.ChatWidgets.slnx --no-restore -c Release -warnaserror -p:SkipClientBuild=true -p:Version="$VERSION"
+          dotnet test BbQ.ChatWidgets.slnx --no-build -c Release
+          python3 "$RUNNER_TEMP/pack-nuget.py" "$VERSION"
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+      - name: Publish only the four missing packages and their symbols
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: |
+          for name in Interactions Mcp AGUi A2UI; do
+            file="nupkg/BbQ.ChatWidgets.$name.$VERSION"
+            dotnet nuget push "$file.nupkg" --no-symbols --skip-duplicate --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json
+            dotnet nuget push "$file.snupkg" --skip-duplicate --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json
+          done
+      - name: Confirm all eight versions on the public NuGet feed
+        run: |
+          for attempt in {1..30}; do
+            missing=0
+            for file in nupkg/*.nupkg; do
+              name=$(basename "$file" ".$VERSION.nupkg")
+              id=${name,,}
+              if curl -fsS --max-time 10 "https://api.nuget.org/v3-flatcontainer/$id/$VERSION/$id.nuspec" -o "$RUNNER_TEMP/$id.nuspec" &&
+                 grep -Fq "<version>$VERSION</version>" "$RUNNER_TEMP/$id.nuspec"; then
+                echo "Available on nuget.org: $name $VERSION"
+              else
+                echo "Waiting for $name $VERSION"
+                missing=1
+              fi
+            done
+            if [[ $missing == 0 ]]; then exit 0; fi
+            sleep 15
+          done
+          exit 1

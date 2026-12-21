@@ -42,6 +42,15 @@ jobs:
         node-version: '22.x'
         registry-url: 'https://registry.npmjs.org'
 
+    - name: Check the release tag against the core package
+      if: github.ref_type == 'tag'
+      run: |
+        version=$(node -p "require('./package.json').version")
+        if [[ "$GITHUB_REF_NAME" != "npm-v$version" ]]; then
+          echo "::error::Tag $GITHUB_REF_NAME does not match core version $version"
+          exit 1
+        fi
+
     - name: Install dependencies
       run: npm ci
 
@@ -55,7 +64,9 @@ jobs:
       run: npm run test:package
 
     - name: Publish to NPM
-      run: npm publish --provenance --access public
+      run: |
+        tag=$(node -p "require('./package.json').version.split('+')[0].includes('-') ? 'next' : 'latest'")
+        npm publish --tag "$tag" --provenance --access public
       env:
         NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
@@ -96,6 +107,8 @@ jobs:
       run: npm test
 
     - name: Publish to NPM
-      run: npm publish ./dist --provenance --access public
+      run: |
+        tag=$(node -p "require('./dist/package.json').version.split('+')[0].includes('-') ? 'next' : 'latest'")
+        npm publish ./dist --tag "$tag" --provenance --access public
       env:
         NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

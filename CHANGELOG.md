@@ -6,9 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-21
+
 ### Added
 
 - Decision Rehearsal for generated workflows. Set `EnableWorkflowPreviews` to expose reachable future steps, compare routes and inspect input requirements in the JavaScript and Blazor wizards. Previews are off by default. The [offline demo](docs_src/guides/DECISION_WORKFLOWS.md#rehearse-a-decision-before-submitting) uses a shared test fixture.
+- [Form layouts](docs_src/widgets/FORM_LAYOUT.md) support inline, stacked and key-value blocks in JavaScript, React, Angular and Blazor. A field action can look up a value without submitting the rest of the form.
+- The optional [BbQ.ChatWidgets.Reporting.Live](BbQ.ChatWidgets.Reporting.Live/README.md) package routes reporting queries to application-owned datasets scoped to the current tenant and user. The [fulfillment dashboard](Sample/BbQ.ChatWidgets.Sample.Reporting/README.md#embed-the-fulfillment-dashboard-in-an-application) demonstrates automatic refresh and activity replay in Angular, React and Blazor.
+- [Structured triage](Sample/OfflineRouting/README.md) can route follow-up messages using host-provided thread context or ask for clarification. Existing classifiers keep their current behavior. Set `RejectUnknownWidgetActions` to reject unregistered actions before their payloads reach the model.
+- A [local MCP App](Sample/BbQ.ChatWidgets.Sample.Mcp/README.md) demonstrates a refund approval with a Python caller.
+
+### Changed
+
+- The Angular and React packages now require `@bbq-chat/widgets` 1.4.0 or later within the 1.x release line. Upgrade the core package with either integration.
 
 ## [1.3.0] - 2026-12-02
 
@@ -188,7 +198,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **npm**: `@bbq-chat/widgets` 1.0.0
 - **npm**: `@bbq-chat/widgets-angular` 1.0.0
 
-[Unreleased]: https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/compare/v1.2.2...v1.3.0
 [1.2.2]: https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/compare/v1.2.0...v1.2.1

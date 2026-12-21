@@ -5,7 +5,7 @@ This package bundles an MCP Apps view and a command-line client for the [ChatWid
 ## Install the preview
 
 ```sh
-npm install @bbq-chat/widgets @bbq-chat/widgets-mcp@next
+npm install @bbq-chat/widgets@next @bbq-chat/widgets-mcp@next
 ```
 
 ## Use the view

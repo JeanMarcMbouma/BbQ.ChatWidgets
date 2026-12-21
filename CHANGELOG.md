@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- [Portable interactions preview](docs_src/guides/PORTABLE_INTERACTIONS.md) with SQLite-backed decision state, rehearsal, revision checks, idempotent submissions, human and supervisor gates, history and terminal receipts.
+- Optional .NET MCP, AG-UI and A2UI adapters, plus a self-contained MCP Apps view and a text CLI in `@bbq-chat/widgets-mcp`. Agent-facing transports can request a decision. Approval stays in the authenticated host.
+- A [damaged-shipment sample](Sample/BbQ.ChatWidgets.Sample.Portable/README.md) with stdio, Streamable HTTP, a Blazor reviewer, Python smoke client and cross-host tests. [Agent skills](skills/README.md) cover development, discovery, workflows, reporting and verification.
+
 ## [1.4.0] - 2026-12-21
 
 ### Added

@@ -6,6 +6,8 @@
   href: CONFIGURATION.md
 - name: Decision Workflows
   href: DECISION_WORKFLOWS.md
+- name: Portable Interactions
+  href: PORTABLE_INTERACTIONS.md
 - name: Custom Widgets
   href: CUSTOM_WIDGETS.md
 - name: Custom AI Tools

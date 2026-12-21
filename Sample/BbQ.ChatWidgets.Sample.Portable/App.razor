@@ -1,0 +1,39 @@
+@page "/"
+@page "/review/{Id}"
+@using Microsoft.AspNetCore.Components.Web
+@inject NavigationManager Navigation
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/" />
+    <title>Shipment review · ChatWidgets</title>
+    <link rel="stylesheet" href="BbQ.ChatWidgets.Sample.Portable.styles.css" />
+    <style>
+        body { margin: 0; background: #f6f7f3; color: #1b352f; font: 1rem/1.5 system-ui, sans-serif }
+        main { max-width: 42rem; margin: 8vh auto; padding: 1.5rem }
+        header.top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem }
+        small { color: #56635f }
+        h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.15; letter-spacing: -.04em }
+        code { overflow-wrap: anywhere }
+        .lookup { display: flex; flex-wrap: wrap; gap: .6rem; margin: .5rem 0 1.5rem }
+        .lookup input { flex: 1; min-width: 12rem; padding: .7rem; font: inherit; border: 1px solid #83968f; border-radius: .45rem }
+        .lookup button { background: #175845; color: white; padding: .65rem 1rem; border: 0; border-radius: .45rem; cursor: pointer; font: inherit }
+        .receipt { padding: 1rem; border-left: .25rem solid #2d765d; background: #e6f1ea }
+    </style>
+</head>
+<body>
+    <main>
+        <header class="top"><strong>ChatWidgets</strong><small>Local simulation · Reviewer</small></header>
+        <h1>Review a shipment decision</h1>
+        <Reviewer InitialId="@ReviewId" @rendermode="@(new InteractiveServerRenderMode(prerender: false))" />
+    </main>
+    <script src="_framework/blazor.web.js"></script>
+</body>
+</html>
+
+@code {
+    [Parameter] public string? Id { get; set; }
+    private string? ReviewId => Id ?? (new Uri(Navigation.Uri).Segments is [_, "review/", var id] ? id : null);
+}

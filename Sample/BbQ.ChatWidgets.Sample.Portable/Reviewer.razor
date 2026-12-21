@@ -1,0 +1,63 @@
+@using BbQ.ChatWidgets.Interactions
+@using BbQ.ChatWidgets.Blazor.Components
+@inject IInteractionRuntime Runtime
+
+<label for="interaction">Interaction ID from your agent</label>
+<div class="lookup">
+    <input id="interaction" autocomplete="off" @bind="id" @bind:event="oninput" />
+    <button type="button" @onclick="Load">Open review</button>
+</div>
+@if (error is not null)
+{
+    <p role="alert">@error</p>
+}
+@if (snapshot is { } current)
+{
+    <small>Review <code>@current.Id</code> · Revision @current.Revision</small>
+    <WorkflowWizard Step="current.Step" OnAction="Submit" />
+    @if (current.Receipt is not null)
+    {
+        <p class="receipt" role="status">Receipt <code>@current.Receipt</code></p>
+    }
+}
+
+@code {
+    [Parameter] public string? InitialId { get; set; }
+    // Only this separately authenticated interface represents a human with supervisor privileges.
+    private static readonly InteractionActor ReviewerActor = new("sample", "demo-user", true) { CanSupervise = true };
+    private string id = "";
+    private InteractionSnapshot? snapshot;
+    private string? error;
+
+    protected override void OnInitialized()
+    {
+        id = InitialId ?? "";
+        if (id.Length > 0) Load();
+    }
+
+    private void Load()
+    {
+        error = null;
+        snapshot = null;
+        try { snapshot = Runtime.Inspect(ReviewerActor, id.Trim()); }
+        catch (InteractionException ex) { error = ex.Message; }
+    }
+
+    private void Submit((string Action, object? Payload) choice)
+    {
+        if (snapshot is null) return;
+        var answer = (choice.Payload as IDictionary<string, object?>)?.TryGetValue("answer", out var value) == true
+            ? value as string : null;
+        error = null;
+        try
+        {
+            snapshot = Runtime.Advance(ReviewerActor, snapshot.Id, snapshot.Revision, choice.Action,
+                answer, Guid.NewGuid().ToString("N"));
+        }
+        catch (InteractionException ex)
+        {
+            if (ex.Code == "stale_revision") snapshot = null;
+            error = ex.Message;
+        }
+    }
+}

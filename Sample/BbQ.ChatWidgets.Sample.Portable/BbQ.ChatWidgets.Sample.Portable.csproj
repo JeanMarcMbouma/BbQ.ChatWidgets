@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.1.0" />
+    <ProjectReference Include="../../BbQ.ChatWidgets.Mcp/BbQ.ChatWidgets.Mcp.csproj" />
+    <ProjectReference Include="../../BbQ.ChatWidgets.Blazor/BbQ.ChatWidgets.Blazor.csproj" />
+    <ProjectReference Include="../../BbQ.ChatWidgets.AGUi/BbQ.ChatWidgets.AGUi.csproj" />
+    <ProjectReference Include="../../BbQ.ChatWidgets.A2UI/BbQ.ChatWidgets.A2UI.csproj" />
+    <Content Include="../../js-mcp/dist/interaction.html" Condition="Exists('../../js-mcp/dist/interaction.html')" Link="interaction.html" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

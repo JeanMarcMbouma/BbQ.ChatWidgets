@@ -19,6 +19,8 @@ export interface WorkflowStepState {
 export interface WorkflowStepChoice {
   action: string;
   label: string;
+  /** This action needs a trusted human approval channel. */
+  requiresApproval?: boolean;
   inputLabel?: string | null;
 }
 

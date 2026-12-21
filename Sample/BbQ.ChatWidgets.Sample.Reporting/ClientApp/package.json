@@ -4,6 +4,11 @@
   "scripts": {
     "build": "ng build"
   },
+  "overrides": {
+    "@angular/build": {
+      "beasties": "0.5.7"
+    }
+  },
   "dependencies": {
     "@angular/common": "21.2.24",
     "@angular/compiler": "21.2.24",

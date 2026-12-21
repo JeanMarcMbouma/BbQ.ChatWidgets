@@ -18,12 +18,18 @@ public sealed record WorkflowPreview(IReadOnlyList<WorkflowNode> Nodes, IReadOnl
 {
     /// <summary>Analyse an entire generated workflow without starting a session or executing actions.</summary>
     /// <exception cref="ArgumentException">The graph fails the generated workflow validator.</exception>
-    public static WorkflowPreview Create(WorkflowWidget workflow)
+    public static WorkflowPreview Create(WorkflowWidget workflow) => Create(workflow, 0);
+
+    /// <summary>Analyse only the portion reachable from a zero-based current step.</summary>
+    /// <exception cref="ArgumentException">The graph fails validation or the start index is out of range.</exception>
+    public static WorkflowPreview Create(WorkflowWidget workflow, int start)
     {
         ArgumentNullException.ThrowIfNull(workflow);
         if (workflow.ValidationError() is { } error)
             throw new ArgumentException($"{error.Path} {error.Message}", nameof(workflow));
-        return FromValidated(workflow.Steps, 0);
+        ArgumentOutOfRangeException.ThrowIfNegative(start);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(start, workflow.Steps.Count);
+        return FromValidated(workflow.Steps, start);
     }
 
     private sealed record Route(int[] Choices, int Inputs)

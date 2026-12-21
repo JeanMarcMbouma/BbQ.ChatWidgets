@@ -31,8 +31,11 @@ jobs:
           10.0.x
           8.0.x
 
-    - name: Restore dependencies
-      run: dotnet restore BbQ.ChatWidgets.slnx
+    - name: Restore and audit direct and transitive dependencies
+      run: |
+        dotnet restore BbQ.ChatWidgets.slnx
+        # The LlamaCpp sample also restores the library. Native AOT restores during publish below.
+        dotnet restore Sample/BbQ.ChatWidgets.Sample.LlamaCpp
 
     - name: Build
       run: dotnet build BbQ.ChatWidgets.slnx --no-restore --configuration Release -warnaserror /p:SkipClientBuild=true

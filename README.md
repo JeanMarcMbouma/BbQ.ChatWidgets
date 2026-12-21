@@ -8,7 +8,9 @@
 **Can I get the same result without sharing my address again?** [Decision Rehearsal](docs_src/guides/DECISION_WORKFLOWS.md#rehearse-a-decision-before-submitting) lets people try a generated workflow, pin an outcome and compare the shortest route with the one that asks for the fewest answers. Try it offline with `cd js && npm ci && npm run demo:rehearsal`, then open `artifacts/Decision-Rehearsal.html` from the repository root.
 
 Try the [local playground](docs_src/guides/PRODUCTION.md#try-the-product-without-an-ai-account): booking, customer support and approval flows run with the real widget library and sample responses, without an API key.
-Try the same simulated refund review in an [MCP Apps client](Sample/BbQ.ChatWidgets.Sample.Mcp/) with the existing React wizard.
+**Multi-harness preview** ? [Start a shipment review](Sample/BbQ.ChatWidgets.Sample.Portable/README.md) from an MCP tool, rehearse it in an embedded wizard and confirm the decision in Blazor. A second process can resume from the same ID and read the receipt. [Connect a harness](Sample/BbQ.ChatWidgets.Sample.Portable/HARNESSES.md) ? [Agent skills](skills/README.md) ? [Protocol and test coverage](docs_src/guides/PORTABLE_INTERACTIONS.md)
+
+For the standalone Node and React example, try the [simulated refund review](Sample/BbQ.ChatWidgets.Sample.Mcp/).
 
 Let the assistant create a branching workflow during chat, or define approval steps and payload gates in C#. Both paths use the existing button and form renderers. [Decision workflow guide](docs_src/guides/DECISION_WORKFLOWS.md)
 

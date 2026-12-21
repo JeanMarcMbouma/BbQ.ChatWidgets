@@ -41,4 +41,9 @@ public sealed record WorkflowStepState(
 /// <param name="Action">Action to send back with the chat thread identifier.</param>
 /// <param name="Label">Display label for the choice.</param>
 /// <param name="InputLabel">Label of the text field required when this choice is selected.</param>
-public sealed record WorkflowStepChoice(string Action, string Label, string? InputLabel);
+public sealed record WorkflowStepChoice(string Action, string Label, string? InputLabel)
+{
+    /// <summary>Only a trusted human approval channel may submit this choice.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool RequiresApproval { get; init; }
+}

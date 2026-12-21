@@ -2,7 +2,17 @@
   <Project Path="BbQ.ChatWidgets/BbQ.ChatWidgets.csproj" />
   <Project Path="BbQ.ChatWidgets.Blazor/BbQ.ChatWidgets.Blazor.csproj" />
   <Project Path="BbQ.ChatWidgets.Reporting.Live/BbQ.ChatWidgets.Reporting.Live.csproj" />
+  <Folder Name="/portable/">
+    <Project Path="BbQ.ChatWidgets.Interactions/BbQ.ChatWidgets.Interactions.csproj" />
+    <Project Path="BbQ.ChatWidgets.Mcp/BbQ.ChatWidgets.Mcp.csproj" />
+    <Project Path="BbQ.ChatWidgets.AGUi/BbQ.ChatWidgets.AGUi.csproj" />
+    <Project Path="BbQ.ChatWidgets.A2UI/BbQ.ChatWidgets.A2UI.csproj" />
+    <Project Path="tests/Interactions.Tests/Interactions.Tests.csproj" />
+    <Project Path="tests/Mcp.Tests/Mcp.Tests.csproj" />
+    <Project Path="tests/Adapters.Tests/Adapters.Tests.csproj" />
+  </Folder>
   <Folder Name="/samples/">
+    <Project Path="Sample/BbQ.ChatWidgets.Sample.Portable/BbQ.ChatWidgets.Sample.Portable.csproj" />
     <Project Path="Sample/BbQ.ChatWidgets.Sample.React/BbQ.ChatWidgets.Sample.React.csproj" />
     <Project Path="Sample/BbQ.ChatWidgets.Sample.Angular/BbQ.ChatWidgets.Sample.Angular.csproj" />
     <Project Path="Sample/BbQ.ChatWidgets.Sample.Reporting/BbQ.ChatWidgets.Sample.Reporting.csproj" />

@@ -1,0 +1,49 @@
+{
+  "name": "@bbq-chat/widgets-mcp",
+  "version": "1.5.0-preview.1",
+  "description": "Portable ChatWidgets MCP Apps view and workflow client",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JeanMarcMbouma/BbQ.ChatWidgets.git",
+    "directory": "js-mcp"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./interaction.html": "./dist/interaction.html"
+  },
+  "bin": {
+    "chatwidgets": "bin/chatwidgets.mjs"
+  },
+  "scripts": {
+    "build": "tsc && node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.1.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "@bbq-chat/widgets": "^1.4.0"
+  },
+  "devDependencies": {
+    "@bbq-chat/widgets": "file:../js",
+    "esbuild": "^0.28.2",
+    "playwright": "1.65.2",
+    "typescript": "~5.9.3"
+  }
+}

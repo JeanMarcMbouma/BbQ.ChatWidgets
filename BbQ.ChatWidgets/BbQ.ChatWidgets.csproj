@@ -19,7 +19,7 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/JeanMarcMbouma/BbQ.ChatWidgets</PackageProjectUrl>
     <PackageTags>chat;widgets;ai;ui;aspnetcore;chat-ui;interactive-widgets</PackageTags>
-    <Version>1.4.0</Version>
+    <Version>1.5.0-preview.1</Version>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
@@ -28,6 +28,7 @@
     <PackageReference Include="JsonSchema.Net" Version="9.4.0" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Microsoft.Extensions.AI" Version="10.8.3" />
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
 
   <!-- Include CSS themes in NuGet package -->

@@ -101,6 +101,8 @@ Use the package manifests and [changelog](https://github.com/JeanMarcMbouma/BbQ.
 
 After the release commit is merged and its required CI checks pass, `v<version>` triggers NuGet publishing and `npm-v<version>` triggers npm publishing. Both tags must identify that validated commit. The NuGet workflow uses the `production` environment and trusted publishing; npm uses the existing publishing token and provenance. Creating or pushing these tags is a publication step, separate from local release preparation. Confirm every intended package is available in its registry after the workflows finish.
 
-Local package preparation must build the optional llama.cpp project explicitly because it is outside the main solution. Then pack each .NET project with `--no-build -c Release`. For npm, pack `js`, `js-react`, and the built `js-angular/dist`; do not publish the Angular source workspace. Keep local candidate artifacts under the ignored `artifacts/` directory.
+The npm workflow publishes `@bbq-chat/widgets-mcp` after core. For an MCP-only release, run **NPM Publish MCP** from the validated commit with a new version in `js-mcp/package.json` and its lockfile. Check that the published core satisfies its peer dependency. Both paths run the portable tests and publish the verified tarball. MCP prereleases use the `next` tag and stable versions use `latest`.
+
+Local package preparation must build the optional llama.cpp project explicitly because it is outside the main solution. Then pack each .NET project with `--no-build -c Release`. For npm, pack `js`, `js-react`, `js-mcp`, and the built `js-angular/dist`; do not publish the Angular source workspace. Keep local candidate artifacts under the ignored `artifacts/` directory.
 
 A green build does not certify your host's identity, isolation, AI provider, load handling or deployment configuration. Exercise those with real accounts and representative traffic before enabling production live APIs.

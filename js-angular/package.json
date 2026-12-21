@@ -49,7 +49,7 @@
     "@bbq-chat/widgets": "^1.4.0"
   },
   "devDependencies": {
-    "@angular/build": "^21.0.5",
+    "@angular/build": "^22.3.2",
     "@angular/cli": "^22.2.3",
     "@angular/compiler-cli": "^21.2.24",
     "@bbq-chat/widgets": "file:../js",

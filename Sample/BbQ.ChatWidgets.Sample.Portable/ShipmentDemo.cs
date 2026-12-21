@@ -1,7 +1,9 @@
-namespace BbQ.ChatWidgets.Interactions;
+using BbQ.ChatWidgets.Interactions;
+
+namespace BbQ.ChatWidgets.Sample.Portable;
 
 /// <summary>Fictional order. No inventory, payment or delivery operations are performed.</summary>
-public static class ShipmentDemo
+internal static class ShipmentDemo
 {
     public static IInteractionRuntime Create(string databasePath) =>
         new SqliteInteractionRuntime(databasePath, [Definition]);

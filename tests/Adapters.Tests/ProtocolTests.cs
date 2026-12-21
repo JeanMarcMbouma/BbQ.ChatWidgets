@@ -5,6 +5,7 @@ using BbQ.ChatWidgets.A2UI;
 using BbQ.ChatWidgets.AGUi;
 using BbQ.ChatWidgets.Interactions;
 using BbQ.ChatWidgets.Models;
+using BbQ.ChatWidgets.Sample.Portable;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;

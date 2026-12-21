@@ -4,11 +4,13 @@ Stream one ChatWidgets workflow command per [AG-UI run](https://docs.ag-ui.com/c
 
 ## Register
 
+The example assumes the host supplies a private SQLite path and the [draft definition](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/tree/master/BbQ.ChatWidgets.Interactions#register-a-workflow-and-review-a-submission) from the Interactions guide.
+
 ```csharp
 using BbQ.ChatWidgets.AGUi;
 using BbQ.ChatWidgets.Interactions;
 
-builder.Services.AddSingleton(ShipmentDemo.Create(privateSqlitePath));
+builder.Services.AddSingleton<IInteractionRuntime>(new SqliteInteractionRuntime(privateSqlitePath, [draft]));
 // resolveActor reads the authenticated tenant and user for this request.
 builder.Services.AddScoped<InteractionActor>(resolveActor);
 
@@ -26,7 +28,7 @@ POST JSON to `/ag-ui` and consume `text/event-stream` using an AG-UI client or a
 {
   "threadId": "thread-1", "runId": "run-1",
   "state": {}, "messages": [], "tools": [], "context": [],
-  "forwardedProps": { "workflow": "damaged-shipment" }
+  "forwardedProps": { "workflow": "draft" }
 }
 ```
 
@@ -34,9 +36,9 @@ Use a new run ID for each request. Replace `forwardedProps` with exactly one com
 
 | Command | Example |
 | --- | --- |
-| Start a new decision | `{"workflow":"damaged-shipment"}` |
+| Start a new decision | `{"workflow":"draft"}` |
 | Inspect a decision | `{"id":"<id>"}` |
-| Advance a decision | `{"id":"<id>","revision":1,"action":"refund","answer":"Wrong item","requestId":"choice-19"}` |
+| Advance a decision | `{"id":"<id>","revision":1,"action":"submit","answer":"Updated the introduction","requestId":"choice-19"}` |
 
 Start creates a new decision on each call. Reuse the original request ID and payload when retrying an advance. Record the ID and revision from `STATE_SNAPSHOT.snapshot.interaction`. Use only current choices and collect an answer when `inputLabel` is present. The runtime rejects unauthorized approvals. Render user answers as untrusted text.
 

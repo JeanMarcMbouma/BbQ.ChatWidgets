@@ -2,6 +2,7 @@ using System.IO.Pipelines;
 using System.Text.Json;
 using BbQ.ChatWidgets.Interactions;
 using BbQ.ChatWidgets.Mcp;
+using BbQ.ChatWidgets.Sample.Portable;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -81,6 +82,7 @@ public sealed class McpToolTests
             Assert.False(capabilities.GetProperty("formElicitation").GetBoolean());
             Assert.Equal(presentation, capabilities.GetProperty("presentation").GetString());
             Assert.Contains($"Preferred presentation: {presentation}", Text(result));
+            Assert.Equal(presentation == "app", Text(result).Contains("inspect_workflow"));
         }, hasHtml ? Html : null, options);
     }
 
@@ -92,8 +94,16 @@ public sealed class McpToolTests
         var render = tools.Single(t => t.Name == "render_widget").ProtocolTool;
         var widget = render.InputSchema.GetProperty("properties").GetProperty("widget");
         Assert.Equal("object", widget.GetProperty("type").GetString());
+        Assert.Contains("standalone", render.Description);
+        Assert.Contains("inspect_workflow", render.Description);
+        foreach (var name in new[] { "start_workflow", "inspect_workflow", "preview_outcomes", "resume_workflow" })
+        {
+            var tool = tools.Single(t => t.Name == name).ProtocolTool;
+            Assert.Equal(ChatWidgetsMcpExtensions.ResourceUri, tool.Meta!["ui"]!["resourceUri"]!.ToString());
+            Assert.Contains("host can display", tool.Description);
+            Assert.Contains("without calling render_widget", tool.Description);
+        }
         var resume = tools.Single(t => t.Name == "resume_workflow").ProtocolTool;
-        Assert.Equal(ChatWidgetsMcpExtensions.ResourceUri, resume.Meta!["ui"]!["resourceUri"]!.ToString());
         var properties = resume.InputSchema.GetProperty("properties").EnumerateObject().Select(p => p.Name);
         Assert.Equal(["action", "answer", "id", "requestId", "revision"], properties.Order());
         var resource = await client.ReadResourceAsync(ChatWidgetsMcpExtensions.ResourceUri);
@@ -111,7 +121,11 @@ public sealed class McpToolTests
     public Task HeadlessClientsCanRehearseAndRequestButNeverApprove() => WithServer(async client =>
     {
         var tools = await client.ListToolsAsync();
-        Assert.All(tools, t => Assert.Null(t.ProtocolTool.Meta?["ui"]));
+        Assert.All(tools, t =>
+        {
+            Assert.Null(t.ProtocolTool.Meta?["ui"]);
+            Assert.DoesNotContain("host can display", t.ProtocolTool.Description);
+        });
         var listing = await Call(client, "list_workflows", new { });
         Assert.Contains("damaged-shipment", Text(listing));
         Assert.Equal("text", Data(listing).GetProperty("capabilities").GetProperty("presentation").GetString());
@@ -158,7 +172,9 @@ public sealed class McpToolTests
         };
         return WithServer(async client =>
         {
-            var capabilities = Data(await Call(client, "list_workflows", new { })).GetProperty("capabilities");
+            var listing = await Call(client, "list_workflows", new { });
+            Assert.DoesNotContain("inspect_workflow", Text(listing));
+            var capabilities = Data(listing).GetProperty("capabilities");
             Assert.True(capabilities.GetProperty("formElicitation").GetBoolean());
             Assert.Equal("form", capabilities.GetProperty("presentation").GetString());
             var first = Data(await Call(client, "start_workflow", new { workflow = "damaged-shipment" }));

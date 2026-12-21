@@ -2,6 +2,8 @@
 
 This local simulation uses a fictional £72 desk lamp. Start a damaged-shipment review from an MCP host. Compare replacement, credit and refund. Switch to a second client using the same interaction ID. A human can review the submitted answer separately, approve the exact revision and return a decision receipt to the agent. No model account or payment service is needed.
 
+The sample defines and registers its own workflow in [ShipmentDemo.cs](ShipmentDemo.cs) and [Program.cs](Program.cs). The Interactions package supplies the runtime.
+
 ## Build from source
 
 Use the .NET 10 SDK with the .NET 8 runtime, Node 22.12+ and npm. Run these commands from the repository root. The order matters because the .NET host copies the optional HTML from the npm build.

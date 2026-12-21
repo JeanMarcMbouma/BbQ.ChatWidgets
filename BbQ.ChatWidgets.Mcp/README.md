@@ -18,9 +18,20 @@ builder.Logging.ClearProviders();
 builder.Logging.AddConsole(o => o.LogToStandardErrorThreshold = LogLevel.Trace);
 var path = Environment.GetEnvironmentVariable("CHATWIDGETS_DB")
     ?? throw new InvalidOperationException("Set CHATWIDGETS_DB to a private absolute path.");
-builder.Services.AddSingleton(ShipmentDemo.Create(path));
+var draft = new InteractionDefinition("draft", "Draft review",
+[
+    new("prepare", "Submit this draft for review?",
+    [
+        new("submit", "Submit", 1, "Summary of changes"),
+        new("cancel", "Cancel", 3)
+    ]),
+    new("review", "Approve this draft?", [new("approve", "Approve", 2, Gate: ApprovalGate.Supervisor)]),
+    new("approved", "Draft approved.", []),
+    new("cancelled", "Draft unchanged.", [], Cancelled: true)
+]);
+builder.Services.AddSingleton<IInteractionRuntime>(new SqliteInteractionRuntime(path, [draft]));
 builder.Services.AddMcpServer().WithStdioServerTransport()
-    .WithChatWidgets(_ => new InteractionActor("local-demo", "demo-user"));
+    .WithChatWidgets(_ => new InteractionActor("local", Environment.UserName));
 await builder.Build().RunAsync();
 ```
 
@@ -66,7 +77,7 @@ Call `list_workflows` on each connection. A client that advertises the standard 
 
 ```json
 {
-  "workflows": ["damaged-shipment"],
+  "workflows": ["draft"],
   "capabilities": {
     "schemaVersion": "1.0",
     "appResource": true,

@@ -1,5 +1,6 @@
 using System.Text.Json;
 using BbQ.ChatWidgets.Interactions;
+using BbQ.ChatWidgets.Sample.Portable;
 using BbQ.ChatWidgets.Workflows;
 using Xunit;
 

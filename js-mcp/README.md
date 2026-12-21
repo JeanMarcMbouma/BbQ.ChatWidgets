@@ -4,6 +4,8 @@ This source preview bundles an MCP Apps view and a command-line client for the [
 
 ## Use the view
 
+Use a workflow name returned by `list_workflows`. This example assumes the host registered `draft`.
+
 ```js
 import { createInteractionView } from '@bbq-chat/widgets-mcp';
 
@@ -12,7 +14,7 @@ const view = createInteractionView(root, (name, args) =>
 );
 view.show(await client.callTool({
   name: 'start_workflow',
-  arguments: { workflow: 'damaged-shipment' }
+  arguments: { workflow: 'draft' }
 }));
 ```
 

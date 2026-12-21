@@ -30,7 +30,7 @@ internal sealed class WidgetTools
         if (!services.GetRequiredService<IWidgetSchemaCatalogue>().TryGetDefinition(type, out var definition))
             return Error("unknown_widget", "Choose a type returned by list_widgets.");
         var canRender = CanRender(definition);
-        var guidance = canRender ? Restrictions : "Available in native clients only.";
+        var guidance = canRender ? Restrictions : "Standalone preview via render_widget is unavailable for this type.";
         return Success($"{guidance}\n{definition.Schema.GetRawText()}",
             new { definition.Type, definition.SchemaVersion, definition.Schema, definition.Description, canRender, guidance });
     }

@@ -51,8 +51,11 @@ internal sealed class InteractionTools(
         var formElicitation = SupportsForms(server);
         var presentation = appResource && clientApps ? "app" : formElicitation ? "form" : "text";
         var capabilities = new { schemaVersion = "1.0", appResource, clientApps, formElicitation, presentation };
-        return Success($"Workflows: {string.Join(", ", workflows)}\nPreferred presentation: {presentation}",
-            new { workflows, capabilities });
+        var text = $"Workflows: {string.Join(", ", workflows)}\nPreferred presentation: {presentation}";
+        if (presentation == "app")
+            text += "\nThe host can display workflow results directly, even when you only see text. " +
+                "Use inspect_workflow to show an existing workflow. No render_widget call is needed.";
+        return Success(text, new { workflows, capabilities });
     }
 
     public CallToolResult Start(IServiceProvider services, string workflow) =>

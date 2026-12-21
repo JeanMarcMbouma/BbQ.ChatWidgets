@@ -4,11 +4,13 @@ Present ChatWidgets decisions and simple forms through the [A2UI 1.0 Basic Catal
 
 ## Workflow transport
 
+The example assumes the host supplies a private SQLite path and the [draft definition](https://github.com/JeanMarcMbouma/BbQ.ChatWidgets/tree/master/BbQ.ChatWidgets.Interactions#register-a-workflow-and-review-a-submission) from the Interactions guide.
+
 ```csharp
 using BbQ.ChatWidgets.A2UI;
 using BbQ.ChatWidgets.Interactions;
 
-builder.Services.AddSingleton(ShipmentDemo.Create(privateSqlitePath));
+builder.Services.AddSingleton<IInteractionRuntime>(new SqliteInteractionRuntime(privateSqlitePath, [draft]));
 // Resolve the tenant and user from the authenticated request.
 builder.Services.AddScoped<InteractionActor>(resolveActor);
 
@@ -20,7 +22,7 @@ Enforce request size limits, origin checks and CSRF protections for cookie authe
 
 1. Start a decision using the interaction runtime or another adapter.
 2. GET `/a2ui/{id}` and render the JSON response. Keep its `surfaceId` intact. Dynamic `@path` bindings connect inputs to the corresponding button event context.
-3. POST the renderer's resolved action as JSON to `/a2ui/action`. For example, choosing the initial shipment credit sends an envelope like this one.
+3. POST the renderer's resolved action as JSON to `/a2ui/action`. For example, cancelling the draft at the first step sends an envelope like this one.
 
 ```json
 {
@@ -32,7 +34,7 @@ Enforce request size limits, origin checks and CSRF protections for cookie authe
 }
 ```
 
-For an input-bearing choice the resolved context contains `{"answer":"Wrong item"}`. The server checks the actor and revision, regenerates the current button map and validates the input. Replace the previous surface with the returned one. On HTTP 409 fetch the latest surface. Retire an already mounted surface before recreating the same ID. Domain errors use HTTP problem details. Terminal surfaces display the same decision receipt ID as the runtime. A receipt records the transition only.
+For an input-bearing choice the resolved context contains `{"answer":"Updated the introduction"}`. The server checks the actor and revision, regenerates the current button map and validates the input. Replace the previous surface with the returned one. On HTTP 409 fetch the latest surface. Retire an already mounted surface before recreating the same ID. Domain errors use HTTP problem details. Terminal surfaces display the same decision receipt ID as the runtime. A receipt records the transition only.
 
 ## Standalone widgets
 

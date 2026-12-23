@@ -22,6 +22,8 @@
     "bbq-chat"
   ],
   "sideEffects": false,
+  "module": "dist/fesm2022/index.mjs",
+  "typings": "dist/types/index.d.ts",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

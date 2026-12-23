@@ -1,0 +1,3 @@
+# Include the built library when samples install this local package.
+/*
+!/dist/
